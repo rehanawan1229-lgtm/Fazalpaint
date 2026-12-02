@@ -29,8 +29,8 @@ function AdminGate({ title, children }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFF9F4] px-4">
-        <div className="rounded-3xl border border-[#F3E4D4] bg-white px-8 py-6 text-sm text-[#8A7A6D] shadow-soft">Checking access…</div>
+      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4">
+        <div className="rounded-3xl border border-[#E2E8F0] bg-white px-8 py-6 text-sm text-[#64748B] shadow-soft">Checking access…</div>
       </div>
     );
   }
@@ -41,16 +41,16 @@ function AdminGate({ title, children }) {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#FFF9F4] px-4 py-20 text-[#4A3527]">
+      <div className="min-h-screen bg-[#F8FAFC] px-4 py-20 text-[#0F172A]">
         <Helmet><title>{title || 'Admin Sign In'} — Fazal Paint Hardware</title></Helmet>
-        <div className="mx-auto max-w-md rounded-[32px] border border-[#F3E4D4] bg-white p-8 shadow-soft">
+        <div className="mx-auto max-w-md rounded-[32px] border border-[#E2E8F0] bg-white p-8 shadow-soft">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">Admin access</p>
           <h1 className="mt-4 text-3xl font-semibold">Sign in to manage content</h1>
-          <p className="mt-3 text-sm leading-7 text-[#8A7A6D]">Use your admin credentials to open the edit tools and order manager.</p>
+          <p className="mt-3 text-sm leading-7 text-[#64748B]">Use your admin credentials to open the edit tools and order manager.</p>
           <form className="mt-8 space-y-4" onSubmit={handleLogin}>
             <div>
               <label className="block text-sm font-semibold">Email</label>
-              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm" />
+              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
             </div>
             <div>
               <label className="block text-sm font-semibold">Password</label>
@@ -59,12 +59,12 @@ function AdminGate({ title, children }) {
                   type={showLoginPassword ? 'text' : 'password'}
                   value={loginForm.password}
                   onChange={(event) => setLoginForm((current) => ({ ...current, password: event.target.value }))}
-                  className="w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 pr-11 text-sm"
+                  className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 pr-11 text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowLoginPassword((current) => !current)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A7A6D]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
                   aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                   tabIndex={-1}
                 >
@@ -73,7 +73,7 @@ function AdminGate({ title, children }) {
               </div>
             </div>
             {loginError ? <p className="text-sm text-[var(--color-error)]">{loginError}</p> : null}
-            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#A83D24] disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-70">
               {loginPending ? 'Signing in…' : 'Sign in'}
             </button>
           </form>

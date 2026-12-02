@@ -23,6 +23,18 @@ const Delivery = lazy(() => import('./pages/Delivery'));
 const Returns = lazy(() => import('./pages/Returns'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
+const PaintCalculator = lazy(() => import('./pages/PaintCalculator'));
+const ShadeCard = lazy(() => import('./pages/ShadeCard'));
+const PaintGuide = lazy(() => import('./pages/PaintGuide'));
+const BulkOrders = lazy(() => import('./pages/BulkOrders'));
+const HowToOrder = lazy(() => import('./pages/HowToOrder'));
+const PaintProblems = lazy(() => import('./pages/PaintProblems'));
+const HardwareGuide = lazy(() => import('./pages/HardwareGuide'));
+const Trolleys = lazy(() => import('./pages/Trolleys'));
+const ColourIdeas = lazy(() => import('./pages/ColourIdeas'));
+const UnitConverter = lazy(() => import('./pages/UnitConverter'));
+const HelpCentre = lazy(() => import('./pages/HelpCentre'));
+const Sitemap = lazy(() => import('./pages/Sitemap'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const AdminProducts = lazy(() => import('./pages/AdminProducts'));
 const AdminOrders = lazy(() => import('./pages/AdminOrders'));
@@ -54,6 +66,18 @@ function AnimatedRoutes() {
         <Route path="/brands" element={<PageTransition><Brands /></PageTransition>} />
         <Route path="/track-order" element={<PageTransition><TrackOrder /></PageTransition>} />
         <Route path="/branches" element={<PageTransition><Branches /></PageTransition>} />
+        <Route path="/paint-calculator" element={<PageTransition><PaintCalculator /></PageTransition>} />
+        <Route path="/colours" element={<PageTransition><ShadeCard /></PageTransition>} />
+        <Route path="/paint-guide" element={<PageTransition><PaintGuide /></PageTransition>} />
+        <Route path="/bulk-orders" element={<PageTransition><BulkOrders /></PageTransition>} />
+        <Route path="/how-to-order" element={<PageTransition><HowToOrder /></PageTransition>} />
+        <Route path="/paint-problems" element={<PageTransition><PaintProblems /></PageTransition>} />
+        <Route path="/hardware-guide" element={<PageTransition><HardwareGuide /></PageTransition>} />
+        <Route path="/trolleys" element={<PageTransition><Trolleys /></PageTransition>} />
+        <Route path="/colour-ideas" element={<PageTransition><ColourIdeas /></PageTransition>} />
+        <Route path="/unit-converter" element={<PageTransition><UnitConverter /></PageTransition>} />
+        <Route path="/help" element={<PageTransition><HelpCentre /></PageTransition>} />
+        <Route path="/sitemap" element={<PageTransition><Sitemap /></PageTransition>} />
         <Route path="/faq" element={<PageTransition><Faq /></PageTransition>} />
         <Route path="/delivery" element={<PageTransition><Delivery /></PageTransition>} />
         <Route path="/returns" element={<PageTransition><Returns /></PageTransition>} />

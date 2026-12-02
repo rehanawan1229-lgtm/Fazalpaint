@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAdminAuth } from '../contexts/AdminAuthContext';
-import { api } from '../lib/adminApi';
+import { api, markDataChanged } from '../lib/adminApi';
 
 // Simple in-memory cache so every EditableText on a page doesn't each
 // fire its own /api/content request.
@@ -69,6 +69,7 @@ function EditableText({ id, as = 'span', className = '', children }) {
     setSaving(true);
     try {
       await api('/api/admin/content', { method: 'PUT', body: { key: id, value: newText } });
+      markDataChanged();
       contentCache = { ...(contentCache || {}), [id]: newText };
     } catch {
       // Keep the locally edited text even if saving failed, but let the admin know.
@@ -87,7 +88,7 @@ function EditableText({ id, as = 'span', className = '', children }) {
   return (
     <Tag
       ref={ref}
-      className={`${className} cursor-text rounded outline-dashed outline-2 outline-offset-2 outline-[#F5B942] transition ${editing ? 'bg-[#FDF3E4]' : 'hover:bg-[#FDF3E4]/60'} ${saving ? 'opacity-60' : ''}`}
+      className={`${className} cursor-text rounded outline-dashed outline-2 outline-offset-2 outline-[#F59E0B] transition ${editing ? 'bg-[#EFF6FF]' : 'hover:bg-[#EFF6FF]/60'} ${saving ? 'opacity-60' : ''}`}
       contentEditable={editing}
       suppressContentEditableWarning
       onClick={startEditing}

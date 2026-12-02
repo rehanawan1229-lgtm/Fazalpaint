@@ -46,14 +46,18 @@ function TypingDots() {
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="h-1.5 w-1.5 rounded-full bg-[#C7B393]"
-          animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
+          className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]"
+          animate={{ opacity: [0.3, 1, 0.3] }}
           transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15, ease: 'easeInOut' }}
         />
       ))}
     </span>
   );
 }
+
+// Bot replies come from the server and may contain emoji; the site uses none, so they are removed when shown.
+const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{26A1}]\uFE0F?/gu;
+const stripEmoji = (text) => String(text || '').replace(EMOJI_RE, '').replace(/[ \t]{2,}/g, ' ').replace(/ +([.,!?:])/g, '$1').replace(/[ \t]+\n/g, '\n').trim();
 
 function ChatWidget() {
   const location = useLocation();
@@ -64,6 +68,35 @@ function ChatWidget() {
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [hasNudge, setHasNudge] = useState(true);
+  // Phones: follow the visible area (it shrinks when the keyboard opens) so the chat can never slide off screen,
+  // and stop the page behind it from scrolling.
+  const [viewport, setViewport] = useState(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const isPhone = () => window.matchMedia('(max-width: 639px)').matches;
+    const update = () => {
+      const vv = window.visualViewport;
+      if (!isPhone() || !vv) {
+        setViewport(null);
+        return;
+      }
+      setViewport({ top: vv.offsetTop, height: vv.height });
+    };
+    update();
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', update);
+    vv?.addEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    const previousOverflow = document.body.style.overflow;
+    if (isPhone()) document.body.style.overflow = 'hidden';
+    return () => {
+      vv?.removeEventListener('resize', update);
+      vv?.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -121,9 +154,9 @@ function ChatWidget() {
       <motion.button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.6, type: 'spring', stiffness: 260, damping: 20 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4, duration: 0.25, ease: 'easeOut' }}
         whileTap={{ scale: 0.92 }}
         className={`fixed right-4 z-[45] items-center justify-center rounded-full bg-accent text-white shadow-lift transition-colors hover:bg-accent-hover sm:h-16 sm:w-16 h-14 w-14 ${
           open ? 'hidden sm:flex' : 'flex'
@@ -147,7 +180,7 @@ function ChatWidget() {
         </AnimatePresence>
         {hasNudge && !open && (
           <motion.span
-            className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F5B942] text-[10px] font-bold text-[#4A3527]"
+            className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F59E0B] text-[10px] font-semibold text-[#0F172A]"
             animate={{ scale: [1, 1.2, 1] }}
             transition={{ duration: 1.6, repeat: Infinity }}
           >
@@ -161,7 +194,7 @@ function ChatWidget() {
           <>
             {/* Backdrop only on mobile, where the panel is a full-screen sheet */}
             <motion.div
-              className="fixed inset-0 z-[65] bg-primary/40 backdrop-blur-sm sm:hidden"
+              className="fixed inset-0 z-[65] bg-primary/40  sm:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -172,17 +205,18 @@ function ChatWidget() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 24, scale: 0.97 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-0 bottom-0 z-[66] flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-border bg-bg-light shadow-lift sm:inset-x-auto sm:bottom-[calc(6.5rem+env(safe-area-inset-bottom))] sm:right-4 sm:h-[min(560px,calc(100dvh_-_8rem))] sm:max-h-[calc(100vh_-_8rem)] sm:w-[380px] sm:rounded-3xl"
+              style={viewport ? { top: viewport.top, height: viewport.height, bottom: 'auto' } : undefined}
+              className="fixed inset-x-0 bottom-0 z-[66] flex h-[100dvh] flex-col overflow-hidden rounded-none border-0 border-border bg-bg-light shadow-lift sm:inset-x-auto sm:bottom-[calc(6.5rem+env(safe-area-inset-bottom))] sm:right-4 sm:rounded-xl sm:border sm:h-[min(560px,calc(100dvh_-_8rem))] sm:max-h-[calc(100vh_-_8rem)] sm:w-[380px] sm:rounded-xl"
             >
               {/* Header */}
               <div className="flex items-center gap-3 bg-primary px-5 py-4 text-white">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
                   <Bot size={22} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">Ask Fazal</p>
-                  <p className="flex items-center gap-1.5 text-xs text-[#F3E4D4]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#4E9C79]" />
+                  <p className="flex items-center gap-1.5 text-xs text-[#E2E8F0]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
                     Shop assistant: stock, price aur mashwara
                   </p>
                 </div>
@@ -202,19 +236,19 @@ function ChatWidget() {
                     className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm leading-6 shadow-soft ${
+                      className={`max-w-[85%] whitespace-pre-line rounded-xl px-4 py-2.5 text-sm leading-6 shadow-soft ${
                         message.role === 'user'
                           ? 'rounded-br-sm bg-accent text-white'
                           : 'rounded-bl-sm border border-border bg-white text-text-primary'
                       }`}
                     >
-                      {message.role === 'assistant' ? renderMessageText(message.content) : message.content}
+                      {message.role === 'assistant' ? renderMessageText(stripEmoji(message.content)) : message.content}
                     </div>
                   </motion.div>
                 ))}
                 {sending && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
-                    <div className="rounded-2xl rounded-bl-sm border border-border bg-white px-4 py-1.5 shadow-soft">
+                    <div className="rounded-xl rounded-bl-sm border border-border bg-white px-4 py-1.5 shadow-soft">
                       <TypingDots />
                     </div>
                   </motion.div>
@@ -252,13 +286,13 @@ function ChatWidget() {
                   autoComplete="off"
                   enterKeyHint="send"
                   disabled={sending}
-                  className="min-w-0 flex-1 rounded-2xl border border-border bg-bg-light px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent"
+                  className="min-w-0 flex-1 rounded-lg border border-border bg-bg-light px-4 py-3 text-base sm:text-sm text-text-primary transition-colors focus:border-accent"
                 />
                 <motion.button
                   type="submit"
                   disabled={sending || !input.trim()}
                   whileTap={{ scale: 0.9 }}
-                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-accent text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-[#E8DDD0]"
+                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-[#E2E8F0]"
                   aria-label="Send message"
                 >
                   <Send size={18} />

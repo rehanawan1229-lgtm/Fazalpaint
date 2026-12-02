@@ -217,7 +217,7 @@ function Products() {
         />
       </Helmet>
       <div className="space-y-10">
-        <Reveal className="rounded-3xl border border-border bg-surface p-8 shadow-soft">
+        <Reveal className="rounded-xl border border-border bg-surface p-8 shadow-soft">
           <h1 className="text-2xl font-semibold text-text-primary sm:text-3xl">Product catalog</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-text-secondary">
             Search by product line, packaging size, and color shade. The catalog is built to support Master Paints today and add Berger, Choice, and hardware categories later.
@@ -253,7 +253,7 @@ function Products() {
               Brand only applies to Paint (Master/Berger/Choice), so it
               drops out — and the grid collapses to 2 columns — whenever
               Hardware is what's actually being browsed. */}
-          <Reveal delay={0.08} className="rounded-3xl border border-border bg-surface p-6 shadow-soft">
+          <Reveal delay={0.08} className="rounded-xl border border-border bg-surface p-6 shadow-soft">
             <div className={`grid gap-4 ${showBrandFilter ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
               <div>
                 <label htmlFor="search" className="block text-sm font-semibold text-text-primary">Search</label>
@@ -262,7 +262,7 @@ function Products() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search paint, shade, or product line"
-                  className="mt-3 w-full rounded-2xl border border-border bg-bg-light px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent"
+                  className="mt-3 w-full rounded-lg border border-border bg-bg-light px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent"
                 />
               </div>
               {showBrandFilter ? (
@@ -272,7 +272,7 @@ function Products() {
                     id="brand"
                     value={brandFilter}
                     onChange={(event) => setBrandFilter(event.target.value)}
-                    className="mt-3 w-full rounded-2xl border border-border bg-bg-light px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent"
+                    className="mt-3 w-full rounded-lg border border-border bg-bg-light px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent"
                   >
                     {brands.map((brand) => (
                       <option key={brand} value={brand}>{brand}</option>
@@ -286,7 +286,7 @@ function Products() {
                   id="productLine"
                   value={lineFilter}
                   onChange={(event) => setLineFilter(event.target.value)}
-                  className="mt-3 w-full rounded-2xl border border-border bg-bg-light px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent"
+                  className="mt-3 w-full rounded-lg border border-border bg-bg-light px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent"
                 >
                   {lines.map((line) => (
                     <option key={line} value={line}>{line}</option>
@@ -327,7 +327,7 @@ function Products() {
               </motion.div>
             )}
             {!loading && filteredProducts.length === 0 && (
-              <div className="rounded-3xl border border-dashed border-border bg-surface p-10 text-center text-sm text-text-secondary">
+              <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center text-sm text-text-secondary">
                 No products match your filter. Try a different keyword or clear the filter selections.
               </div>
             )}

@@ -1796,7 +1796,7 @@ app.get('/api/products', (req, res) => {
   // SPEED: only the public storefront call (?inherit=1) is cached; the admin
   // editor calls this with no params and must always see live data.
   if (req.query.inherit === '1') {
-    res.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=60');
+    res.set('Cache-Control', 'public, max-age=5, stale-while-revalidate=20');
   }
   // is_out_of_stock is derived from the existing in_stock column at read time
   // (never stored) so the two can never drift out of sync — see the
@@ -1838,7 +1838,8 @@ app.get('/api/products', (req, res) => {
         ...product,
         name: override.group_name || product.name,
         description: override.group_description || product.description,
-        image_url: override.group_image_url || product.image_url,
+        // The product's OWN photo wins; the group's photo is only the fallback for products that have none.
+        image_url: product.image_url || override.group_image_url,
         brand: override.group_brand || product.brand
       };
     });

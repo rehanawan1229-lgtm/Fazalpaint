@@ -227,27 +227,27 @@ function Checkout() {
           initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-3xl border border-[#F3E4D4] bg-white p-6 text-center shadow-soft sm:p-10"
+          className="rounded-xl border border-[#E2E8F0] bg-white p-6 text-center shadow-soft sm:p-10"
         >
-          <div className="mx-auto flex h-16 w-16 animate-pop-in items-center justify-center rounded-full bg-[#EAF6F0]">
-            <CheckCircle2 size={36} className="text-[#4E9C79]" />
+          <div className="mx-auto flex h-16 w-16 animate-pop-in items-center justify-center rounded-full bg-[#F0FDF4]">
+            <CheckCircle2 size={36} className="text-[#16A34A]" />
           </div>
-          <h1 className="mt-6 text-3xl font-semibold text-[#4A3527]">Thank you, {customer.fullName}!</h1>
+          <h1 className="mt-6 text-3xl font-semibold text-[#0F172A]">Thank you, {customer.fullName}!</h1>
           {invoiceNumber ? (
             <p className="mt-2 text-sm font-semibold text-accent">Invoice #{invoiceNumber}</p>
           ) : null}
-          <p className="mt-4 text-sm leading-7 text-[#8A7A6D]">
+          <p className="mt-4 text-sm leading-7 text-[#64748B]">
             Your order has been sent to the shop. We will contact you soon at +92 342 9085556 to confirm details and {customer.paymentMethod === 'Cash on Delivery' ? 'prepare your pickup or delivery' : 'confirm the payment method'}.
           </p>
           {customer.paymentMethod === 'Cash on Delivery' ? (
-            <p className="mt-3 rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-xs leading-6 text-[#8A7A6D]">
-              📞 You'll receive an automated confirmation call shortly.
+            <p className="mt-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs leading-6 text-[#64748B]">
+              You'll receive an automated confirmation call shortly.
             </p>
           ) : null}
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="mt-8 inline-flex rounded-2xl bg-accent px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-lift"
+            className="mt-8 inline-flex rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover hover:shadow-lift"
           >
             Back to home
           </button>
@@ -262,178 +262,178 @@ function Checkout() {
         <title>Checkout — Fazal Paint Hardware</title>
       </Helmet>
       <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
-        <div className="order-2 rounded-3xl border border-[#F3E4D4] bg-white p-5 shadow-soft sm:p-8 lg:order-1">
-          <h1 className="text-2xl font-semibold text-[#4A3527] sm:text-3xl">Confirm your order</h1>
-          <p className="mt-3 text-sm leading-7 text-[#8A7A6D]">Fill in your contact and delivery details so the shop can confirm your order without opening external mail apps.</p>
+        <div className="order-2 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-soft sm:p-8 lg:order-1">
+          <h1 className="text-2xl font-semibold text-[#0F172A] sm:text-3xl">Confirm your order</h1>
+          <p className="mt-3 text-sm leading-7 text-[#64748B]">Fill in your contact and delivery details so the shop can confirm your order without opening external mail apps.</p>
 
           <section className="mt-10 space-y-8">
             <div>
-              <h2 className="text-xl font-semibold text-[#4A3527]">Contact information</h2>
+              <h2 className="text-xl font-semibold text-[#0F172A]">Contact information</h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-semibold text-[#4A3527]">Full Name</label>
+                  <label className="block text-sm font-semibold text-[#0F172A]">Full Name</label>
                   <input
                     type="text"
                     value={customer.fullName}
                     onChange={handleChange('fullName')}
-                    className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                   />
-                  {errors.fullName && <p className="mt-2 text-sm text-[#D64545]">{errors.fullName}</p>}
+                  {errors.fullName && <p className="mt-2 text-sm text-[#DC2626]">{errors.fullName}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-[#4A3527]">Email address</label>
+                  <label className="block text-sm font-semibold text-[#0F172A]">Email address</label>
                   <input
                     type="email"
                     value={customer.email}
                     onChange={handleChange('email')}
-                    className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                   />
-                  {errors.email && <p className="mt-2 text-sm text-[#D64545]">{errors.email}</p>}
+                  {errors.email && <p className="mt-2 text-sm text-[#DC2626]">{errors.email}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-sm font-semibold text-[#4A3527]">Phone number</label>
+                  <label className="block text-sm font-semibold text-[#0F172A]">Phone number</label>
                   <input
                     type="tel"
                     inputMode="tel"
                     value={customer.phone}
                     onChange={handleChange('phone')}
                     placeholder="03001234567"
-                    className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                   />
-                  {errors.phone && <p className="mt-2 text-sm text-[#D64545]">{errors.phone}</p>}
+                  {errors.phone && <p className="mt-2 text-sm text-[#DC2626]">{errors.phone}</p>}
                 </div>
               </div>
             </div>
 
             <div>
-              <h2 className="text-xl font-semibold text-[#4A3527]">Shipping address</h2>
+              <h2 className="text-xl font-semibold text-[#0F172A]">Shipping address</h2>
               <div className="mt-5 space-y-5">
                 <div>
-                  <label className="block text-sm font-semibold text-[#4A3527]">Street address</label>
+                  <label className="block text-sm font-semibold text-[#0F172A]">Street address</label>
                   <input
                     type="text"
                     value={customer.shippingAddress}
                     onChange={handleChange('shippingAddress')}
-                    className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                   />
-                  {errors.shippingAddress && <p className="mt-2 text-sm text-[#D64545]">{errors.shippingAddress}</p>}
+                  {errors.shippingAddress && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingAddress}</p>}
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="block text-sm font-semibold text-[#4A3527]">City</label>
+                    <label className="block text-sm font-semibold text-[#0F172A]">City</label>
                     <select
                       value={customer.shippingCity}
                       onChange={handleChange('shippingCity')}
-                      className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                     >
                       <option value="" disabled>Select city</option>
                       {shippingCityOptions.map((city) => (
                         <option key={city} value={city}>{city}</option>
                       ))}
                     </select>
-                    {errors.shippingCity && <p className="mt-2 text-sm text-[#D64545]">{errors.shippingCity}</p>}
+                    {errors.shippingCity && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingCity}</p>}
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-[#4A3527]">State / Province</label>
+                    <label className="block text-sm font-semibold text-[#0F172A]">State / Province</label>
                     <select
                       value={customer.shippingState}
                       onChange={handleChange('shippingState')}
-                      className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                     >
                       <option value="" disabled>Select province</option>
                       {Object.keys(provinceCities).map((province) => (
                         <option key={province} value={province}>{province}</option>
                       ))}
                     </select>
-                    {errors.shippingState && <p className="mt-2 text-sm text-[#D64545]">{errors.shippingState}</p>}
+                    {errors.shippingState && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingState}</p>}
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-[#4A3527]">Postal / ZIP code</label>
+                  <label className="block text-sm font-semibold text-[#0F172A]">Postal / ZIP code</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={customer.shippingPostal}
                     onChange={handleChange('shippingPostal')}
-                    className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                   />
-                  {errors.shippingPostal && <p className="mt-2 text-sm text-[#D64545]">{errors.shippingPostal}</p>}
+                  {errors.shippingPostal && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingPostal}</p>}
                 </div>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[#F3E4D4] bg-[#FFF9F4] p-5">
-              <label className="inline-flex items-center gap-3 text-sm font-semibold text-[#4A3527]">
-                <input type="checkbox" checked={customer.billingSameAsShipping} onChange={handleChange('billingSameAsShipping')} className="h-5 w-5 rounded border-[#F3E4D4] bg-white" />
+            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+              <label className="inline-flex items-center gap-3 text-sm font-semibold text-[#0F172A]">
+                <input type="checkbox" checked={customer.billingSameAsShipping} onChange={handleChange('billingSameAsShipping')} className="h-5 w-5 rounded border-[#E2E8F0] bg-white" />
                 Billing address same as shipping address
               </label>
             </div>
 
             {!customer.billingSameAsShipping && (
               <div>
-                <h2 className="text-xl font-semibold text-[#4A3527]">Billing address</h2>
+                <h2 className="text-xl font-semibold text-[#0F172A]">Billing address</h2>
                 <div className="mt-5 space-y-5">
                   <div>
-                    <label className="block text-sm font-semibold text-[#4A3527]">Street address</label>
+                    <label className="block text-sm font-semibold text-[#0F172A]">Street address</label>
                     <input
                       type="text"
                       value={customer.billingAddress}
                       onChange={handleChange('billingAddress')}
-                      className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                     />
-                    {errors.billingAddress && <p className="mt-2 text-sm text-[#D64545]">{errors.billingAddress}</p>}
+                    {errors.billingAddress && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingAddress}</p>}
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="block text-sm font-semibold text-[#4A3527]">City</label>
+                      <label className="block text-sm font-semibold text-[#0F172A]">City</label>
                       <select
                         value={customer.billingCity}
                         onChange={handleChange('billingCity')}
-                        className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                        className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                       >
                         <option value="" disabled>Select city</option>
                         {billingCityOptions.map((city) => (
                           <option key={city} value={city}>{city}</option>
                         ))}
                       </select>
-                      {errors.billingCity && <p className="mt-2 text-sm text-[#D64545]">{errors.billingCity}</p>}
+                      {errors.billingCity && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingCity}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-[#4A3527]">State / Province</label>
+                      <label className="block text-sm font-semibold text-[#0F172A]">State / Province</label>
                       <select
                         value={customer.billingState}
                         onChange={handleChange('billingState')}
-                        className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                        className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                       >
                         <option value="" disabled>Select province</option>
                         {Object.keys(provinceCities).map((province) => (
                           <option key={province} value={province}>{province}</option>
                         ))}
                       </select>
-                      {errors.billingState && <p className="mt-2 text-sm text-[#D64545]">{errors.billingState}</p>}
+                      {errors.billingState && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingState}</p>}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-[#4A3527]">Postal / ZIP code</label>
+                    <label className="block text-sm font-semibold text-[#0F172A]">Postal / ZIP code</label>
                     <input
                       type="text"
                       inputMode="numeric"
                       value={customer.billingPostal}
                       onChange={handleChange('billingPostal')}
-                      className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                     />
-                    {errors.billingPostal && <p className="mt-2 text-sm text-[#D64545]">{errors.billingPostal}</p>}
+                    {errors.billingPostal && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingPostal}</p>}
                   </div>
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-semibold text-[#4A3527]">Payment method</label>
+              <label className="block text-sm font-semibold text-[#0F172A]">Payment method</label>
               <select
                 value={customer.paymentMethod}
                 onChange={handleChange('paymentMethod')}
-                className="mt-3 w-full rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
               >
                 {paymentMethods.map((method) => (
                   <option key={method} value={method}>{method}</option>
@@ -442,30 +442,30 @@ function Checkout() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#4A3527]">Order notes</label>
+              <label className="block text-sm font-semibold text-[#0F172A]">Order notes</label>
               <textarea
                 value={customer.orderNotes}
                 onChange={handleChange('orderNotes')}
                 rows={4}
-                className="mt-3 w-full rounded-3xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+                className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
                 placeholder="Add any special instructions or delivery notes"
               />
             </div>
 
-            {errors.submission && <p className="text-sm text-[#D64545]">{errors.submission}</p>}
+            {errors.submission && <p className="text-sm text-[#DC2626]">{errors.submission}</p>}
             <button
               type="button"
               onClick={sendOrder}
               disabled={sending}
-              className={`mt-6 hidden w-full items-center justify-center rounded-2xl bg-accent px-6 py-4 text-sm font-semibold text-white shadow-soft transition-all active:scale-[0.98] hover:bg-accent-hover hover:-translate-y-0.5 hover:shadow-lift disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-[#E8DDD0] disabled:shadow-none lg:inline-flex ${sending ? 'animate-pulse-soft' : ''}`}
+              className={`mt-6 hidden w-full items-center justify-center rounded-lg bg-accent px-6 py-4 text-sm font-semibold text-white shadow-soft transition-all active:scale-[0.98] hover:bg-accent-hover hover:shadow-lift disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-[#E2E8F0] disabled:shadow-none lg:inline-flex ${sending ? 'animate-pulse-soft' : ''}`}
             >
               {sending ? 'Sending order…' : 'Confirm Order'}
             </button>
           </section>
         </div>
 
-        <aside className="order-1 rounded-3xl border border-[#F3E4D4] bg-white p-5 shadow-soft sm:p-8 lg:order-2 lg:self-start">
-          <h2 className="text-xl font-semibold text-[#4A3527]">Order summary</h2>
+        <aside className="order-1 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-soft sm:p-8 lg:order-2 lg:self-start">
+          <h2 className="text-xl font-semibold text-[#0F172A]">Order summary</h2>
 
           {/* Mobile: items list collapses behind a toggle so the total +
               "Confirm Order" button are reachable without scrolling past
@@ -477,13 +477,13 @@ function Checkout() {
             </summary>
             <div className="mt-3 space-y-3">
               {items.map((item) => (
-                <div key={item.id} className="rounded-3xl border border-[#FBE6D4] bg-[#FFF1E6] p-4">
+                <div key={item.id} className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-[#4A3527]">{item.name}</p>
-                      <p className="text-sm text-[#8A7A6D]">{item.quantity} × {formatCurrency(item.price)}</p>
+                      <p className="font-semibold text-[#0F172A]">{item.name}</p>
+                      <p className="text-sm text-[#64748B]">{item.quantity} × {formatCurrency(item.price)}</p>
                     </div>
-                    <p className="font-semibold text-[#4A3527]">{formatCurrency(item.price * item.quantity)}</p>
+                    <p className="font-semibold text-[#0F172A]">{formatCurrency(item.price * item.quantity)}</p>
                   </div>
                 </div>
               ))}
@@ -492,27 +492,27 @@ function Checkout() {
 
           <div className="mt-6 hidden space-y-4 sm:block">
             {items.map((item) => (
-              <div key={item.id} className="rounded-3xl border border-[#FBE6D4] bg-[#FFF1E6] p-4">
+              <div key={item.id} className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-[#4A3527]">{item.name}</p>
-                    <p className="text-sm text-[#8A7A6D]">{item.quantity} × {formatCurrency(item.price)}</p>
+                    <p className="font-semibold text-[#0F172A]">{item.name}</p>
+                    <p className="text-sm text-[#64748B]">{item.quantity} × {formatCurrency(item.price)}</p>
                   </div>
-                  <p className="font-semibold text-[#4A3527]">{formatCurrency(item.price * item.quantity)}</p>
+                  <p className="font-semibold text-[#0F172A]">{formatCurrency(item.price * item.quantity)}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-8 rounded-3xl bg-[#FFF9F4] p-5 text-sm text-[#8A7A6D]">
+          <div className="mt-8 rounded-xl bg-[#F8FAFC] p-5 text-sm text-[#64748B]">
             <div className="flex items-center justify-between">
               <span>Subtotal</span>
-              <span className="font-semibold text-[#4A3527]">{formatCurrency(subtotal)}</span>
+              <span className="font-semibold text-[#0F172A]">{formatCurrency(subtotal)}</span>
             </div>
             <div className="mt-3 flex items-center justify-between">
               <span>Shipping</span>
-              <span className="font-semibold text-[#4A3527]">Calculated later</span>
+              <span className="font-semibold text-[#0F172A]">Calculated later</span>
             </div>
-            <div className="mt-3 flex items-center justify-between text-base font-semibold text-[#4A3527]">
+            <div className="mt-3 flex items-center justify-between text-base font-semibold text-[#0F172A]">
               <span>Total</span>
               <span>{formatCurrency(total)}</span>
             </div>
@@ -524,17 +524,17 @@ function Checkout() {
           reachable with one thumb, without scrolling back down through
           the whole form. Hidden on desktop where the inline button is
           already always visible in the two-column layout. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#F3E4D4] bg-white/95 px-4 py-3 shadow-lift backdrop-blur-sm lg:hidden" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}>
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E2E8F0] bg-white/95 px-4 py-3 shadow-lift  lg:hidden" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-[#8A7A6D]">Total</p>
-            <p className="truncate text-lg font-semibold text-[#4A3527]">{formatCurrency(total)}</p>
+            <p className="text-xs text-[#64748B]">Total</p>
+            <p className="truncate text-lg font-semibold text-[#0F172A]">{formatCurrency(total)}</p>
           </div>
           <button
             type="button"
             onClick={sendOrder}
             disabled={sending}
-            className={`flex min-h-[48px] flex-shrink-0 items-center justify-center rounded-2xl bg-accent px-6 text-sm font-semibold text-white shadow-soft transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-[#E8DDD0] ${sending ? 'animate-pulse-soft' : ''}`}
+            className={`flex min-h-[48px] flex-shrink-0 items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-white shadow-soft transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] ${sending ? 'animate-pulse-soft' : ''}`}
           >
             {sending ? 'Sending…' : 'Confirm Order'}
           </button>

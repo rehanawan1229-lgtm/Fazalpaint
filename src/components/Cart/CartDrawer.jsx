@@ -18,7 +18,7 @@ function CartDrawer() {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-primary/40 "
           onClick={closeCart}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -35,7 +35,7 @@ function CartDrawer() {
           >
             <div className="flex items-center justify-between border-b border-border px-6 py-5">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Your cart</p>
+                <p className="text-sm font-semibold uppercase tracking-wider text-accent">Your cart</p>
                 <p className="text-sm text-text-secondary">{items.length} item(s)</p>
               </div>
               <button type="button" onClick={closeCart} className="rounded-full p-2.5 text-text-primary transition hover:bg-surface-alt active:scale-90">
@@ -44,7 +44,7 @@ function CartDrawer() {
             </div>
             <div className="thin-scroll max-h-[calc(100dvh-200px)] overflow-y-auto px-6 py-6">
               {items.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-border bg-surface p-8 text-center">
+                <div className="rounded-xl border border-dashed border-border bg-surface p-8 text-center">
                   <p className="text-sm font-semibold text-text-primary">Your cart is empty</p>
                   <p className="mt-3 text-sm text-text-secondary">Browse products to add paint, tools, and trolleys for your next project.</p>
                 </div>
@@ -59,12 +59,12 @@ function CartDrawer() {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 24, height: 0, marginTop: 0, paddingTop: 0, paddingBottom: 0 }}
                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden rounded-3xl border border-border bg-surface p-4"
+                        className="overflow-hidden rounded-xl border border-border bg-surface p-4"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-text-primary">{item.name}</p>
-                            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-text-secondary">{item.brand}</p>
+                            <p className="mt-1 text-xs uppercase tracking-wider text-text-secondary">{item.brand}</p>
                             <p className="mt-2 text-sm text-text-secondary">{item.packaging} • {item.colorName || 'Standard'}</p>
                           </div>
                           <button type="button" onClick={() => removeItem(item.id)} className="rounded-full p-1.5 text-error transition hover:bg-error-light active:scale-90">
@@ -103,7 +103,7 @@ function CartDrawer() {
                   navigate('/checkout');
                 }}
                 disabled={items.length === 0}
-                className="mt-5 w-full rounded-2xl bg-accent px-4 py-4 text-sm font-semibold text-white transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-[#E8DDD0] disabled:active:scale-100 hover:bg-accent-hover"
+                className="mt-5 w-full rounded-lg bg-accent px-4 py-4 text-sm font-semibold text-white transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] disabled:active:scale-100 hover:bg-accent-hover"
               >
                 Proceed to checkout
               </button>

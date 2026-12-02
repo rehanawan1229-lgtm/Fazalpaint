@@ -50,13 +50,13 @@ function Invoice() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
         >
           <Printer size={16} /> Print / Save as PDF
         </button>
       </div>
 
-      <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+      <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
         <div className="flex items-start justify-between border-b border-border pb-4">
           <div>
             <h1 className="text-xl font-semibold text-text-primary">Fazal Paint Hardware and Trolley House</h1>

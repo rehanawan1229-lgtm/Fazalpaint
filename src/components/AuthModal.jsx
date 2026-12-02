@@ -397,8 +397,8 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
   const { kicker, title } = titles[mode];
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex animate-fade-in items-center justify-center bg-[#4A3527]/70 px-4 py-8">
-      <div className="w-full max-w-lg animate-modal-pop rounded-[32px] border border-[#F3E4D4] bg-white p-6 shadow-soft sm:p-8">
+    <div className="fixed inset-0 z-[80] flex animate-fade-in items-center justify-center bg-[#0F2A5C]/70 px-4 py-8">
+      <div className="w-full max-w-lg animate-modal-pop rounded-[32px] border border-[#E2E8F0] bg-white p-6 shadow-soft sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             {['signup-otp', 'forgot-otp', 'forgot-reset'].includes(mode) && (
@@ -410,18 +410,18 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
                   else if (mode === 'forgot-otp') setMode('forgot-email');
                   else setMode('forgot-otp');
                 }}
-                className="mt-1 rounded-full border border-[#F3E4D4] p-2 text-[#8A7A6D] transition-colors hover:bg-[#FFF9F4]"
+                className="mt-1 rounded-full border border-[#E2E8F0] p-2 text-[#64748B] transition-colors hover:bg-[#F8FAFC]"
                 aria-label="Go back"
               >
                 <ArrowLeft size={16} />
               </button>
             )}
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">{kicker}</p>
-              <h2 className="mt-2 text-2xl font-semibold text-[#4A3527]">{title}</h2>
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">{kicker}</p>
+              <h2 className="mt-2 text-2xl font-semibold text-[#0F172A]">{title}</h2>
             </div>
           </div>
-          <button type="button" onClick={onClose} className="rounded-full border border-[#F3E4D4] p-2 text-[#8A7A6D]">
+          <button type="button" onClick={onClose} className="rounded-full border border-[#E2E8F0] p-2 text-[#64748B]">
             <X size={18} />
           </button>
         </div>
@@ -445,36 +445,36 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
                     data-google-sso-root="true"
                   />
                 </div>
-                <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#B5A594]">
-                  <span className="h-px flex-1 bg-[#F3E4D4]" /> or <span className="h-px flex-1 bg-[#F3E4D4]" />
+                <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wider text-[#64748B]">
+                  <span className="h-px flex-1 bg-[#E2E8F0]" /> or <span className="h-px flex-1 bg-[#E2E8F0]" />
                 </div>
                 <form onSubmit={handleSignupSubmit} className="space-y-4">
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#4A3527]">Full name</label>
-                    <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                      <User size={16} className="mr-3 text-[#8A7A6D]" />
-                      <input required value={form.name} onChange={(e) => setForm((c) => ({ ...c, name: e.target.value }))} placeholder="Your name" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
+                    <label className="mb-2 block text-sm font-semibold text-[#0F172A]">Full name</label>
+                    <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                      <User size={16} className="mr-3 text-[#64748B]" />
+                      <input required value={form.name} onChange={(e) => setForm((c) => ({ ...c, name: e.target.value }))} placeholder="Your name" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
                     </div>
                   </div>
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#4A3527]">Email</label>
-                    <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                      <Mail size={16} className="mr-3 text-[#8A7A6D]" />
-                      <input required type="email" value={form.email} onChange={(e) => setForm((c) => ({ ...c, email: e.target.value }))} placeholder="you@example.com" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
+                    <label className="mb-2 block text-sm font-semibold text-[#0F172A]">Email</label>
+                    <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                      <Mail size={16} className="mr-3 text-[#64748B]" />
+                      <input required type="email" value={form.email} onChange={(e) => setForm((c) => ({ ...c, email: e.target.value }))} placeholder="you@example.com" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
                     </div>
                   </div>
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#4A3527]">Password</label>
-                    <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                      <Lock size={16} className="mr-3 text-[#8A7A6D]" />
-                      <input required minLength={6} type={showPassword ? 'text' : 'password'} value={form.password} onChange={(e) => setForm((c) => ({ ...c, password: e.target.value }))} placeholder="At least 6 characters" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
-                      <button type="button" onClick={() => setShowPassword((v) => !v)} className="-mr-2 ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#8A7A6D] active:scale-90" tabIndex={-1} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                    <label className="mb-2 block text-sm font-semibold text-[#0F172A]">Password</label>
+                    <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                      <Lock size={16} className="mr-3 text-[#64748B]" />
+                      <input required minLength={6} type={showPassword ? 'text' : 'password'} value={form.password} onChange={(e) => setForm((c) => ({ ...c, password: e.target.value }))} placeholder="At least 6 characters" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
+                      <button type="button" onClick={() => setShowPassword((v) => !v)} className="-mr-2 ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#64748B] active:scale-90" tabIndex={-1} aria-label={showPassword ? 'Hide password' : 'Show password'}>
                         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
                   </div>
-                  {errorText ? <p className="rounded-2xl border border-[#F9D9D3] bg-[#FCEBEA] px-4 py-3 text-sm text-[#D64545]">{errorText}</p> : null}
-                  <button type="submit" disabled={loading} className="w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
+                  {errorText ? <p className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]">{errorText}</p> : null}
+                  <button type="submit" disabled={loading} className="w-full rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
                     {loading ? 'Please wait…' : 'Sign Up'}
                   </button>
                 </form>
@@ -484,21 +484,21 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
             {/* ---------------- SIGN UP: OTP ---------------- */}
             {mode === 'signup-otp' && (
               <div className="mt-5 space-y-6 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FDE9DC] text-accent">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#DBEAFE] text-accent">
                   <ShieldCheck size={26} />
                 </div>
-                <p className="text-sm text-[#8A7A6D]">
-                  Enter the 4-digit code sent to <span className="font-semibold text-[#4A3527]">{form.email}</span>.
+                <p className="text-sm text-[#64748B]">
+                  Enter the 4-digit code sent to <span className="font-semibold text-[#0F172A]">{form.email}</span>.
                 </p>
                 <OtpInput length={4} resetKey={otpResetKey} onComplete={handleSignupOtpComplete} />
-                {errorText ? <p className="rounded-2xl border border-[#F9D9D3] bg-[#FCEBEA] px-4 py-3 text-sm text-[#D64545]">{errorText}</p> : null}
-                {message && !errorText ? <p className="text-xs text-[#8A7A6D]">{message}</p> : null}
-                {loading ? <p className="text-xs uppercase tracking-[0.2em] text-accent">Verifying…</p> : null}
+                {errorText ? <p className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]">{errorText}</p> : null}
+                {message && !errorText ? <p className="text-xs text-[#64748B]">{message}</p> : null}
+                {loading ? <p className="text-xs uppercase tracking-wider text-accent">Verifying…</p> : null}
                 <button
                   type="button"
                   onClick={handleResendSignupOtp}
                   disabled={cooldown > 0 || loading}
-                  className="text-sm font-semibold text-accent disabled:cursor-not-allowed disabled:text-[#B5A594]"
+                  className="text-sm font-semibold text-accent disabled:cursor-not-allowed disabled:text-[#64748B]"
                 >
                   {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend Code'}
                 </button>
@@ -515,23 +515,23 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
                     data-google-sso-root="true"
                   />
                 </div>
-                <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#B5A594]">
-                  <span className="h-px flex-1 bg-[#F3E4D4]" /> or <span className="h-px flex-1 bg-[#F3E4D4]" />
+                <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wider text-[#64748B]">
+                  <span className="h-px flex-1 bg-[#E2E8F0]" /> or <span className="h-px flex-1 bg-[#E2E8F0]" />
                 </div>
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#4A3527]">Email</label>
-                    <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                      <Mail size={16} className="mr-3 text-[#8A7A6D]" />
-                      <input required type="email" value={form.email} onChange={(e) => setForm((c) => ({ ...c, email: e.target.value }))} placeholder="you@example.com" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
+                    <label className="mb-2 block text-sm font-semibold text-[#0F172A]">Email</label>
+                    <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                      <Mail size={16} className="mr-3 text-[#64748B]" />
+                      <input required type="email" value={form.email} onChange={(e) => setForm((c) => ({ ...c, email: e.target.value }))} placeholder="you@example.com" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
                     </div>
                   </div>
                   <div>
-                    <label className="mb-2 block text-sm font-semibold text-[#4A3527]">Password</label>
-                    <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                      <Lock size={16} className="mr-3 text-[#8A7A6D]" />
-                      <input required type={showPassword ? 'text' : 'password'} value={form.password} onChange={(e) => setForm((c) => ({ ...c, password: e.target.value }))} placeholder="Your password" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
-                      <button type="button" onClick={() => setShowPassword((v) => !v)} className="-mr-2 ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#8A7A6D] active:scale-90" tabIndex={-1} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                    <label className="mb-2 block text-sm font-semibold text-[#0F172A]">Password</label>
+                    <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                      <Lock size={16} className="mr-3 text-[#64748B]" />
+                      <input required type={showPassword ? 'text' : 'password'} value={form.password} onChange={(e) => setForm((c) => ({ ...c, password: e.target.value }))} placeholder="Your password" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
+                      <button type="button" onClick={() => setShowPassword((v) => !v)} className="-mr-2 ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#64748B] active:scale-90" tabIndex={-1} aria-label={showPassword ? 'Hide password' : 'Show password'}>
                         {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
@@ -543,9 +543,9 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
                   >
                     Forgot Password?
                   </button>
-                  {errorText ? <p className="rounded-2xl border border-[#F9D9D3] bg-[#FCEBEA] px-4 py-3 text-sm text-[#D64545]">{errorText}</p> : null}
-                  {message && !errorText ? <p className="rounded-2xl border border-[#DCEFE5] bg-[#EAF6F0] px-4 py-3 text-sm text-[#4E9C79]">{message}</p> : null}
-                  <button type="submit" disabled={loading} className="w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
+                  {errorText ? <p className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]">{errorText}</p> : null}
+                  {message && !errorText ? <p className="rounded-xl border border-[#DCEFE5] bg-[#F0FDF4] px-4 py-3 text-sm text-[#16A34A]">{message}</p> : null}
+                  <button type="submit" disabled={loading} className="w-full rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
                     {loading ? 'Please wait…' : 'Login'}
                   </button>
                 </form>
@@ -555,16 +555,16 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
             {/* ---------------- FORGOT PASSWORD: EMAIL ---------------- */}
             {mode === 'forgot-email' && (
               <form onSubmit={handleForgotEmailSubmit} className="mt-5 space-y-4 max-w-[400px] mx-auto w-full">
-                <p className="text-sm text-[#8A7A6D]">Enter the email you registered with — we'll send a 4-digit code to reset your password.</p>
+                <p className="text-sm text-[#64748B]">Enter the email you registered with — we'll send a 4-digit code to reset your password.</p>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#4A3527]">Email</label>
-                  <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                    <Mail size={16} className="mr-3 text-[#8A7A6D]" />
-                    <input required type="email" value={form.email} onChange={(e) => setForm((c) => ({ ...c, email: e.target.value }))} placeholder="you@example.com" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
+                  <label className="mb-2 block text-sm font-semibold text-[#0F172A]">Email</label>
+                  <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                    <Mail size={16} className="mr-3 text-[#64748B]" />
+                    <input required type="email" value={form.email} onChange={(e) => setForm((c) => ({ ...c, email: e.target.value }))} placeholder="you@example.com" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
                   </div>
                 </div>
-                {errorText ? <p className="rounded-2xl border border-[#F9D9D3] bg-[#FCEBEA] px-4 py-3 text-sm text-[#D64545]">{errorText}</p> : null}
-                <button type="submit" disabled={loading} className="w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
+                {errorText ? <p className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]">{errorText}</p> : null}
+                <button type="submit" disabled={loading} className="w-full rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
                   {loading ? 'Checking…' : 'Send Code'}
                 </button>
               </form>
@@ -573,21 +573,21 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
             {/* ---------------- FORGOT PASSWORD: OTP ---------------- */}
             {mode === 'forgot-otp' && (
               <div className="mt-5 space-y-6 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FDE9DC] text-accent">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#DBEAFE] text-accent">
                   <ShieldCheck size={26} />
                 </div>
-                <p className="text-sm text-[#8A7A6D]">
-                  Enter the 4-digit code sent to <span className="font-semibold text-[#4A3527]">{form.email}</span>.
+                <p className="text-sm text-[#64748B]">
+                  Enter the 4-digit code sent to <span className="font-semibold text-[#0F172A]">{form.email}</span>.
                 </p>
                 <OtpInput length={4} resetKey={otpResetKey} onComplete={handleForgotOtpComplete} />
-                {errorText ? <p className="rounded-2xl border border-[#F9D9D3] bg-[#FCEBEA] px-4 py-3 text-sm text-[#D64545]">{errorText}</p> : null}
-                {message && !errorText ? <p className="text-xs text-[#8A7A6D]">{message}</p> : null}
-                {loading ? <p className="text-xs uppercase tracking-[0.2em] text-accent">Verifying…</p> : null}
+                {errorText ? <p className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]">{errorText}</p> : null}
+                {message && !errorText ? <p className="text-xs text-[#64748B]">{message}</p> : null}
+                {loading ? <p className="text-xs uppercase tracking-wider text-accent">Verifying…</p> : null}
                 <button
                   type="button"
                   onClick={handleResendForgotOtp}
                   disabled={cooldown > 0 || loading}
-                  className="text-sm font-semibold text-accent disabled:cursor-not-allowed disabled:text-[#B5A594]"
+                  className="text-sm font-semibold text-accent disabled:cursor-not-allowed disabled:text-[#64748B]"
                 >
                   {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend Code'}
                 </button>
@@ -597,28 +597,28 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
             {/* ---------------- FORGOT PASSWORD: RESET ---------------- */}
             {mode === 'forgot-reset' && (
               <form onSubmit={handleResetPasswordSubmit} className="mt-5 space-y-4 max-w-[400px] mx-auto w-full">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FDE9DC] text-accent">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#DBEAFE] text-accent">
                   <KeyRound size={26} />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#4A3527]">New password</label>
-                  <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                    <Lock size={16} className="mr-3 text-[#8A7A6D]" />
-                    <input required minLength={6} type={showPassword ? 'text' : 'password'} value={newPassword.password} onChange={(e) => setNewPassword((c) => ({ ...c, password: e.target.value }))} placeholder="At least 6 characters" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
-                    <button type="button" onClick={() => setShowPassword((v) => !v)} className="-mr-2 ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#8A7A6D] active:scale-90" tabIndex={-1} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                  <label className="mb-2 block text-sm font-semibold text-[#0F172A]">New password</label>
+                  <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                    <Lock size={16} className="mr-3 text-[#64748B]" />
+                    <input required minLength={6} type={showPassword ? 'text' : 'password'} value={newPassword.password} onChange={(e) => setNewPassword((c) => ({ ...c, password: e.target.value }))} placeholder="At least 6 characters" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
+                    <button type="button" onClick={() => setShowPassword((v) => !v)} className="-mr-2 ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#64748B] active:scale-90" tabIndex={-1} aria-label={showPassword ? 'Hide password' : 'Show password'}>
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
                   </div>
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#4A3527]">Confirm new password</label>
-                  <div className="flex items-center rounded-2xl border border-[#F3E4D4] bg-[#FFF9F4] px-4 py-3">
-                    <Lock size={16} className="mr-3 text-[#8A7A6D]" />
-                    <input required minLength={6} type={showPassword ? 'text' : 'password'} value={newPassword.confirm} onChange={(e) => setNewPassword((c) => ({ ...c, confirm: e.target.value }))} placeholder="Re-enter password" className="w-full bg-transparent text-sm text-[#4A3527] outline-none" />
+                  <label className="mb-2 block text-sm font-semibold text-[#0F172A]">Confirm new password</label>
+                  <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                    <Lock size={16} className="mr-3 text-[#64748B]" />
+                    <input required minLength={6} type={showPassword ? 'text' : 'password'} value={newPassword.confirm} onChange={(e) => setNewPassword((c) => ({ ...c, confirm: e.target.value }))} placeholder="Re-enter password" className="w-full bg-transparent text-sm text-[#0F172A] outline-none" />
                   </div>
                 </div>
-                {errorText ? <p className="rounded-2xl border border-[#F9D9D3] bg-[#FCEBEA] px-4 py-3 text-sm text-[#D64545]">{errorText}</p> : null}
-                <button type="submit" disabled={loading} className="w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
+                {errorText ? <p className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]">{errorText}</p> : null}
+                <button type="submit" disabled={loading} className="w-full rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70">
                   {loading ? 'Saving…' : 'Reset Password'}
                 </button>
               </form>
@@ -627,7 +627,7 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
         </AnimatePresence>
 
         {['signup', 'login'].includes(mode) && (
-          <div className="mt-5 flex items-center justify-between text-sm text-[#8A7A6D] max-w-[400px] mx-auto w-full">
+          <div className="mt-5 flex items-center justify-between text-sm text-[#64748B] max-w-[400px] mx-auto w-full">
             <button
               type="button"
               onClick={() => { setErrorText(''); setMessage(''); setMode(mode === 'signup' ? 'login' : 'signup'); }}
@@ -635,7 +635,7 @@ function AuthModal({ open, onClose, initialMode = 'signup' }) {
             >
               {mode === 'signup' ? 'Already have an account? Login' : 'Need an account? Sign up'}
             </button>
-            <button type="button" onClick={onClose} className="font-semibold text-[#4A3527]">Close</button>
+            <button type="button" onClick={onClose} className="font-semibold text-[#0F172A]">Close</button>
           </div>
         )}
       </div>

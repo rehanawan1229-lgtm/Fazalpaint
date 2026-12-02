@@ -9,7 +9,7 @@ export const products = [
     colorName: 'White',
     price: 5000,
     image: null,
-    swatchHex: '#FFF9F4'
+    swatchHex: '#F8FAFC'
   },
   {
     id: 'master-royal-matt-7001-quarter',
@@ -21,7 +21,7 @@ export const products = [
     colorName: 'White',
     price: 1350,
     image: null,
-    swatchHex: '#FFF9F4'
+    swatchHex: '#F8FAFC'
   },
   {
     id: 'master-super-emulsion-9001-gallon',
@@ -33,7 +33,7 @@ export const products = [
     colorName: 'Soft Ivory',
     price: 1750,
     image: null,
-    swatchHex: '#FBE6D4'
+    swatchHex: '#DBEAFE'
   },
   {
     id: 'master-super-emulsion-9001-quarter',
@@ -45,7 +45,7 @@ export const products = [
     colorName: 'Soft Ivory',
     price: 600,
     image: null,
-    swatchHex: '#FBE6D4'
+    swatchHex: '#DBEAFE'
   },
   {
     id: 'master-synthetic-enamel-8-gallon',
@@ -57,7 +57,7 @@ export const products = [
     colorName: 'Signal Red',
     price: 4100,
     image: null,
-    swatchHex: '#C94A2E'
+    swatchHex: '#2563EB'
   },
   {
     id: 'master-synthetic-enamel-8-quarter',
@@ -69,7 +69,7 @@ export const products = [
     colorName: 'Signal Red',
     price: 1100,
     image: null,
-    swatchHex: '#C94A2E'
+    swatchHex: '#2563EB'
   },
   {
     id: 'master-weather-resistance-1001-gallon',
@@ -81,7 +81,7 @@ export const products = [
     colorName: 'Sand Stone',
     price: 3550,
     image: null,
-    swatchHex: '#D9A653'
+    swatchHex: '#D97706'
   },
   {
     id: 'master-weather-resistance-1001-quarter',
@@ -93,7 +93,7 @@ export const products = [
     colorName: 'Sand Stone',
     price: 975,
     image: null,
-    swatchHex: '#D9A653'
+    swatchHex: '#D97706'
   },
   {
     id: 'master-metallic-finish-301-gallon',
@@ -105,7 +105,7 @@ export const products = [
     colorName: 'Silver Pearl',
     price: 6200,
     image: null,
-    swatchHex: '#DCC9B0'
+    swatchHex: '#CBD5E1'
   },
   {
     id: 'master-matt-enamel-226-quarter',
@@ -117,7 +117,7 @@ export const products = [
     colorName: 'Brilliant White',
     price: 1250,
     image: null,
-    swatchHex: '#FFF9F4'
+    swatchHex: '#F8FAFC'
   },
   {
     id: 'berger-super-sheen-5l',
@@ -129,7 +129,7 @@ export const products = [
     colorName: 'Classic White',
     price: 3250,
     image: null,
-    swatchHex: '#FFF9F4'
+    swatchHex: '#F8FAFC'
   },
   {
     id: 'berger-exterior-emulsion-5l',
@@ -141,7 +141,7 @@ export const products = [
     colorName: 'Oyster Grey',
     price: 3950,
     image: null,
-    swatchHex: '#C7B393'
+    swatchHex: '#CBD5E1'
   },
   {
     id: 'berger-interior-emulsion-5l',
@@ -153,7 +153,7 @@ export const products = [
     colorName: 'Soft Cream',
     price: 3600,
     image: null,
-    swatchHex: '#FFF1E6'
+    swatchHex: '#EFF6FF'
   },
   {
     id: 'choice-matt-emulsion-4l',
@@ -165,7 +165,7 @@ export const products = [
     colorName: 'Pure White',
     price: 2750,
     image: null,
-    swatchHex: '#FFF9F4'
+    swatchHex: '#F8FAFC'
   },
   {
     id: 'choice-royal-matt-4l',
@@ -177,7 +177,7 @@ export const products = [
     colorName: 'Warm Beige',
     price: 2850,
     image: null,
-    swatchHex: '#EFCB7A'
+    swatchHex: '#FCD34D'
   },
   {
     id: 'hardware-steel-hammer',
@@ -213,7 +213,7 @@ export const products = [
     colorName: 'Industrial Yellow',
     price: 4800,
     image: null,
-    swatchHex: '#C99530'
+    swatchHex: '#D97706'
   },
   {
     id: 'hardware-steel-screwdriver-set',

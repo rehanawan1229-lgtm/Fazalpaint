@@ -1,8 +1,8 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ChevronUp, ChevronDown, Check, AlertCircle } from 'lucide-react';
-import { apiSwr, resolveImageUrl } from '../lib/adminApi';
+import { ChevronUp, ChevronDown, Check, AlertCircle, Ban } from 'lucide-react';
+import { apiCached, resolveImageUrl } from '../lib/adminApi';
 import { useCart } from '../components/Cart/useCart';
 import { formatCurrency } from '../lib/formatCurrency';
 import Accordion from '../components/Accordion';
@@ -22,42 +22,50 @@ function ProductDetail() {
   const [messageType, setMessageType] = useState('');
 
   useEffect(() => {
+    let alive = true;
     setSelectedSize(null);
     setSelectedColorId(null);
     setColorQuery('');
     setQuantity(1);
     setMessage('');
 
-    const loadProduct = async () => {
-      try {
-        const products = await apiSwr('/api/products?inherit=1');
-        const current = products.find((p) => String(p.id) === String(productId));
+    // Saved copy shows instantly; the fresh answer then REPLACES it, so a stock / photo change made by the
+    // admin shows up here without a second refresh.
+    const applyProducts = (products) => {
+      const list = Array.isArray(products) ? products : [];
+      const current = list.find((p) => String(p.id) === String(productId));
 
-        if (current && current.parent_product_id) {
-          const parent = products.find((p) => p.id === current.parent_product_id);
-          if (parent) {
-            setProduct(parent);
-            setProductVariants(products.filter((p) => p.parent_product_id === current.parent_product_id));
-          } else {
-            setProduct(current);
-            setProductVariants([current]);
-          }
-        } else if (current) {
-          setProduct(current);
-          const variants = products.filter((p) => p.parent_product_id === current.id);
-          setProductVariants(variants.length > 0 ? variants : [current]);
+      if (current && current.parent_product_id) {
+        const parent = list.find((p) => p.id === current.parent_product_id);
+        if (parent) {
+          setProduct(parent);
+          setProductVariants(list.filter((p) => p.parent_product_id === current.parent_product_id));
         } else {
-          setProduct(null);
+          setProduct(current);
+          setProductVariants([current]);
         }
-        setLoading(false);
-      } catch (err) {
-        console.error('Failed to load product:', err);
+      } else if (current) {
+        setProduct(current);
+        const variants = list.filter((p) => p.parent_product_id === current.id);
+        setProductVariants(variants.length > 0 ? variants : [current]);
+      } else {
+        setProduct(null);
+      }
+      setLoading(false);
+    };
+
+    apiCached('/api/products?inherit=1', (products) => {
+      if (alive) applyProducts(products);
+    }).catch((err) => {
+      console.error('Failed to load product:', err);
+      if (alive) {
         setProduct(null);
         setLoading(false);
       }
+    });
+    return () => {
+      alive = false;
     };
-
-    loadProduct();
   }, [productId]);
 
   // Unique sizes from variants
@@ -153,7 +161,7 @@ function ProductDetail() {
         colorCode: currentVariant.color_code || currentVariant.colorCode,
         swatchHex: currentVariant.swatch_hex || currentVariant.swatchHex
       });
-      showMessage('✓ Added to cart', 'success');
+      showMessage('Added to cart', 'success');
     } catch (err) {
       showMessage('Failed to add to cart', 'error');
     }
@@ -162,7 +170,7 @@ function ProductDetail() {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <p className="text-center text-[#6B6B6B]">Loading product...</p>
+        <p className="text-center text-[#64748B]">Loading product...</p>
       </div>
     );
   }
@@ -186,8 +194,8 @@ function ProductDetail() {
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-14">
         {/* Image: its background takes the selected colour (white parts of the photo blend into it) */}
         <div
-          className="flex items-center justify-center overflow-hidden rounded-none transition-colors duration-300 sm:rounded-2xl lg:self-start"
-          style={{ backgroundColor: selectedColor?.hex || '#F1F1EE' }}
+          className="flex items-center justify-center overflow-hidden rounded-none border border-border transition-colors duration-300 sm:rounded-xl lg:self-start"
+          style={{ backgroundColor: selectedColor?.hex || '#F1F5F9' }}
         >
           {imageSrc ? (
             <img
@@ -197,14 +205,14 @@ function ProductDetail() {
               className="h-56 w-full object-contain p-3 mix-blend-multiply sm:h-[26rem] sm:p-8"
             />
           ) : (
-            <div className="flex h-56 w-full items-center justify-center text-sm text-[#6B6B6B] sm:h-[26rem]">No image</div>
+            <div className="flex h-56 w-full items-center justify-center text-sm text-[#64748B] sm:h-[26rem]">No image</div>
           )}
         </div>
 
         <div>
-          {product.brand && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A8A8A]">{product.brand}</p>}
-          <h1 className="mt-1 text-[28px] font-bold leading-tight text-[#111] sm:text-4xl">{product.name}</h1>
-          {product.description && <p className="mt-3 text-[15px] leading-7 text-[#6B6B6B]">{product.description}</p>}
+          {product.brand && <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">{product.brand}</p>}
+          <h1 className="mt-1 text-[28px] font-semibold leading-tight text-text-primary sm:text-4xl">{product.name}</h1>
+          {product.description && <p className="mt-3 text-[15px] leading-7 text-[#64748B]">{product.description}</p>}
 
           <p className="mt-5 text-[32px] font-normal leading-none text-[#222] sm:text-4xl">
             {unitPrice == null ? 'Call for price' : formatCurrency(unitPrice)}
@@ -213,8 +221,8 @@ function ProductDetail() {
           {/* SIZE */}
           {sizes.length > 0 && (
             <div className="mt-6">
-              <p className="text-sm uppercase text-[#111]">
-                <span className="font-bold">Size:</span> {selectedSize}
+              <p className="text-sm uppercase text-text-primary">
+                <span className="font-semibold">Size:</span> {selectedSize}
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {sizes.map((size) => (
@@ -226,8 +234,8 @@ function ProductDetail() {
                       setColorQuery('');
                     }}
                     aria-pressed={selectedSize === size}
-                    className={`border-2 px-4 py-3 text-sm font-bold uppercase text-[#111] transition-colors ${
-                      selectedSize === size ? 'border-[#111]' : 'border-[#D6D6D6] hover:border-[#8A8A8A]'
+                    className={`rounded-lg border-2 px-4 py-3 text-sm font-semibold uppercase text-text-primary transition-colors ${
+                      selectedSize === size ? 'border-primary-600' : 'border-[#CBD5E1] hover:border-[#94A3B8]'
                     }`}
                   >
                     {size}
@@ -240,9 +248,9 @@ function ProductDetail() {
           {/* COLOR */}
           {hasColors && (
             <div className="mt-6">
-              <p className="text-sm uppercase text-[#111]">
-                <span className="font-bold">Color:</span> {colorLabel}
-                {selectedColor && !selectedColor.inStock && <span className="ml-2 font-semibold normal-case text-[#C0392B]">Out of stock</span>}
+              <p className="text-sm uppercase text-text-primary">
+                <span className="font-semibold">Color:</span> {colorLabel}
+                {selectedColor && !selectedColor.inStock && <span className="ml-2 font-semibold normal-case text-[#B91C1C]">Out of stock</span>}
               </p>
 
               {showColorGrid && colors.length >= 40 && (
@@ -252,7 +260,7 @@ function ProductDetail() {
                   onChange={(e) => setColorQuery(e.target.value)}
                   placeholder="Search color name or code"
                   aria-label="Search color name or code"
-                  className="mt-3 w-full border-b-2 border-[#D6D6D6] bg-transparent py-2 text-base text-[#111] placeholder:text-[#9A9A9A] focus:border-[#111] focus:outline-none"
+                  className="mt-3 w-full border-b-2 border-[#CBD5E1] bg-transparent py-2 text-base text-text-primary placeholder:text-[#9A9A9A] focus:border-primary-600 focus:outline-none"
                 />
               )}
 
@@ -269,20 +277,22 @@ function ProductDetail() {
                         title={label}
                         aria-label={label}
                         aria-pressed={active}
-                        className={`relative aspect-square border border-black/10 transition-transform ${
-                          active ? 'ring-2 ring-[#111] ring-offset-2' : 'hover:scale-105'
-                        } ${color.inStock ? '' : 'opacity-40'}`}
-                        style={{ backgroundColor: color.hex || '#E8E8E8' }}
+                        className={`relative aspect-square rounded-md border border-black/10 transition-transform ${
+                          active ? 'ring-2 ring-primary-600 ring-offset-2' : 'hover:scale-105'
+                        } ${color.inStock ? '' : 'opacity-70'}`}
+                        style={{ backgroundColor: color.hex || '#E2E8F0' }}
                       >
                         {!color.inStock && (
                           <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                            <span className="h-px w-[135%] rotate-45 bg-[#111]" />
+                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white shadow-sm">
+                              <Ban size={17} strokeWidth={2.6} className="text-red-600" />
+                            </span>
                           </span>
                         )}
                       </button>
                     );
                   })}
-                  {visibleColors.length === 0 && <p className="col-span-full py-2 text-sm text-[#6B6B6B]">No color matches "{colorQuery}"</p>}
+                  {visibleColors.length === 0 && <p className="col-span-full py-2 text-sm text-[#64748B]">No color matches "{colorQuery}"</p>}
                 </div>
               )}
             </div>
@@ -290,8 +300,8 @@ function ProductDetail() {
 
           {/* QUANTITY */}
           <div className="mt-7 flex items-center gap-6">
-            <p className="text-sm font-bold uppercase text-[#111]">Quantity:</p>
-            <div className="flex h-14 w-28 items-stretch border-2 border-[#D6D6D6]">
+            <p className="text-sm font-semibold uppercase text-text-primary">Quantity:</p>
+            <div className="flex h-14 w-28 items-stretch rounded-lg border-2 border-[#CBD5E1]">
               <input
                 type="number"
                 inputMode="numeric"
@@ -299,13 +309,13 @@ function ProductDetail() {
                 value={quantity}
                 onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
                 aria-label="Quantity"
-                className="w-full min-w-0 bg-transparent pl-4 text-base text-[#111] [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                className="w-full min-w-0 bg-transparent pl-4 text-base text-text-primary [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               <div className="flex w-9 flex-col items-center justify-center">
-                <button type="button" onClick={() => setQuantity(quantity + 1)} aria-label="Increase quantity" className="flex h-1/2 w-full items-center justify-center text-[#111] active:bg-black/5">
+                <button type="button" onClick={() => setQuantity(quantity + 1)} aria-label="Increase quantity" className="flex h-1/2 w-full items-center justify-center text-text-primary active:bg-black/5">
                   <ChevronUp size={18} />
                 </button>
-                <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity" className="flex h-1/2 w-full items-center justify-center text-[#111] active:bg-black/5">
+                <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity" className="flex h-1/2 w-full items-center justify-center text-text-primary active:bg-black/5">
                   <ChevronDown size={18} />
                 </button>
               </div>
@@ -314,8 +324,8 @@ function ProductDetail() {
 
           {message && (
             <div
-              className={`mt-4 flex items-center gap-2 px-3 py-2.5 text-sm font-semibold ${
-                messageType === 'error' ? 'bg-[#FCEBEA] text-[#C0392B]' : 'bg-[#EAF6F0] text-[#2E7D5B]'
+              className={`mt-4 flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold ${
+                messageType === 'error' ? 'bg-[#FEF2F2] text-[#B91C1C]' : 'bg-success-light text-success'
               }`}
             >
               {messageType === 'error' ? <AlertCircle size={16} /> : <Check size={16} />}
@@ -328,8 +338,8 @@ function ProductDetail() {
             type="button"
             onClick={handleAddToCart}
             disabled={outOfStock}
-            className={`mt-5 w-full py-5 text-sm font-bold uppercase tracking-wide transition-colors ${
-              outOfStock ? 'cursor-not-allowed bg-[#D6D6D6] text-[#6B6B6B]' : 'bg-[#111] text-white active:bg-[#333] lg:hover:bg-[#333]'
+            className={`mt-5 w-full rounded-lg py-4 text-sm font-semibold uppercase tracking-wide transition-colors ${
+              outOfStock ? 'cursor-not-allowed bg-[#CBD5E1] text-[#64748B]' : 'bg-primary-600 text-white hover:bg-primary-700'
             }`}
           >
             {outOfStock ? 'Out of stock' : 'Add to cart'}
@@ -343,8 +353,8 @@ function ProductDetail() {
               <Accordion.Item title="Returns & exchanges">
                 <div className="space-y-2">
                   <p>All sales are final — we do not accept standard returns or exchanges. However, if your item is defective or damaged, please contact us for support:</p>
-                  <p>📲 WhatsApp: +92 342 9085556</p>
-                  <p>✉️ Email: fazalpainthardware@gmail.com</p>
+                  <p>WhatsApp: +92 342 9085556</p>
+                  <p>Email: fazalpainthardware@gmail.com</p>
                 </div>
               </Accordion.Item>
               <Accordion.Item title="Why shop at Fazal Paint Hardware">

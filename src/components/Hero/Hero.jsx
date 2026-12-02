@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
-import { api, apiCached, uploadImage } from '../../lib/adminApi';
+import { api, apiCached, uploadImage, markDataChanged } from '../../lib/adminApi';
 
 const defaultHeroTexts = [
   { label: 'Trusted Since 1982' },
@@ -49,6 +49,7 @@ function Hero() {
     const normalized = value.trim() || defaultHeroTexts[index].label;
     try {
       await api('/api/admin/content', { method: 'PUT', body: { key: `hero_text_${index}`, value: normalized } });
+      markDataChanged();
       setHeroTexts((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, label: normalized } : item));
       setEditingTextIndex(null);
       setDraftText('');
@@ -65,6 +66,7 @@ function Hero() {
     try {
       const result = await uploadImage(file);
       await api('/api/admin/content', { method: 'PUT', body: { key: 'hero_image_url', value: result.url } });
+      markDataChanged();
       setHeroContent((current) => ({ ...current, hero_image_url: result.url }));
       setMessage('Hero photo updated');
     } catch {
@@ -88,6 +90,7 @@ function Hero() {
     if (!isAdmin || !editMode) return;
     try {
       await api('/api/admin/content', { method: 'PUT', body: { key: 'hero_image_position', value: heroPosition } });
+      markDataChanged();
       setMessage('Hero image position saved');
     } catch {
       setMessage('Unable to save hero position');
@@ -100,113 +103,99 @@ function Hero() {
   // used everywhere (there's only one upload slot) — otherwise mobile and
   // desktop each get their own purpose-made image.
   const desktopImageUrl = heroContent.hero_image_url || '/hero-banner.webp';
-   const mobileImageUrl = heroContent.hero_image_url || '/hero-banner-mobile.webp';
+  // Admin edit mode: each text can still be clicked and edited (same keys hero_text_0..3 as before).
+  const editable = isAdmin && editMode;
+  const usingDefaultPoster = !heroContent.hero_image_url;
+  const renderText = (index, Tag, className) => {
+    const label = heroTexts[index]?.label;
+    if (editable) {
+      return (
+        <button
+          type="button"
+          className="block w-full rounded-lg border border-dashed border-amber-400 bg-black/30 px-3 py-2 text-left text-white"
+          onClick={() => {
+            setEditingTextIndex(index);
+            setDraftText(label);
+          }}
+        >
+          {label}
+        </button>
+      );
+    }
+    return <Tag className={className}>{label}</Tag>;
+  };
+
   return (
-    <section className="relative bg-[#4A3527] text-white">
-      {/* FIX: removed the old scroll-jacking wrapper (min-h-[300vh] track +
-          sticky min-h-screen inner container). That setup added extra page
-          height beyond one screen, so combined with the nav bar above it,
-          the poster never fully fit inside a single 100% browser view —
-          only shrinking everything via browser zoom-out made it visible.
-          This is now a plain, static, full-width banner sized to the
-          viewport height below the nav bar, so it always fits at 100% zoom
-          with no scrolling or zooming required. */}
-      {/* MOBILE FIX: the banner graphic is a wide poster (title text baked
-          across its full width). At sm and up, sizing the box to the
-          viewport height and using object-cover looks great because the
-          box is roughly as wide as it is tall. On a narrow phone, that same
-          viewport-height box is tall and skinny, so object-cover zoomed in
-          and sliced the left/right edges off — cutting the title text.
-          Below sm we now size the box by the poster's own aspect ratio and
-          use object-contain, so the *entire* poster is always visible
-          (letterboxed with the same dark background, never cropped). sm+
-          keeps the original full-bleed viewport-height object-cover look. */}
-      <motion.div
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full overflow-hidden aspect-[3/2] sm:aspect-auto sm:h-[calc(100dvh-72px)] sm:min-h-[420px]"
-      >
-        {isAdmin && editMode ? (
-          <div className="absolute left-4 top-4 z-20 flex flex-wrap items-center gap-2 rounded-full border border-dashed border-[#F5B942] bg-[#4A3527]/80 px-3 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FFF9F4] backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-            Admin image tools
-          </div>
-        ) : null}
-        <picture>
-          {/* Below the sm breakpoint (640px), load the dedicated mobile crop
-              instead of the wide desktop banner. */}
-          <source media="(max-width: 639px)" srcSet={mobileImageUrl} />
-          <img
-            src={desktopImageUrl}
-            alt="Fazal Paint Hardware — Shop showcase"
-            fetchpriority="high"
-            decoding="async"
-            className={`h-full w-full bg-[#4A3527] object-contain sm:object-cover ${isAdmin && editMode ? 'cursor-grab' : ''}`}
-            style={{ objectPosition: heroPosition }}
-            onMouseDown={(event) => {
-              if (!isAdmin || !editMode) return;
-              setIsDragging(true);
-              handlePositionDrag(event, event.currentTarget);
-            }}
-            onMouseMove={(event) => {
-              if (!isAdmin || !editMode || !isDragging) return;
-              handlePositionDrag(event, event.currentTarget);
-            }}
-            onMouseUp={() => {
-              if (!isAdmin || !editMode) return;
+    <section className="bg-white sm:px-6 sm:pt-5">
+      {/* One flat blue panel: text on the left, the shop photo on the right.
+          The only gradient on the site is the overlay that keeps the text readable over the photo. */}
+      <div className="relative mx-auto max-w-7xl overflow-hidden bg-primary-900 text-white sm:rounded-xl">
+        {/* The default poster has the shop name/phone baked into its LEFT side, so the default photo is
+            zoomed toward its right (product) side. A photo uploaded by the admin is shown normally. */}
+        {/* TODO: replace with real photo — upload a shop / shelf photo with "Replace Photo" (admin edit mode) */}
+        <img
+          src={desktopImageUrl}
+          alt="Fazal Paint Hardware — paints and hardware on display"
+          fetchpriority="high"
+          decoding="async"
+          width="1915"
+          height="821"
+          className={`absolute inset-0 h-full w-full object-cover opacity-40 sm:opacity-100 ${usingDefaultPoster ? 'origin-right scale-[1.75]' : ''} ${editable ? 'cursor-grab' : ''}`}
+          style={{ objectPosition: usingDefaultPoster ? 'right center' : heroPosition }}
+          onMouseDown={(event) => {
+            if (!editable) return;
+            setIsDragging(true);
+            handlePositionDrag(event, event.currentTarget);
+          }}
+          onMouseMove={(event) => {
+            if (!editable || !isDragging) return;
+            handlePositionDrag(event, event.currentTarget);
+          }}
+          onMouseUp={() => {
+            if (!editable) return;
+            setIsDragging(false);
+            saveHeroPosition();
+          }}
+          onMouseLeave={() => {
+            if (!editable) return;
+            if (isDragging) {
               setIsDragging(false);
               saveHeroPosition();
-            }}
-            onMouseLeave={() => {
-              if (!isAdmin || !editMode) return;
-              if (isDragging) {
-                setIsDragging(false);
-                saveHeroPosition();
-              }
-            }}
-          />
-        </picture>
-        {isAdmin && editMode ? (
-          <div className="absolute right-4 top-4 z-20 flex flex-wrap gap-2">
-            <label className="cursor-pointer rounded-full border border-dashed border-[#F5B942] bg-[#4A3527]/80 px-3 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#FFF9F4] backdrop-blur">
+            }
+          }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-900 via-primary-900/85 to-primary-900/10" />
+
+        {editable ? (
+          <div className="absolute right-3 top-3 z-20 flex flex-wrap gap-2">
+            <label className="cursor-pointer rounded-lg border border-dashed border-amber-400 bg-primary-900/90 px-3 py-2 text-xs font-semibold text-white">
               Replace Photo
               <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleImageUpload} />
             </label>
           </div>
         ) : null}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#4A3527]/90 via-transparent to-transparent" />
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-8 hidden justify-center px-4 sm:flex">
-          <div className="grid w-full max-w-3xl gap-3 text-center">
-            {heroTexts.map((item, index) => (
-              <motion.div
-                key={`${item.label}-${index}`}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.25 + index * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {isAdmin && editMode ? (
-                  <button
-                    type="button"
-                    className="pointer-events-auto mx-auto inline-flex rounded-full border border-dashed border-[#F5B942] bg-black/70 px-4 py-2 text-xs uppercase tracking-[0.24em] text-[#FFF9F4] shadow-soft sm:text-sm"
-                    onClick={() => {
-                      setEditingTextIndex(index);
-                      setDraftText(item.label);
-                    }}
-                  >
-                    {item.label}
-                  </button>
-                ) : (
-                  <div className="mx-auto inline-flex rounded-full bg-black/60 px-4 py-2 text-xs uppercase tracking-[0.24em] text-[#FFF9F4] shadow-soft sm:text-sm">
-                    {item.label}
-                  </div>
-                )}
-              </motion.div>
-            ))}
+        <div className="relative z-10 max-w-xl px-5 py-12 sm:px-10 sm:py-16 lg:py-20">
+          {renderText(0, 'p', 'text-sm font-medium text-primary-200')}
+          <div className="mt-3">{renderText(1, 'h1', 'text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem]')}</div>
+          <div className="mt-4">{renderText(2, 'p', 'text-base leading-7 text-primary-100 sm:text-lg')}</div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              to="/products"
+              className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-primary-900 transition-colors hover:bg-primary-50"
+            >
+              Shop Products
+            </Link>
+            <Link
+              to="/account"
+              className="inline-flex items-center justify-center rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Get a Quotation
+            </Link>
           </div>
+          <div className="mt-6">{renderText(3, 'p', 'text-sm text-primary-200')}</div>
         </div>
-      </motion.div>
+      </div>
 
       {editingTextIndex !== null ? (
         <div className="mx-auto mt-4 max-w-xl px-4">
@@ -221,12 +210,12 @@ function Hero() {
               }
             }}
             onBlur={() => handleHeroTextSave(editingTextIndex, draftText)}
-            className="w-full rounded-2xl border border-[#F5B942] bg-[#FFF9F4] px-4 py-3 text-sm text-[#4A3527]"
+            className="w-full rounded-lg border border-primary-500 bg-white px-4 py-3 text-sm text-text-primary"
           />
         </div>
       ) : null}
-      {message ? <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-[#F5B942] px-4">{message}</p> : null}
-      {uploadingImage ? <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-[#F5B942] px-4">Uploading image…</p> : null}
+      {message ? <p className="mx-auto mt-4 max-w-3xl px-4 text-center text-sm text-primary-700">{message}</p> : null}
+      {uploadingImage ? <p className="mx-auto mt-4 max-w-3xl px-4 text-center text-sm text-primary-700">Uploading image…</p> : null}
     </section>
   );
 }

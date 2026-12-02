@@ -1,29 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PAGE_GROUPS } from '../../data/sitePages';
 import { MapPin, Phone, Clock3, MessageSquare, Edit2, Check, X, Instagram, Facebook, Youtube, Music2, Eye, EyeOff } from 'lucide-react';
-import { api, apiCached } from '../../lib/adminApi';
+import { api, apiCached, markDataChanged } from '../../lib/adminApi';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { BRANCHES, SHOP } from '../../data/shopInfo';
 
-// Every page of the website is reachable from the footer.
-const SHOP_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/products', label: 'Products' },
-  { to: '/brands', label: 'Brands' },
-  { to: '/branches', label: 'Branches' }
-];
-const HELP_LINKS = [
-  { to: '/track-order', label: 'Track order' },
-  { to: '/faq', label: 'FAQ' },
-  { to: '/delivery', label: 'Delivery & payment' },
-  { to: '/returns', label: 'Returns' },
-  { to: '/contact', label: 'Contact' }
-];
-const COMPANY_LINKS = [
-  { to: '/about', label: 'About us' },
-  { to: '/privacy', label: 'Privacy policy' },
-  { to: '/terms', label: 'Terms & conditions' }
-];
+// Every page of the website is reachable from the footer (the header only keeps the pages people use most).
+// The groups come from src/data/sitePages.js, so the footer and the Sitemap page always match.
 const ADMIN_LINKS = [
   { to: '/admin/products', label: 'Products' },
   { to: '/admin/orders', label: 'Orders' },
@@ -32,13 +16,13 @@ const ADMIN_LINKS = [
   { to: '/admin/tools', label: 'Tools' }
 ];
 
-const footerLinkClass = 'block py-2 transition-colors hover:text-white';
+const footerLinkClass = 'block py-1.5 text-sm transition-colors hover:text-white';
 
 function FooterGroup({ title, children }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5B942]">{title}</p>
-      <ul className="mt-2 text-sm text-[#F3E4D4]">{children}</ul>
+      <p className="text-sm font-medium text-white">{title}</p>
+      <ul className="mt-3 text-primary-200">{children}</ul>
     </div>
   );
 }
@@ -52,6 +36,14 @@ const PLATFORM_META = {
   youtube: { label: 'YouTube', icon: Youtube }
 };
 const PLATFORM_ORDER = ['instagram', 'facebook', 'tiktok', 'youtube'];
+
+const groupItems = (title) => PAGE_GROUPS.find((group) => group.title === title)?.items || [];
+const FOOTER_GROUPS = [
+  { title: 'Shop', items: groupItems('Shop') },
+  { title: 'Tools & guides', items: [...groupItems('Tools'), ...groupItems('Guides')] },
+  { title: 'Help', items: groupItems('Help') },
+  { title: 'Company', items: groupItems('Company') }
+];
 
 function Footer() {
   const { isAdmin, editMode, user } = useAdminAuth();
@@ -100,6 +92,7 @@ function Footer() {
     setLoading(true);
     try {
       await api(`/api/admin/social-links/${platform}`, { method: 'PUT', body: { url: editUrl } });
+      markDataChanged();
       setSocialLinks((prev) => ({ ...prev, [platform]: editUrl }));
       setAdminSocialLinks((prev) => prev.map((row) => (row.platform === platform ? { ...row, url: editUrl } : row)));
       setEditingSocial(null);
@@ -151,144 +144,165 @@ function Footer() {
       })
     : PLATFORM_ORDER.filter((platform) => socialLinks[platform]).map((platform) => ({ platform, url: socialLinks[platform], visible: true }));
 
+  const socialEditing = isAdmin && editMode;
+
   return (
-    <footer className="border-t border-border bg-primary text-bg-light">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_2fr_1fr] lg:gap-12">
+    <footer className="bg-primary-900 text-white">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-12 sm:px-6">
+        <div className="grid gap-10 lg:grid-cols-[1.25fr_2.75fr] lg:gap-16">
           {/* Shop details */}
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#F5B942]">Fazal Paint Hardware</p>
-            <h2 className="mt-3 text-2xl font-semibold">Trusted since 1982</h2>
-            <p className="mt-3 max-w-md text-sm text-[#F3E4D4]">
-              Fazal Paint Hardware and Trolley House, Bannu Road, Dera Ismail Khan. Paints, hardware, tools and trolleys.
-            </p>
-            <ul className="mt-5 space-y-4 text-sm text-[#F3E4D4]">
+            <p className="text-lg font-semibold text-white">Fazal Paint Hardware</p>
+            <p className="mt-1 text-sm text-primary-200">and Trolley House · Since 1982</p>
+            <ul className="mt-6 space-y-4 text-sm text-primary-200">
               {BRANCHES.map((branch) => (
-                <li key={branch.id} className="flex items-start gap-2">
-                  <MapPin size={18} className="mt-0.5 flex-shrink-0" />
+                <li key={branch.id} className="flex gap-3">
+                  <MapPin size={16} className="mt-0.5 flex-shrink-0" />
                   <span>
-                    {branch.name}: {branch.landmark}
-                    <br />
-                    <a href={branch.mobileHref} className="hover:text-white">{branch.mobile}</a>
-                    {' · '}
-                    <a href={branch.landlineHref} className="hover:text-white">{branch.landline}</a>
+                    <span className="block font-medium text-white">{branch.name}</span>
+                    <span className="block">{branch.landmark}</span>
+                    <span className="mt-0.5 block">
+                      <a href={branch.mobileHref} className="hover:text-white">{branch.mobile}</a>
+                      {' · '}
+                      <a href={branch.landlineHref} className="hover:text-white">{branch.landline}</a>
+                    </span>
                   </span>
                 </li>
               ))}
-              <li className="flex items-start gap-2">
-                <Clock3 size={18} className="mt-0.5 flex-shrink-0" />
+              <li className="flex items-center gap-3">
+                <Clock3 size={16} className="flex-shrink-0" />
                 <span>{SHOP.hours}</span>
               </li>
-              <li className="flex items-start gap-2">
-                <MessageSquare size={18} className="mt-0.5 flex-shrink-0" />
+              <li className="flex items-center gap-3">
+                <MessageSquare size={16} className="flex-shrink-0" />
                 <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="hover:text-white">WhatsApp {SHOP.whatsappDisplay}</a>
               </li>
             </ul>
-          </div>
 
-          {/* All pages */}
-          <div className="grid grid-cols-2 content-start gap-x-6 gap-y-8 sm:grid-cols-3">
-            <FooterGroup title="Shop">
-              {SHOP_LINKS.map((item) => (
-                <li key={item.to}><Link to={item.to} className={footerLinkClass}>{item.label}</Link></li>
-              ))}
-            </FooterGroup>
-            <FooterGroup title="Help">
-              {HELP_LINKS.map((item) => (
-                <li key={item.to}><Link to={item.to} className={footerLinkClass}>{item.label}</Link></li>
-              ))}
-            </FooterGroup>
-            <FooterGroup title="Company">
-              {COMPANY_LINKS.map((item) => (
-                <li key={item.to}><Link to={item.to} className={footerLinkClass}>{item.label}</Link></li>
-              ))}
-            </FooterGroup>
-            <FooterGroup title="My account">
-              {user ? (
-                <li><Link to="/account" className={footerLinkClass}>My account</Link></li>
-              ) : (
-                <li>
-                  <button type="button" onClick={() => window.dispatchEvent(new Event('open-auth-modal'))} className={`${footerLinkClass} w-full text-left`}>
-                    Login / Sign up
-                  </button>
-                </li>
-              )}
-              <li><Link to="/checkout" className={footerLinkClass}>Checkout</Link></li>
-            </FooterGroup>
-            {isAdmin ? (
-              <FooterGroup title="Admin">
-                {ADMIN_LINKS.map((item) => (
-                  <li key={item.to}><Link to={item.to} className={footerLinkClass}>{item.label}</Link></li>
-                ))}
-              </FooterGroup>
+            {/* Social: a tidy row of icons. In admin edit mode the full editable list is shown instead. */}
+            {socialEditing ? (
+              <div className="mt-6">
+                <p className="mb-3 text-sm font-medium text-white">Social links</p>
+            <ul className="space-y-3 text-sm">
+                  {platformsToRender.map(({ platform, url, visible }) => {
+                    const meta = PLATFORM_META[platform];
+                    const Icon = meta?.icon;
+                    const linkUrl = url || 'https://example.com';
+                    return (
+                      <li key={platform} className="flex items-center justify-between gap-2 group">
+                        {editingSocial === platform ? (
+                          <div className="flex w-full gap-2">
+                            <input
+                              type="text"
+                              value={editUrl}
+                              onChange={(e) => setEditUrl(e.target.value)}
+                              placeholder="Enter URL"
+                              className="flex-1 rounded border border-[#F59E0B] bg-[#0B1F45] px-2 py-1 text-xs text-white"
+                            />
+                            <button onClick={() => handleSaveSocial(platform)} disabled={loading} className="rounded p-1 transition-colors hover:bg-[#1E3A8A]">
+                              <Check size={16} className="text-[#16A34A]" />
+                            </button>
+                            <button onClick={handleCancelEdit} className="rounded p-1 transition-colors hover:bg-[#1E3A8A]">
+                              <X size={16} className="text-[#DC2626]" />
+                            </button>
+                          </div>
+                        ) : (
+                          <>
+                            <a
+                              href={linkUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`flex items-center gap-2 py-1.5 transition-colors ${visible ? 'text-primary-200 hover:text-white' : 'text-primary-200/50 line-through'}`}
+                            >
+                              {Icon ? <Icon size={16} /> : null}
+                              {meta?.label || platform}
+                              {!visible && isAdmin && editMode ? <span className="text-[10px] uppercase tracking-wide text-amber-400">(hidden)</span> : null}
+                            </a>
+                            {isAdmin && editMode && (
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleVisibility(platform, !visible)}
+                                  disabled={togglingPlatform === platform}
+                                  title={visible ? 'Hide from public footer' : 'Show on public footer'}
+                                  className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#1E3A8A] active:scale-90"
+                                >
+                                  {visible ? <Eye size={16} className="text-primary-200" /> : <EyeOff size={16} className="text-amber-400" />}
+                                </button>
+                                <button type="button" onClick={() => handleEditSocial(platform, url)} className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#1E3A8A] active:scale-90">
+                                  <Edit2 size={16} className="text-primary-200" />
+                                </button>
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : platformsToRender.length > 0 ? (
+              <div className="mt-6 flex gap-2">
+                {platformsToRender.map(({ platform, url }) => {
+                  const meta = PLATFORM_META[platform];
+                  const Icon = meta?.icon;
+                  return (
+                    <a
+                      key={platform}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={meta?.label || platform}
+                      title={meta?.label || platform}
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-primary-200 transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      {Icon ? <Icon size={17} strokeWidth={1.8} /> : null}
+                    </a>
+                  );
+                })}
+              </div>
             ) : null}
           </div>
 
-          {/* Social */}
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#F5B942]">Follow us</p>
-            <ul className="mt-4 space-y-3 text-sm">
-              {platformsToRender.map(({ platform, url, visible }) => {
-                const meta = PLATFORM_META[platform];
-                const Icon = meta?.icon;
-                const linkUrl = url || 'https://example.com';
-                return (
-                  <li key={platform} className="flex items-center justify-between gap-2 group">
-                    {editingSocial === platform ? (
-                      <div className="flex w-full gap-2">
-                        <input
-                          type="text"
-                          value={editUrl}
-                          onChange={(e) => setEditUrl(e.target.value)}
-                          placeholder="Enter URL"
-                          className="flex-1 rounded border border-[#F5B942] bg-[#3A2A1D] px-2 py-1 text-xs text-white"
-                        />
-                        <button onClick={() => handleSaveSocial(platform)} disabled={loading} className="rounded p-1 transition-colors hover:bg-[#5C4433]">
-                          <Check size={16} className="text-[#4E9C79]" />
-                        </button>
-                        <button onClick={handleCancelEdit} className="rounded p-1 transition-colors hover:bg-[#5C4433]">
-                          <X size={16} className="text-[#D64545]" />
-                        </button>
-                      </div>
+          {/* All pages */}
+          <div className="grid grid-cols-2 content-start gap-x-8 gap-y-9 sm:grid-cols-4">
+            {FOOTER_GROUPS.map((group) => (
+              <FooterGroup key={group.title} title={group.title}>
+                {group.items.map(({ to, label }) => (
+                  <li key={to}><Link to={to} className={footerLinkClass}>{label}</Link></li>
+                ))}
+                {group.title === 'Company' && (
+                  <>
+                    {user ? (
+                      <li><Link to="/account" className={footerLinkClass}>My account</Link></li>
                     ) : (
-                      <>
-                        <a
-                          href={linkUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`flex items-center gap-2 py-1.5 transition-colors ${visible ? 'text-[#F3E4D4] hover:text-white' : 'text-[#A08D7D] line-through'}`}
-                        >
-                          {Icon ? <Icon size={16} /> : null}
-                          {meta?.label || platform}
-                          {!visible && isAdmin && editMode ? <span className="text-[10px] uppercase tracking-wide text-[#D9A653]">(hidden)</span> : null}
-                        </a>
-                        {isAdmin && editMode && (
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleVisibility(platform, !visible)}
-                              disabled={togglingPlatform === platform}
-                              title={visible ? 'Hide from public footer' : 'Show on public footer'}
-                              className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#5C4433] active:scale-90"
-                            >
-                              {visible ? <Eye size={16} className="text-[#F5B942]" /> : <EyeOff size={16} className="text-[#D9A653]" />}
-                            </button>
-                            <button type="button" onClick={() => handleEditSocial(platform, url)} className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#5C4433] active:scale-90">
-                              <Edit2 size={16} className="text-[#F5B942]" />
-                            </button>
-                          </div>
-                        )}
-                      </>
+                      <li>
+                        <button type="button" onClick={() => window.dispatchEvent(new Event('open-auth-modal'))} className={`${footerLinkClass} w-full text-left`}>
+                          Login / Sign up
+                        </button>
+                      </li>
                     )}
-                  </li>
-                );
-              })}
-            </ul>
+                    <li><Link to="/checkout" className={footerLinkClass}>Checkout</Link></li>
+                  </>
+                )}
+              </FooterGroup>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="border-t border-[#3A2A1D] px-4 py-6 text-center text-xs text-[#DCC9B0]">
-        © {new Date().getFullYear()} Fazal Paint Hardware and Trolley House. All rights reserved.
+
+        {isAdmin ? (
+          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-5 text-sm text-primary-200">
+            <span className="font-medium text-white">Admin</span>
+            {ADMIN_LINKS.map((item) => (
+              <Link key={item.to} to={item.to} className="py-1 transition-colors hover:text-white">{item.label}</Link>
+            ))}
+          </div>
+        ) : null}
+
+        <div className="mt-8 flex flex-col gap-1 border-t border-white/10 pt-6 text-xs text-primary-200 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Fazal Paint Hardware and Trolley House. All rights reserved.</span>
+          <span>Bannu Road, Dera Ismail Khan</span>
+        </div>
       </div>
     </footer>
   );

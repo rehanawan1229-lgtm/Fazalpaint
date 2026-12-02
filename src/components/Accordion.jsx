@@ -40,7 +40,7 @@ function AccordionItem({ title, children, defaultOpen = false }) {
 }
 
 function Accordion({ children, className = '' }) {
-  return <div className={`rounded-3xl border border-border bg-surface px-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-xl border border-border bg-surface px-5 ${className}`}>{children}</div>;
 }
 
 Accordion.Item = AccordionItem;

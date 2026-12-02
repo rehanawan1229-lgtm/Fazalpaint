@@ -52,23 +52,23 @@ function Brands() {
         />
       </Helmet>
 
-      <Reveal as="section" className="rounded-3xl border border-[#F3E4D4] bg-white p-8 shadow-soft">
-        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Brands</p>
-        <h1 className="mt-4 text-3xl font-semibold text-[#4A3527]">Brands we carry</h1>
-        <p className="mt-4 text-sm leading-7 text-[#8A7A6D]">Pick a brand to see what we have online. Not listed yet? Ask us, the shop may have it in stock.</p>
+      <Reveal as="section" className="rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+        <p className="text-sm font-semibold uppercase tracking-wider text-accent">Brands</p>
+        <h1 className="mt-4 text-3xl font-semibold text-[#0F172A]">Brands we carry</h1>
+        <p className="mt-4 text-sm leading-7 text-[#64748B]">Pick a brand to see what we have online. Not listed yet? Ask us, the shop may have it in stock.</p>
       </Reveal>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card, index) => (
-          <Reveal key={card.key} delay={index * 0.07} className="flex flex-col rounded-3xl border border-[#F3E4D4] bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-            <h2 className="text-xl font-semibold text-[#4A3527]">{card.title}</h2>
-            <p className="mt-3 flex-1 text-sm leading-7 text-[#8A7A6D]">{card.text}</p>
+          <Reveal key={card.key} delay={index * 0.07} className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-soft transition-all duration-300 hover:shadow-lift">
+            <h2 className="text-xl font-semibold text-[#0F172A]">{card.title}</h2>
+            <p className="mt-3 flex-1 text-sm leading-7 text-[#64748B]">{card.text}</p>
             {card.count > 0 ? (
-              <Link to={card.to} className="mt-6 inline-flex w-fit rounded-2xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent-hover">
+              <Link to={card.to} className="mt-6 inline-flex w-fit rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent-hover">
                 Browse {card.count} products
               </Link>
             ) : (
-              <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-fit rounded-2xl border border-[#F3E4D4] px-4 py-2.5 text-sm font-semibold text-[#4A3527] transition-all hover:shadow-soft">
+              <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-fit rounded-lg border border-[#E2E8F0] px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-all hover:shadow-soft">
                 Ask about availability
               </a>
             )}

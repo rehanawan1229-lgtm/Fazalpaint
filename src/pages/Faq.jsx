@@ -15,10 +15,10 @@ function Faq() {
         />
       </Helmet>
 
-      <Reveal as="section" className="rounded-3xl border border-[#F3E4D4] bg-white p-8 shadow-soft">
-        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">FAQ</p>
-        <h1 className="mt-4 text-3xl font-semibold text-[#4A3527]">Frequently asked questions</h1>
-        <p className="mt-4 text-sm leading-7 text-[#8A7A6D]">Quick answers to what customers ask us most. Cannot find yours? Message us on WhatsApp.</p>
+      <Reveal as="section" className="rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+        <p className="text-sm font-semibold uppercase tracking-wider text-accent">FAQ</p>
+        <h1 className="mt-4 text-3xl font-semibold text-[#0F172A]">Frequently asked questions</h1>
+        <p className="mt-4 text-sm leading-7 text-[#64748B]">Quick answers to what customers ask us most. Cannot find yours? Message us on WhatsApp.</p>
       </Reveal>
 
       <Reveal delay={0.08} className="mt-8">
@@ -57,7 +57,7 @@ function Faq() {
       </Reveal>
 
       <div className="mt-8">
-        <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="inline-flex rounded-2xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-lift">
+        <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover hover:shadow-lift">
           Still have a question? WhatsApp us
         </a>
       </div>

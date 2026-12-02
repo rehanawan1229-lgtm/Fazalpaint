@@ -56,6 +56,32 @@ export async function api(path, options = {}) {
 const CACHE_PREFIX = 'apicache:v1:';
 const CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
+// After an admin saves anything (stock, photo, price, text) the saved copies are thrown away and public
+// requests get a fresh "?v=" tag, so the browser's own 15-second HTTP cache cannot hand back the old answer.
+const BUST_KEY = 'apibust:v1';
+function getBust() {
+  try {
+    return localStorage.getItem(BUST_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+function withBust(path) {
+  const bust = getBust();
+  if (!bust) return path;
+  return `${path}${path.includes('?') ? '&' : '?'}v=${bust}`;
+}
+export function markDataChanged() {
+  try {
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith(CACHE_PREFIX))
+      .forEach((key) => localStorage.removeItem(key));
+    localStorage.setItem(BUST_KEY, String(Date.now()));
+  } catch {
+    // storage blocked — nothing to clear
+  }
+}
+
 function readCached(path) {
   try {
     const raw = localStorage.getItem(CACHE_PREFIX + API_BASE + path);
@@ -81,7 +107,7 @@ export async function apiCached(path, onUpdate) {
   const cached = readCached(path);
   if (cached !== null) onUpdate?.(cached, true);
   try {
-    const fresh = await api(path);
+    const fresh = await api(withBust(path));
     writeCached(path, fresh);
     onUpdate?.(fresh, false);
     return fresh;
@@ -96,10 +122,10 @@ export async function apiCached(path, onUpdate) {
 export async function apiSwr(path) {
   const cached = readCached(path);
   if (cached !== null) {
-    api(path).then((fresh) => writeCached(path, fresh)).catch(() => {});
+    api(withBust(path)).then((fresh) => writeCached(path, fresh)).catch(() => {});
     return cached;
   }
-  const fresh = await api(path);
+  const fresh = await api(withBust(path));
   writeCached(path, fresh);
   return fresh;
 }

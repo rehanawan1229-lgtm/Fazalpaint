@@ -1,18 +1,30 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ShoppingCart, MessageSquare, UserCircle2 } from 'lucide-react';
+import { Menu, X, ShoppingCart, MessageSquare, UserCircle2, Home as HomeIcon, Package, Palette, Calculator, PackageSearch, Phone, BadgeCheck, Boxes, BookOpen, Info, HelpCircle, Truck, LifeBuoy, MapPin, LogOut, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../Cart/useCart';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import AuthModal from '../AuthModal';
 
+// Only the pages people need all the time live in the header. Everything else is in the "More" menu and the footer.
 const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Products', to: '/products' },
-  { label: 'Brands', to: '/brands' },
-  { label: 'Track Order', to: '/track-order' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' }
+  { label: 'Home', to: '/', icon: HomeIcon },
+  { label: 'Products', to: '/products', icon: Package },
+  { label: 'Colours', to: '/colours', icon: Palette },
+  { label: 'Calculator', to: '/paint-calculator', icon: Calculator },
+  { label: 'Track Order', short: 'Track', to: '/track-order', icon: PackageSearch },
+  { label: 'Contact', to: '/contact', icon: Phone }
+];
+
+const moreItems = [
+  { label: 'Brands', to: '/brands', icon: BadgeCheck },
+  { label: 'Bulk Orders', to: '/bulk-orders', icon: Boxes },
+  { label: 'Paint Guide', to: '/paint-guide', icon: BookOpen },
+  { label: 'Branches', to: '/branches', icon: MapPin },
+  { label: 'Delivery', to: '/delivery', icon: Truck },
+  { label: 'Help Centre', to: '/help', icon: LifeBuoy },
+  { label: 'FAQ', to: '/faq', icon: HelpCircle },
+  { label: 'About Us', to: '/about', icon: Info }
 ];
 
 function Header() {
@@ -21,10 +33,8 @@ function Header() {
   const [logoLoaded, setLogoLoaded] = useState(true);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState('login');
-  const [cartBounce, setCartBounce] = useState(false);
   const { itemCount, openCart } = useCart();
   const { isAdmin, user, logout } = useAdminAuth();
-  const previousCount = useRef(itemCount);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -32,18 +42,6 @@ function Header() {
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  // Small bounce on the cart icon whenever an item is added (itemCount goes
-  // up), giving instant visual confirmation without an intrusive toast.
-  useEffect(() => {
-    if (itemCount > previousCount.current) {
-      setCartBounce(true);
-      const timer = setTimeout(() => setCartBounce(false), 550);
-      previousCount.current = itemCount;
-      return () => clearTimeout(timer);
-    }
-    previousCount.current = itemCount;
-  }, [itemCount]);
 
   const openLogin = () => {
     setAuthMode('login');
@@ -69,10 +67,10 @@ function Header() {
     // a smaller logo). Because it sits in the page flow, that moved everything below it
     // up and down, which made the page shake near the top. It now keeps ONE fixed height
     // (72px) and only its background/shadow change, so nothing can jump.
-    <header className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-300 ${isScrolled ? 'bg-bg-light shadow-soft' : 'bg-bg-light/80'}`}>
+    <header className={`sticky top-0 z-40 border-b border-border bg-white transition-shadow duration-200 ${isScrolled ? 'shadow-soft' : ''}`}>
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex min-w-0 items-center gap-3 text-sm font-semibold text-text-primary">
-          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-bg-light">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white">
             {logoLoaded ? (
               <img
                 src="/logo.webp"
@@ -83,7 +81,7 @@ function Header() {
                 onError={() => setLogoLoaded(false)}
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center rounded-2xl bg-accent text-2xl font-bold text-white">
+              <div className="flex h-full w-full items-center justify-center rounded-lg bg-accent text-2xl font-semibold text-white">
                 F
               </div>
             )}
@@ -133,7 +131,7 @@ function Header() {
             <button
               type="button"
               onClick={logout}
-              className="hidden items-center gap-2 rounded-xl border border-border bg-bg-light px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-alt lg:flex"
+              className="hidden items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-light lg:flex"
             >
               <UserCircle2 size={18} />
               Logout
@@ -143,14 +141,14 @@ function Header() {
               <button
                 type="button"
                 onClick={openLogin}
-                className="hidden rounded-xl border border-border bg-bg-light px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface-alt lg:block"
+                className="hidden rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-light lg:block"
               >
                 Login
               </button>
               <button
                 type="button"
                 onClick={openSignup}
-                className="hidden rounded-xl bg-accent px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover lg:block"
+                className="hidden rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-hover lg:block"
               >
                 Sign Up
               </button>
@@ -159,39 +157,28 @@ function Header() {
           <button
             type="button"
             onClick={() => window.open('https://wa.me/923429085556', '_blank')}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white transition-colors hover:bg-primary-light active:scale-95 focus:outline-none"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-text-primary transition-colors hover:bg-bg-light focus:outline-none"
             aria-label="WhatsApp contact"
           >
             <MessageSquare size={20} />
           </button>
-          <motion.button
+          <button
             type="button"
             onClick={openCart}
-            animate={cartBounce ? { scale: [1, 1.3, 0.9, 1.08, 1], rotate: [0, -8, 6, -2, 0] } : {}}
-            transition={{ duration: 0.55, ease: 'easeInOut' }}
-            className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl bg-bg-light border border-border text-text-primary transition-colors hover:bg-surface-alt"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-text-primary transition-colors hover:bg-bg-light"
             aria-label="Open cart"
           >
             <ShoppingCart size={20} />
-            <AnimatePresence>
-              {itemCount > 0 && (
-                <motion.span
-                  key={itemCount}
-                  initial={{ scale: 0.4, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.4, opacity: 0 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-                  className="absolute right-0 top-0 inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white"
-                >
-                  {itemCount}
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </motion.button>
+            {itemCount > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-white">
+                {itemCount}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             onClick={() => setMobileOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-bg-light border border-border text-text-primary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-text-primary lg:hidden"
             aria-label="Open navigation menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -199,77 +186,91 @@ function Header() {
         </div>
       </div>
 
+      {/* Phones: the main pages are always visible (icon + short label), no need to open the menu */}
+      <nav aria-label="Main pages" className="no-scrollbar flex overflow-x-auto border-t border-border bg-white px-1.5 py-1 lg:hidden">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-lg px-0.5 py-1.5 text-[10px] font-medium transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'text-text-secondary'}`
+              }
+            >
+              <Icon size={18} strokeWidth={1.8} />
+              <span className="whitespace-nowrap">{item.short || item.label}</span>
+            </NavLink>
+          );
+        })}
+      </nav>
+
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-border bg-bg-light lg:hidden"
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="max-h-[calc(100dvh-130px)] overflow-y-auto overscroll-contain border-t border-border bg-white lg:hidden"
           >
-            <div className="space-y-3 px-4 py-5">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) => `block rounded-2xl px-4 py-3 text-base font-semibold transition-colors ${isActive ? 'bg-primary text-white' : 'text-text-primary hover:bg-surface-alt'}`}
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              {user ? (
-                <NavLink
-                  to="/account"
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) => `block rounded-2xl px-4 py-3 text-base font-semibold transition-colors ${isActive ? 'bg-primary text-white' : 'text-text-primary hover:bg-surface-alt'}`}
-                >
-                  My Account
-                </NavLink>
-              ) : null}
-              {isAdmin ? (
-                <NavLink
-                  to="/admin/products"
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) => `block rounded-2xl px-4 py-3 text-base font-semibold transition-colors ${isActive ? 'bg-primary text-white' : 'text-text-primary hover:bg-surface-alt'}`}
-                >
-                  Admin
-                </NavLink>
-              ) : null}
-              <button
-                type="button"
-                onClick={openCart}
-                className="w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover active:scale-[0.97]"
-              >
-                View Cart ({itemCount})
-              </button>
-              {user ? (
-                <button
-                  type="button"
-                  onClick={() => { logout(); setMobileOpen(false); }}
-                  className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold text-text-primary"
-                >
-                  Logout
-                </button>
-              ) : (
-                <div className="flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => { openLogin(); setMobileOpen(false); }}
-                    className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold text-text-primary"
-                  >
-                    Login
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { openSignup(); setMobileOpen(false); }}
-                    className="w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-                  >
-                    Sign Up
-                  </button>
-                </div>
-              )}
+            <div className="px-4 py-4">
+              <p className="px-1 text-xs font-medium text-text-muted">More pages</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {moreItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink key={item.to} to={item.to} onClick={() => setMobileOpen(false)} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'bg-bg-light text-text-primary hover:bg-primary-50'}`}>
+                      <Icon size={18} strokeWidth={1.8} className="flex-shrink-0 text-primary-600" />
+                      {item.label}
+                    </NavLink>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 space-y-2 border-t border-border pt-4">
+                {user ? (
+                  <>
+                    <div className="grid grid-cols-2 gap-2">
+                      <NavLink to="/account" onClick={() => setMobileOpen(false)} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'bg-bg-light text-text-primary hover:bg-primary-50'}`}>
+                        <UserCircle2 size={18} strokeWidth={1.8} className="flex-shrink-0 text-primary-600" />
+                        My Account
+                      </NavLink>
+                      {isAdmin ? (
+                        <NavLink to="/admin/products" onClick={() => setMobileOpen(false)} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'bg-bg-light text-text-primary hover:bg-primary-50'}`}>
+                          <ShieldCheck size={18} strokeWidth={1.8} className="flex-shrink-0 text-primary-600" />
+                          Admin
+                        </NavLink>
+                      ) : null}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => { logout(); setMobileOpen(false); }}
+                      className="flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-medium text-text-secondary hover:bg-bg-light"
+                    >
+                      <LogOut size={16} strokeWidth={1.8} /> Logout
+                    </button>
+                  </>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => { openLogin(); setMobileOpen(false); }}
+                      className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-bg-light"
+                    >
+                      Login
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { openSignup(); setMobileOpen(false); }}
+                      className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+                    >
+                      Sign Up
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </motion.div>
         )}

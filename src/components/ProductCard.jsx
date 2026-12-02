@@ -60,14 +60,14 @@ function ProductCard({ product }) {
     // Now the outer wrapper never moves (it owns the hover area) and only the
     // inner card lifts, and only on devices that really have a mouse.
     <div className="group h-full">
-    <article className="h-full overflow-hidden rounded-3xl border border-border bg-surface shadow-soft transition-[transform,box-shadow] duration-300 [@media(hover:hover)]:group-hover:-translate-y-2 [@media(hover:hover)]:group-hover:shadow-lift">
+    <article className="h-full overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-shadow duration-200 [@media(hover:hover)]:group-hover:shadow-md">
       <Link to={`/products/${product.id}`} className="block">
-        <div className="aspect-[4/3] overflow-hidden bg-surface-alt p-2.5 sm:p-4 relative">
+        <div className="relative aspect-[4/3] overflow-hidden bg-bg-light p-2.5 sm:p-4">
           <button
             type="button"
             onClick={onToggleWishlist}
             aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute right-2 top-2 sm:right-3 sm:top-3 z-10 inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white/90 text-primary shadow-soft transition-transform hover:scale-110 active:scale-95"
+            className="absolute right-2 top-2 sm:right-3 sm:top-3 z-10 inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-white text-primary shadow-sm transition-colors hover:bg-bg-light"
           >
             <Heart size={15} fill={wishlisted ? 'currentColor' : 'none'} className={wishlisted ? 'text-accent' : 'text-text-secondary'} />
           </button>
@@ -77,25 +77,25 @@ function ProductCard({ product }) {
               alt={displayTitle}
               loading="lazy"
               decoding="async"
-              className="h-full w-full rounded-[24px] object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+              className="h-full w-full rounded-lg object-contain"
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-center text-sm text-text-secondary">
-              <div className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-surface-alt-2 text-accent">Img</div>
+              <div className="inline-flex h-16 w-16 items-center justify-center rounded-lg bg-primary-100 text-accent">Img</div>
               <p>{productLine}</p>
               <p className="text-xs text-text-muted">{description}</p>
             </div>
           )}
           {isOutOfStock && (
-            <div className="absolute inset-0 bg-primary/40 flex items-center justify-center rounded-[24px]">
-              <span className="text-white font-semibold text-sm bg-error px-3 py-1.5 rounded-full">Out of Stock</span>
+            <div className="absolute inset-0 bg-primary/40 flex items-center justify-center rounded-lg">
+              <span className="text-white font-semibold text-sm bg-error px-3 py-1.5 rounded-md">Out of Stock</span>
             </div>
           )}
         </div>
       </Link>
       <div className="p-3 sm:p-5">
         <div className="mb-2 sm:mb-4 flex items-center justify-between gap-2 sm:gap-3">
-          <span className="rounded-full bg-bg-light px-2 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.22em] text-accent">{product.brand}</span>
+          <span className="rounded-md bg-primary-50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wide text-primary-700">{product.brand}</span>
           <span className="text-xs sm:text-sm text-text-secondary truncate">{product.packagingLabel || product.packaging || product.category || 'Standard'}</span>
         </div>
         <Link to={`/products/${product.id}`}>
@@ -109,7 +109,7 @@ function ProductCard({ product }) {
           <div className="mt-3 sm:mt-5">
             <Link
               to={`/products/${product.id}`}
-              className="flex w-full items-center justify-center rounded-2xl bg-accent px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-semibold text-white transition-all hover:bg-accent-hover active:scale-[0.96]"
+              className="flex w-full items-center justify-center rounded-lg bg-accent px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
             >
               View options
             </Link>
@@ -121,9 +121,9 @@ function ProductCard({ product }) {
               type="button"
               onClick={onAdd}
               disabled={isOutOfStock}
-              className={`relative overflow-hidden rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-semibold transition-all active:scale-[0.96] w-full sm:w-auto ${
+              className={`relative overflow-hidden rounded-lg px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-semibold transition-colors w-full sm:w-auto ${
                 isOutOfStock
-                  ? 'bg-[#E8DDD0] text-text-secondary cursor-not-allowed active:scale-100'
+                  ? 'bg-slate-200 text-text-secondary cursor-not-allowed'
                   : 'bg-accent text-white hover:bg-accent-hover'
               }`}
             >

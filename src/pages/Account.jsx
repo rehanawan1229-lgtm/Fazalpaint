@@ -32,9 +32,9 @@ const paymentMethods = ['Cash on Delivery', 'Bank Transfer', 'Pay at Store'];
 function StatusBadge({ status }) {
   const normalized = String(status || 'Pending').toLowerCase();
   const styles = {
-    pending: 'bg-[#FFF1E6] text-[#8A7A6D]',
+    pending: 'bg-[#EFF6FF] text-[#64748B]',
     confirmed: 'bg-success-light text-success',
-    open: 'bg-[#FFF1E6] text-[#8A7A6D]',
+    open: 'bg-[#EFF6FF] text-[#64748B]',
     shipped: 'bg-[#EAF2FB] text-[#3B6FA8]',
     delivered: 'bg-success-light text-success',
     cancelled: 'bg-error-light text-error',
@@ -82,7 +82,7 @@ function OrdersTab() {
   return (
     <div className="space-y-4">
       {orders.map((order) => (
-        <div key={order.id} className="rounded-2xl border border-border bg-surface p-5">
+        <div key={order.id} className="rounded-xl border border-border bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-text-primary">Invoice #{order.invoice_number}</p>
@@ -104,13 +104,13 @@ function OrdersTab() {
                 type="button"
                 onClick={() => handleReorder(order)}
                 disabled={reorderingId === order.id}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-bg-light px-3 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-alt"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg-light px-3 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-alt"
               >
                 <RotateCcw size={14} /> Reorder
               </button>
               <Link
                 to={`/account/invoice/${order.id}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
               >
                 <FileText size={14} /> View Invoice
               </Link>
@@ -171,7 +171,7 @@ function AddressesTab() {
         <p className="text-sm text-text-secondary">Abhi tak koi saved address nahi hai.</p>
       ) : (
         addresses.map((addr) => (
-          <div key={addr.id} className="flex items-start justify-between gap-3 rounded-2xl border border-border bg-surface p-5">
+          <div key={addr.id} className="flex items-start justify-between gap-3 rounded-xl border border-border bg-surface p-5">
             <div>
               <div className="flex items-center gap-2">
                 <p className="text-sm font-semibold text-text-primary">{addr.label || 'Address'}</p>
@@ -186,7 +186,7 @@ function AddressesTab() {
                   <Star size={12} /> Set default
                 </button>
               ) : null}
-              <button type="button" onClick={() => handleDelete(addr.id)} className="inline-flex items-center gap-1 rounded-lg border border-error/30 bg-error-light px-2 py-1.5 text-xs font-semibold text-error hover:bg-[#F8D7D5]">
+              <button type="button" onClick={() => handleDelete(addr.id)} className="inline-flex items-center gap-1 rounded-lg border border-error/30 bg-error-light px-2 py-1.5 text-xs font-semibold text-error hover:bg-[#FECACA]">
                 <Trash2 size={12} /> Delete
               </button>
             </div>
@@ -195,31 +195,31 @@ function AddressesTab() {
       )}
 
       {showForm ? (
-        <form onSubmit={handleSubmit} className="space-y-3 rounded-2xl border border-border bg-surface p-5">
+        <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-border bg-surface p-5">
           <div className="grid gap-3 sm:grid-cols-2">
-            <input value={form.label} onChange={handleChange('label')} placeholder="Label (e.g. Home, Shop)" className="rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm" />
-            <input value={form.fullName} onChange={handleChange('fullName')} placeholder="Full name" className="rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm" />
-            <input value={form.phone} onChange={handleChange('phone')} placeholder="Phone" className="rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm" />
-            <input value={form.postalCode} onChange={handleChange('postalCode')} placeholder="Postal code" className="rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm" />
+            <input value={form.label} onChange={handleChange('label')} placeholder="Label (e.g. Home, Shop)" className="rounded-lg border border-border bg-bg-light px-3 py-2.5 text-sm" />
+            <input value={form.fullName} onChange={handleChange('fullName')} placeholder="Full name" className="rounded-lg border border-border bg-bg-light px-3 py-2.5 text-sm" />
+            <input value={form.phone} onChange={handleChange('phone')} placeholder="Phone" className="rounded-lg border border-border bg-bg-light px-3 py-2.5 text-sm" />
+            <input value={form.postalCode} onChange={handleChange('postalCode')} placeholder="Postal code" className="rounded-lg border border-border bg-bg-light px-3 py-2.5 text-sm" />
           </div>
-          <textarea value={form.address} onChange={handleChange('address')} placeholder="Street address" required rows={2} className="w-full rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm" />
+          <textarea value={form.address} onChange={handleChange('address')} placeholder="Street address" required rows={2} className="w-full rounded-lg border border-border bg-bg-light px-3 py-2.5 text-sm" />
           <div className="grid gap-3 sm:grid-cols-2">
-            <input value={form.city} onChange={handleChange('city')} placeholder="City" className="rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm" />
-            <input value={form.state} onChange={handleChange('state')} placeholder="Province" className="rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm" />
+            <input value={form.city} onChange={handleChange('city')} placeholder="City" className="rounded-lg border border-border bg-bg-light px-3 py-2.5 text-sm" />
+            <input value={form.state} onChange={handleChange('state')} placeholder="Province" className="rounded-lg border border-border bg-bg-light px-3 py-2.5 text-sm" />
           </div>
           <label className="flex items-center gap-2 text-sm text-text-secondary">
             <input type="checkbox" checked={form.isDefault} onChange={(e) => setForm((prev) => ({ ...prev, isDefault: e.target.checked }))} className="h-4 w-4 rounded border-border" />
             Set as default address
           </label>
           <div className="flex gap-2">
-            <button type="submit" disabled={saving} className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
+            <button type="submit" disabled={saving} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
               {saving ? 'Saving…' : 'Save address'}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-text-primary">Cancel</button>
+            <button type="button" onClick={() => setShowForm(false)} className="rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-text-primary">Cancel</button>
           </div>
         </form>
       ) : (
-        <button type="button" onClick={() => setShowForm(true)} className="inline-flex items-center gap-2 rounded-xl border border-dashed border-border px-4 py-2.5 text-sm font-semibold text-text-primary hover:bg-surface-alt">
+        <button type="button" onClick={() => setShowForm(true)} className="inline-flex items-center gap-2 rounded-lg border border-dashed border-border px-4 py-2.5 text-sm font-semibold text-text-primary hover:bg-surface-alt">
           <Plus size={16} /> Add new address
         </button>
       )}
@@ -253,7 +253,7 @@ function WishlistTab() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {products.map((product) => (
-        <div key={product.id} className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4">
+        <div key={product.id} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4">
           {product.image_url ? (
             <img src={resolveImageUrl(product.image_url)} alt={product.name} className="h-16 w-16 flex-shrink-0 rounded-xl object-cover" />
           ) : (
@@ -304,13 +304,13 @@ function SupportTab() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={handleSubmit} className="space-y-3 rounded-2xl border border-border bg-surface p-5">
+      <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-border bg-surface p-5">
         <p className="text-sm font-semibold text-text-primary">Naya complaint / suggestion</p>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setForm((prev) => ({ ...prev, type: 'complaint' }))}
-            className={`flex-1 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
+            className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${
               form.type === 'complaint' ? 'border-accent bg-accent text-white' : 'border-border bg-bg-light text-text-primary'
             }`}
           >
@@ -319,7 +319,7 @@ function SupportTab() {
           <button
             type="button"
             onClick={() => setForm((prev) => ({ ...prev, type: 'suggestion' }))}
-            className={`flex-1 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
+            className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${
               form.type === 'suggestion' ? 'border-accent bg-accent text-white' : 'border-border bg-bg-light text-text-primary'
             }`}
           >
@@ -348,7 +348,7 @@ function SupportTab() {
           className="w-full rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm"
         />
         {successMessage ? <p className="text-sm text-success">{successMessage}</p> : null}
-        <button type="submit" disabled={sending} className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
+        <button type="submit" disabled={sending} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
           {sending ? 'Sending…' : 'Submit'}
         </button>
       </form>
@@ -361,7 +361,7 @@ function SupportTab() {
       ) : (
         <div className="space-y-3">
           {tickets.map((ticket) => (
-            <div key={ticket.id} className="rounded-2xl border border-border bg-surface p-4">
+            <div key={ticket.id} className="rounded-xl border border-border bg-surface p-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <span className="mb-1 inline-block rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-text-secondary">
@@ -415,7 +415,7 @@ function QuotationTab() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={handleSubmit} className="space-y-3 rounded-2xl border border-border bg-surface p-5">
+      <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-border bg-surface p-5">
         <p className="text-sm font-semibold text-text-primary">Bulk order ke liye request bhejein</p>
         <textarea
           value={form.details}
@@ -432,7 +432,7 @@ function QuotationTab() {
           className="w-full rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm"
         />
         {successMessage ? <p className="text-sm text-success">{successMessage}</p> : null}
-        <button type="submit" disabled={sending} className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
+        <button type="submit" disabled={sending} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
           {sending ? 'Sending…' : 'Request Bulk Order'}
         </button>
       </form>
@@ -445,7 +445,7 @@ function QuotationTab() {
       ) : (
         <div className="space-y-3">
           {requests.map((req) => (
-            <div key={req.id} className="rounded-2xl border border-border bg-surface p-4">
+            <div key={req.id} className="rounded-xl border border-border bg-surface p-4">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-semibold text-text-primary">{req.quantity_estimate || 'Custom request'}</p>
                 <StatusBadge status={req.status} />
@@ -493,7 +493,7 @@ function ProfileTab() {
   if (!profile) return <p className="flex items-center gap-2 text-sm text-text-secondary"><Loader2 size={16} className="animate-spin" /> Loading your profile…</p>;
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-md space-y-4 rounded-2xl border border-border bg-surface p-5">
+    <form onSubmit={handleSubmit} className="max-w-md space-y-4 rounded-xl border border-border bg-surface p-5">
       <div>
         <label className="mb-1 block text-xs font-semibold uppercase tracking-wide text-text-secondary">Name</label>
         <input
@@ -520,7 +520,7 @@ function ProfileTab() {
         </select>
       </div>
       {message ? <p className="text-sm text-success">{message}</p> : null}
-      <button type="submit" disabled={saving} className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
+      <button type="submit" disabled={saving} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
         {saving ? 'Saving…' : 'Save profile'}
       </button>
     </form>
@@ -543,7 +543,7 @@ function Account() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('open-auth-modal'))}
-          className="mt-6 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-hover"
+          className="mt-6 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-hover"
         >
           Login / Sign Up
         </button>
@@ -576,7 +576,7 @@ function Account() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+              className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
                 activeTab === tab.id ? 'bg-accent text-white' : 'bg-surface-alt text-text-primary hover:bg-border'
               }`}
             >

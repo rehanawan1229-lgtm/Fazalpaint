@@ -10,20 +10,20 @@ function NotFound() {
         <title>Page not found — Fazal Paint Hardware and Trolley House</title>
         <meta name="robots" content="noindex" />
       </Helmet>
-      <Reveal as="section" className="rounded-3xl border border-[#F3E4D4] bg-white p-10 text-center shadow-soft">
-        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Error 404</p>
-        <h1 className="mt-4 text-3xl font-semibold text-[#4A3527]">This page could not be found</h1>
-        <p className="mt-4 text-sm leading-7 text-[#8A7A6D]">
+      <Reveal as="section" className="rounded-xl border border-[#E2E8F0] bg-white p-10 text-center shadow-soft">
+        <p className="text-sm font-semibold uppercase tracking-wider text-accent">Error 404</p>
+        <h1 className="mt-4 text-3xl font-semibold text-[#0F172A]">This page could not be found</h1>
+        <p className="mt-4 text-sm leading-7 text-[#64748B]">
           The link may be old or mistyped. You can go back to the home page, browse our products, or ask us on WhatsApp and we will help you find what you need.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link to="/" className="rounded-2xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-lift">
+          <Link to="/" className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover hover:shadow-lift">
             Back to home
           </Link>
-          <Link to="/products" className="rounded-2xl border border-[#F3E4D4] px-5 py-3 text-sm font-semibold text-[#4A3527] transition-all hover:-translate-y-0.5 hover:shadow-soft">
+          <Link to="/products" className="rounded-lg border border-[#E2E8F0] px-5 py-3 text-sm font-semibold text-[#0F172A] transition-all hover:shadow-soft">
             Browse products
           </Link>
-          <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="rounded-2xl border border-[#F3E4D4] px-5 py-3 text-sm font-semibold text-[#4A3527] transition-all hover:-translate-y-0.5 hover:shadow-soft">
+          <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="rounded-lg border border-[#E2E8F0] px-5 py-3 text-sm font-semibold text-[#0F172A] transition-all hover:shadow-soft">
             WhatsApp us
           </a>
         </div>

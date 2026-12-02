@@ -3,49 +3,36 @@
 :root {
   color-scheme: light;
 
-  /* ---- Fazal Paint Hardware — light, minimal, "paint-swatch" palette ---- */
-  /* Warm espresso — primary text + occasional dark grounding surfaces
-     (footer). No blue/navy anywhere — everything is warm-toned. */
-  --color-bg-dark: #4A3527;
-  --color-primary: #4A3527;
-  --color-primary-light: #5C4433;
-  --color-secondary-base: #3D2818;
-  /* Accent — soft coral/terracotta, straight off a paint swatch card.
-     accent = deepened for AA-safe white-on-accent buttons; accent-soft is
-     the brighter, prettier tone for badges/icons/borders on light bg. */
-  --color-accent: #C94A2E;
-  --color-accent-soft: #E8724C;
-  --color-accent-strong: #C94A2E;
-  --color-accent-hover: #A83D24;
-  /* Gold — warm, cheerful secondary accent */
-  --color-gold: #F5B942;
-  --color-gold-dark: #C99530;
-  /* Sage mint — trust/success, keeps the palette feeling fresh + "pyara"
-     rather than corporate */
-  --color-success: #4E9C79;
-  --color-success-light: #EAF6F0;
-  /* Backgrounds & surfaces — warm cream, never stark white */
-  --color-bg-light: #FFF9F4;
+  /* ---- Fazal Paint Hardware: blue theme (flat, professional) ---- */
+  --color-bg-dark: #0F2A5C;
+  --color-primary: #0F2A5C;
+  --color-primary-light: #1E3A8A;
+  --color-secondary-base: #0B1F45;
+  /* Accent = main blue */
+  --color-accent: #2563EB;
+  --color-accent-soft: #3B82F6;
+  --color-accent-strong: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  /* Amber: tiny use only */
+  --color-gold: #F59E0B;
+  --color-gold-dark: #D97706;
+  --color-success: #16A34A;
+  --color-success-light: #F0FDF4;
+  /* Neutrals */
+  --color-bg-light: #F8FAFC;
   --color-surface: #FFFFFF;
-  --color-surface-alt: #FFF1E6;
-  --color-surface-alt-2: #FBE6D4;
-  --color-border: #F3E4D4;
-  /* Text */
-  --color-text-primary: #4A3527;
-  --color-text-secondary: #8A7A6D;
-  --color-text-muted: #B5A594;
-  /* Error */
-  --color-error: #D64545;
-  --color-error-light: #FCEBEA;
+  --color-surface-alt: #EFF6FF;
+  --color-surface-alt-2: #DBEAFE;
+  --color-border: #E2E8F0;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-error: #DC2626;
+  --color-error-light: #FEF2F2;
 
-  --font-heading: 'Sora', 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-}
-
-body {
-  background: radial-gradient(circle at top left, rgba(245, 185, 66, 0.08), transparent 35%),
-    radial-gradient(circle at bottom right, rgba(78, 156, 121, 0.06), transparent 40%),
-    linear-gradient(180deg, var(--color-bg-light) 0%, #fffdfa 100%);
+  /* One font family site-wide */
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 }
 
 @tailwind base;
@@ -67,9 +54,10 @@ body {
   min-height: 100dvh;
   /* Never let anything push the page sideways on phones (clip keeps sticky working). */
   overflow-x: clip;
-  background: var(--color-bg-light);
+  background: #FFFFFF;
   color: var(--color-text-primary);
   font-family: var(--font-body);
+  line-height: 1.6;
 }
 
 * {
@@ -95,7 +83,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(201, 74, 46, 0.45);
+  outline: 2px solid rgba(59, 130, 246, 0.6);
   outline-offset: 2px;
 }
 
@@ -122,10 +110,10 @@ select {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.55) 50%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: shimmer 1.6s ease-in-out infinite;
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
 @keyframes shimmer {
@@ -134,7 +122,7 @@ select {
   }
 }
 
-/* Animated nav underline */
+/* Nav link underline (active = blue) */
 .nav-underline {
   position: relative;
 }
@@ -147,8 +135,7 @@ select {
   bottom: -4px;
   height: 2px;
   background: var(--color-accent);
-  transition: right 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  border-radius: 999px;
+  transition: right 0.2s ease-out;
 }
 
 .nav-underline:hover::after,
@@ -207,3 +194,7 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+/* hide the scrollbar on horizontal strips (page links on phones) */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
