@@ -56,6 +56,7 @@ const GLYPHS = {
   Store: G(P('M3 9l1.5-5h15L21 9'), P('M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0'), P('M4.5 12.5V21h15v-8.5M10 21v-5h4v5')),
   DoorOpen: P('M6 21V4l9-1.5V21M3 21h18M12 12v.5'),
   Clock: CLOCK,
+  Clock3: CLOCK,
   History: G(P('M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'), P('M12 7v5l3 2')),
   Info: G(C(12, 12, 9), P('M12 11v6M12 7.5v.01')),
   AlertCircle: G(C(12, 12, 9), P('M12 7v6M12 16.5v.01')),
@@ -134,7 +135,7 @@ export const ICONS = Object.fromEntries(Object.entries(GLYPHS).map(([name, child
 export const {
   X, Plus, Minus, Check, ArrowRight, ArrowLeft, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Menu, Search, MapPin, Phone, PhoneCall,
   Mail, MessageSquare, Truck, Package, PackageCheck, PackageSearch, Boxes, Layers, ShoppingCart, Heart, Trash2, Edit2, Eye, EyeOff,
-  Lock, KeyRound, User, UserCircle2, Users, Home, Store, DoorOpen, Clock, History, Info, AlertCircle, HelpCircle, AlertTriangle,
+  Lock, KeyRound, User, UserCircle2, Users, Home, Store, DoorOpen, Clock, Clock3, History, Info, AlertCircle, HelpCircle, AlertTriangle,
   ShieldAlert, ShieldCheck, BadgeCheck, Ban, Loader2, RotateCcw, Send, LogOut, Printer, FileText, ClipboardList, ListOrdered,
   BookOpen, Map, LandPlot, Droplets, Palette, Brush, Calculator, Ruler, Weight, Scale, Wrench, Hammer, HardHat, Sun, Zap,
   Wallet, CreditCard, Camera, ImageOff, Bot, Instagram, Facebook, Youtube, Music2, LifeBuoy, Sofa, BedDouble, Bath, Baby, CookingPot
