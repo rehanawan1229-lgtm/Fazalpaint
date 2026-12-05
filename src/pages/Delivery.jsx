@@ -51,10 +51,10 @@ function Delivery() {
       sections={sections}
     >
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link to="/track-order" className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover hover:shadow-lift">
+        <Link to="/track-order" className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover">
           Track my order
         </Link>
-        <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="rounded-lg border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] transition-all hover:shadow-soft">
+        <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="rounded-lg border border-[#DDD6C8] bg-surface px-5 py-3 text-sm font-semibold text-[#1B2430] transition-all">
           Ask about delivery on WhatsApp
         </a>
       </div>

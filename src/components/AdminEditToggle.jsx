@@ -17,7 +17,7 @@ function AdminEditToggle() {
       animate={{ scale: 1, opacity: 1 }}
       whileTap={{ scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-      className={`fixed ${hasBottomBar ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(1.25rem+env(safe-area-inset-bottom))]'} left-4 z-[60] rounded-full border px-4 py-3 text-sm font-semibold shadow-soft transition-colors ${editMode ? 'border-[#F59E0B] bg-[#0F2A5C] text-[#F8FAFC]' : 'border-dashed border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]'}`}
+      className={`fixed ${hasBottomBar ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(1.25rem+env(safe-area-inset-bottom))]'} left-4 z-[60] rounded-full border px-4 py-3 text-sm font-semibold shadow-soft transition-colors ${editMode ? 'border-[#B7791F] bg-[#13264A] text-[#F0EBDF]' : 'border-dashed border-[#DDD6C8] bg-[#F0EBDF] text-[#1B2430]'}`}
     >
       <span className="mr-2 inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
       Edit Mode: {editMode ? 'ON' : 'OFF'}

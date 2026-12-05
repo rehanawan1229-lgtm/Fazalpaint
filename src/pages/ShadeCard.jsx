@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Palette, Search, X, Ban, ArrowRight } from 'lucide-react';
+import { Palette, Search, X, Ban, ArrowRight } from '../components/icons';
 import PageIntro from '../components/PageIntro';
 import { apiCached } from '../lib/adminApi';
 import { buildLines } from '../lib/shades';
@@ -49,14 +49,14 @@ function ShadeCard() {
   return (
     <div>
       <Helmet>
-        <title>Colour Shade Card — Fazal Paint Hardware and Trolley House</title>
+        <title>Colour Shade Card | Fazal Paint Hardware and Trolley House</title>
         <meta name="description" content="Browse every paint shade in one place. Tap a colour to see its name, code and available sizes." />
       </Helmet>
       <PageIntro icon={Palette} title="Colour Shade Card" text="Every shade in one place. Tap a colour to see its name, code and the sizes in stock. Screen colours can differ a little from the real paint, so check the shade card in the shop before you decide." />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         {/* Selected shade */}
-        <div className="sticky top-[118px] z-20 mb-6 rounded-xl border border-border bg-white p-3 shadow-sm lg:top-[84px]">
+        <div className="sticky top-[118px] z-20 mb-6 rounded-xl border border-border bg-surface p-3 lg:top-[84px]">
           {picked ? (
             <div className="flex items-center gap-3">
               <span className="h-12 w-12 flex-shrink-0 rounded-lg border border-black/10" style={{ backgroundColor: picked.shade.hex }} />
@@ -91,7 +91,7 @@ function ShadeCard() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search colour name or code"
               aria-label="Search colour name or code"
-              className="w-full rounded-lg border border-border bg-white py-2.5 pl-9 pr-9 text-base text-text-primary placeholder:text-slate-500 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 sm:text-sm"
+              className="w-full rounded-lg border border-border bg-surface py-2.5 pl-9 pr-9 text-base text-text-primary placeholder:text-slate-500 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 sm:text-sm"
             />
             {query && (
               <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:text-text-primary">
@@ -107,7 +107,7 @@ function ShadeCard() {
                   type="button"
                   onClick={() => setBrand(name)}
                   aria-pressed={brand === name}
-                  className={`flex-shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${brand === name ? 'border-primary-600 bg-primary-600 text-white' : 'border-border bg-white text-text-secondary hover:bg-bg-light'}`}
+                  className={`flex-shrink-0 rounded border px-4 py-2 text-sm font-medium transition-colors ${brand === name ? 'border-primary-600 bg-primary-600 text-white' : 'border-border bg-surface text-text-secondary hover:bg-bg-light'}`}
                 >
                   {name}
                 </button>
@@ -117,7 +117,18 @@ function ShadeCard() {
         </div>
 
         {loading ? (
-          <p className="py-10 text-center text-sm text-text-secondary">Loading colours…</p>
+          <div className="space-y-8" aria-busy="true" aria-label="Loading colours">
+            {[0, 1].map((row) => (
+              <div key={row}>
+                <div className="skeleton mb-3 h-5 w-48" />
+                <div className="grid grid-cols-7 gap-2 sm:grid-cols-10 lg:grid-cols-12">
+                  {Array.from({ length: 24 }).map((_, i) => (
+                    <div key={i} className="skeleton aspect-square" />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         ) : visibleLines.length === 0 ? (
           <p className="py-10 text-center text-sm text-text-secondary">{query ? `No colour matches "${query}".` : 'Colours will appear here once they are added to the shop.'}</p>
         ) : (
@@ -145,7 +156,7 @@ function ShadeCard() {
                       >
                         {!shade.inStock && (
                           <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-sm sm:h-5 sm:w-5">
+                            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-surface sm:h-5 sm:w-5">
                               <Ban size={14} strokeWidth={2.6} className="text-red-600" />
                             </span>
                           </span>

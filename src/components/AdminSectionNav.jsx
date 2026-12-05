@@ -9,7 +9,7 @@ function AdminSectionNav({ unreadOrdersCount = 0, unreadSupportCount = 0, unread
     `flex items-center gap-1.5 rounded-2xl border px-4 py-2 text-sm font-semibold transition-colors ${
       isActive
         ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
-        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#DBEAFE]'
+        : 'border-[#DDD6C8] bg-[#F0EBDF] text-[#1B2430] hover:bg-[#D5DEEB]'
     }`;
 
   const Badge = ({ count }) =>

@@ -210,14 +210,14 @@ function Products() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <Helmet>
-        <title>Products — Fazal Paint Hardware and Trolley House</title>
+        <title>Products | Fazal Paint Hardware and Trolley House</title>
         <meta
           name="description"
           content="Browse Master Paint, Berger Paint, Choice Paint and hardware categories at Fazal Paint Hardware and Trolley House in Dera Ismail Khan."
         />
       </Helmet>
       <div className="space-y-10">
-        <Reveal className="rounded-xl border border-border bg-surface p-8 shadow-soft">
+        <Reveal className="rounded-xl border border-border bg-surface p-8">
           <h1 className="text-2xl font-semibold text-text-primary sm:text-3xl">Product catalog</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-text-secondary">
             Search by product line, packaging size, and color shade. The catalog is built to support Master Paints today and add Berger, Choice, and hardware categories later.
@@ -228,7 +228,7 @@ function Products() {
           {/* Mobile-first: swipeable category pills (All / Paint / Hardware)
               for one-tap filtering, instead of forcing a dropdown open on a
               small screen. Hidden entirely when only one department is
-              visible — "All" and that one department would be identical. */}
+              visible, "All" and that one department would be identical. */}
           {showCategoryPills ? (
             <Reveal className="-mx-4 flex snap-scroll gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
               {CATEGORIES.map((category) => (
@@ -236,7 +236,7 @@ function Products() {
                   key={category}
                   type="button"
                   onClick={() => setCategoryFilter(category)}
-                  className={`flex-shrink-0 snap-item whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  className={`flex-shrink-0 snap-item whitespace-nowrap rounded border px-4 py-2.5 text-sm font-semibold transition-colors ${
                     categoryFilter === category
                       ? 'border-accent bg-accent text-white'
                       : 'border-border bg-surface text-text-secondary hover:border-accent hover:text-accent'
@@ -251,9 +251,9 @@ function Products() {
           {/* Horizontal filter bar: Search, Brand, and Product line sit
               side-by-side in one row instead of a stacked vertical sidebar.
               Brand only applies to Paint (Master/Berger/Choice), so it
-              drops out — and the grid collapses to 2 columns — whenever
+              drops out, and the grid collapses to 2 columns, whenever
               Hardware is what's actually being browsed. */}
-          <Reveal delay={0.08} className="rounded-xl border border-border bg-surface p-6 shadow-soft">
+          <Reveal delay={0.08} className="rounded-xl border border-border bg-surface p-6">
             <div className={`grid gap-4 ${showBrandFilter ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
               <div>
                 <label htmlFor="search" className="block text-sm font-semibold text-text-primary">Search</label>

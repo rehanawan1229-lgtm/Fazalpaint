@@ -659,8 +659,8 @@ function AdminProducts() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4">
-        <div className="rounded-3xl border border-[#E2E8F0] bg-white px-8 py-6 text-sm text-[#64748B] shadow-soft">Checking access…</div>
+      <div className="flex min-h-screen items-center justify-center bg-[#F0EBDF] px-4">
+        <div className="rounded-3xl border border-[#DDD6C8] bg-white px-8 py-6 text-sm text-[#5E6673] shadow-soft">Checking access…</div>
       </div>
     );
   }
@@ -671,16 +671,16 @@ function AdminProducts() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] px-4 py-20 text-[#0F172A]">
+      <div className="min-h-screen bg-[#F0EBDF] px-4 py-20 text-[#1B2430]">
         <Helmet><title>Admin Sign In — Fazal Paint Hardware</title></Helmet>
-        <div className="mx-auto max-w-md rounded-[32px] border border-[#E2E8F0] bg-white p-8 shadow-soft">
+        <div className="mx-auto max-w-md rounded-[32px] border border-[#DDD6C8] bg-white p-8 shadow-soft">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">Admin access</p>
           <h1 className="mt-4 text-3xl font-semibold">Sign in to manage content</h1>
-          <p className="mt-3 text-sm leading-7 text-[#64748B]">Use your admin credentials to open the edit tools and product manager.</p>
+          <p className="mt-3 text-sm leading-7 text-[#5E6673]">Use your admin credentials to open the edit tools and product manager.</p>
           <form className="mt-8 space-y-4" onSubmit={handleLogin}>
             <div>
               <label className="block text-sm font-semibold">Email</label>
-              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
             </div>
             <div>
               <label className="block text-sm font-semibold">Password</label>
@@ -689,12 +689,12 @@ function AdminProducts() {
                   type={showLoginPassword ? 'text' : 'password'}
                   value={loginForm.password}
                   onChange={(event) => setLoginForm((current) => ({ ...current, password: event.target.value }))}
-                  className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 pr-11 text-sm"
+                  className="w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 pr-11 text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowLoginPassword((current) => !current)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5E6673]"
                   aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                   tabIndex={-1}
                 >
@@ -703,7 +703,7 @@ function AdminProducts() {
               </div>
             </div>
             {loginError ? <p className="text-sm text-[var(--color-error)]">{loginError}</p> : null}
-            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#173A72] disabled:cursor-not-allowed disabled:opacity-70">
               {loginPending ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
@@ -713,49 +713,49 @@ function AdminProducts() {
   }
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F8FAFC] px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="min-h-screen animate-fade-in bg-[#F0EBDF] px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
       <Helmet><title>Admin Products — Fazal Paint Hardware</title></Helmet>
       <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-col gap-4 rounded-[32px] border border-[#E2E8F0] bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex flex-col gap-4 rounded-[32px] border border-[#DDD6C8] bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">Admin workspace</p>
-            <h1 className="mt-3 text-2xl font-semibold text-[#0F172A] sm:text-3xl">Product manager</h1>
-            <p className="mt-3 text-sm leading-7 text-[#64748B]">Create, edit, and remove products from the public catalog. {productCountLabel} currently available.</p>
+            <h1 className="mt-3 text-2xl font-semibold text-[#1B2430] sm:text-3xl">Product manager</h1>
+            <p className="mt-3 text-sm leading-7 text-[#5E6673]">Create, edit, and remove products from the public catalog. {productCountLabel} currently available.</p>
             <div className="mt-4">
               <AdminSectionNav unreadOrdersCount={unreadOrdersCount} unreadSupportCount={unreadSupportCount} unreadBulkOrdersCount={unreadBulkOrdersCount} />
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={logout} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0F172A]">Sign out</button>
+            <button type="button" onClick={logout} className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm font-semibold text-[#1B2430]">Sign out</button>
           </div>
         </div>
 
         {message.text ? (
-          <div className={`rounded-3xl border px-4 py-3 text-sm ${message.type === 'success' ? 'border-[#16A34A]/20 bg-[#F0FDF4] text-[#16A34A]' : 'border-[#DC2626]/20 bg-[#FEF2F2] text-[#DC2626]'}`}>
+          <div className={`rounded-3xl border px-4 py-3 text-sm ${message.type === 'success' ? 'border-[#2F7D4F]/20 bg-[#E8F1EA] text-[#2F7D4F]' : 'border-[#B3261E]/20 bg-[#F6E7E5] text-[#B3261E]'}`}>
             {message.text}
           </div>
         ) : null}
 
         <div className="grid gap-6 xl:grid-cols-[380px_1fr]">
-          <form onSubmit={handleSubmit} className="rounded-[32px] border border-dashed border-[#E2E8F0] bg-white p-6 shadow-soft">
+          <form onSubmit={handleSubmit} className="rounded-[32px] border border-dashed border-[#DDD6C8] bg-white p-6 shadow-soft">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xl font-semibold text-[#0F172A]">{editingId ? 'Edit product' : 'Add product'}</h2>
-              {editingId ? <span className="rounded-full bg-[#F8FAFC] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">Editing</span> : null}
+              <h2 className="text-xl font-semibold text-[#1B2430]">{editingId ? 'Edit product' : 'Add product'}</h2>
+              {editingId ? <span className="rounded-full bg-[#F0EBDF] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">Editing</span> : null}
             </div>
             <div className="mt-6 space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-[#0F172A]">Name</label>
-                <input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                <label className="block text-sm font-semibold text-[#1B2430]">Name</label>
+                <input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
                 {errors.name ? <p className="mt-1 text-sm text-[var(--color-error)]">{errors.name}</p> : null}
               </div>
               <div className={form.category !== 'Hardware' ? 'grid gap-4 sm:grid-cols-2' : 'grid gap-4'}>
                 {form.category !== 'Hardware' ? (
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">Brand</label>
+                    <label className="block text-sm font-semibold text-[#1B2430]">Brand</label>
                     <select
                       value={form.brand}
                       onChange={(event) => setForm((current) => ({ ...current, brand: event.target.value }))}
-                      className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm"
                     >
                       <option value="">Select brand</option>
                       {PRODUCT_BRAND_OPTIONS.map((brand) => (
@@ -765,7 +765,7 @@ function AdminProducts() {
                   </div>
                 ) : null}
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Department</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Department</label>
                   <select
                     value={form.category}
                     onChange={(event) => {
@@ -781,7 +781,7 @@ function AdminProducts() {
                         ...(nextCategory === 'Hardware' ? { brand: '', line_group: '' } : {})
                       }));
                     }}
-                    className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm"
                   >
                     <option value="">Select department</option>
                     <option value="Paint">Paint</option>
@@ -792,28 +792,28 @@ function AdminProducts() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Sub-Category</label>
-                  <input value={form.sub_category} onChange={(event) => setForm((current) => ({ ...current, sub_category: event.target.value }))} placeholder="e.g. Synthetic Enamel" className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                  <label className="block text-sm font-semibold text-[#1B2430]">Sub-Category</label>
+                  <input value={form.sub_category} onChange={(event) => setForm((current) => ({ ...current, sub_category: event.target.value }))} placeholder="e.g. Synthetic Enamel" className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Packaging</label>
-                  <input value={form.packaging} onChange={(event) => setForm((current) => ({ ...current, packaging: event.target.value }))} placeholder="e.g. Quarter, Gallon, Drumi" className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                  <label className="block text-sm font-semibold text-[#1B2430]">Packaging</label>
+                  <input value={form.packaging} onChange={(event) => setForm((current) => ({ ...current, packaging: event.target.value }))} placeholder="e.g. Quarter, Gallon, Drumi" className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
                 </div>
               </div>
               {form.category !== 'Hardware' ? (
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Product Type</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Product Type</label>
                   <select
                     value={form.line_group}
                     onChange={(event) => setForm((current) => ({ ...current, line_group: event.target.value }))}
-                    className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm"
                   >
                     <option value="">Select product type</option>
                     {LINE_GROUP_OPTIONS.map((option) => (
                       <option key={option} value={option}>{option}</option>
                     ))}
                   </select>
-                  <p className="mt-1 text-xs text-[#64748B]">
+                  <p className="mt-1 text-xs text-[#5E6673]">
                     Broad type, separate from Sub-Category — powers the Product Line filter customers see when browsing "All" brands together.
                   </p>
                 </div>
@@ -821,71 +821,71 @@ function AdminProducts() {
               {form.category !== 'Hardware' ? (
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">Color Code</label>
-                    <input value={form.color_code} onChange={(event) => setForm((current) => ({ ...current, color_code: event.target.value }))} placeholder="e.g. #7001" className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                    <label className="block text-sm font-semibold text-[#1B2430]">Color Code</label>
+                    <input value={form.color_code} onChange={(event) => setForm((current) => ({ ...current, color_code: event.target.value }))} placeholder="e.g. #7001" className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">Color Name</label>
-                    <input value={form.color_name} onChange={(event) => setForm((current) => ({ ...current, color_name: event.target.value }))} placeholder="e.g. White" className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                    <label className="block text-sm font-semibold text-[#1B2430]">Color Name</label>
+                    <input value={form.color_name} onChange={(event) => setForm((current) => ({ ...current, color_name: event.target.value }))} placeholder="e.g. White" className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">Swatch Hex</label>
-                    <input value={form.swatch_hex} onChange={(event) => setForm((current) => ({ ...current, swatch_hex: event.target.value }))} placeholder="e.g. #F8FAFC" className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                    <label className="block text-sm font-semibold text-[#1B2430]">Swatch Hex</label>
+                    <input value={form.swatch_hex} onChange={(event) => setForm((current) => ({ ...current, swatch_hex: event.target.value }))} placeholder="e.g. #F0EBDF" className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
                   </div>
                 </div>
               ) : null}
               <div>
-                <label className="block text-sm font-semibold text-[#0F172A]">Price</label>
-                <input type="number" min="0" step="0.01" value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                <label className="block text-sm font-semibold text-[#1B2430]">Price</label>
+                <input type="number" min="0" step="0.01" value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
                 {errors.price ? <p className="mt-1 text-sm text-[var(--color-error)]">{errors.price}</p> : null}
               </div>
               <div>
-                <label className="block text-sm font-semibold text-[#0F172A]">Description</label>
-                <textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} rows="4" className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+                <label className="block text-sm font-semibold text-[#1B2430]">Description</label>
+                <textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} rows="4" className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
               </div>
-              <label className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm">
+              <label className="flex items-center gap-3 rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm">
                 <input type="checkbox" checked={Boolean(form.in_stock)} onChange={(event) => setForm((current) => ({ ...current, in_stock: event.target.checked }))} />
                 <span>In stock</span>
               </label>
               <div>
-                <label className="block text-sm font-semibold text-[#0F172A]">Photo</label>
-                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleUpload} className="mt-2 block w-full text-sm text-[#64748B]" />
-                <p className="mt-1 text-xs text-[#64748B]">Tip: this product's own photo is what the shop shows. The Group's photo is used only if the product has no photo of its own.</p>
+                <label className="block text-sm font-semibold text-[#1B2430]">Photo</label>
+                <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleUpload} className="mt-2 block w-full text-sm text-[#5E6673]" />
+                <p className="mt-1 text-xs text-[#5E6673]">Tip: this product's own photo is what the shop shows. The Group's photo is used only if the product has no photo of its own.</p>
                 {uploadingImage ? <p className="mt-2 text-sm text-[var(--color-accent)]">Uploading image…</p> : null}
                 {form.image_url ? <img src={resolveImageUrl(form.image_url)} alt="Selected product preview" className="mt-3 h-24 w-full rounded-2xl object-cover" /> : null}
               </div>
               <div className="flex flex-wrap gap-3 pt-2">
-                <button type="submit" className="rounded-2xl bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8]">{editingId ? 'Save changes' : 'Create product'}</button>
-                <button type="button" onClick={resetForm} className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A]">Reset</button>
+                <button type="submit" className="rounded-2xl bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#173A72]">{editingId ? 'Save changes' : 'Create product'}</button>
+                <button type="button" onClick={resetForm} className="rounded-2xl border border-[#DDD6C8] bg-white px-5 py-3 text-sm font-semibold text-[#1B2430]">Reset</button>
               </div>
             </div>
           </form>
 
-          <div className="overflow-hidden rounded-[32px] border border-[#E2E8F0] bg-white shadow-soft">
-            <div className="border-b border-[#EFF6FF] p-6">
+          <div className="overflow-hidden rounded-[32px] border border-[#DDD6C8] bg-white shadow-soft">
+            <div className="border-b border-[#E6ECF4] p-6">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-xl font-semibold text-[#0F172A]">Products</h2>
-                <span className="rounded-full bg-[#F8FAFC] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">{filteredCountLabel}</span>
+                <h2 className="text-xl font-semibold text-[#1B2430]">Products</h2>
+                <span className="rounded-full bg-[#F0EBDF] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">{filteredCountLabel}</span>
               </div>
 
               {/* Free-text search — type a product name or a number (ID / shade
                   code / price) to filter the list below. */}
               <div className="relative mt-4">
-                <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]" />
+                <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#5E6673]" />
                 <input
                   type="text"
                   inputMode="search"
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Search by name or number (e.g. 29 or Synthetic Enamel)"
-                  className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] py-3 pl-11 pr-11 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[var(--color-accent)] focus:outline-none"
+                  className="w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] py-3 pl-11 pr-11 text-sm text-[#1B2430] placeholder:text-[#5E6673] focus:border-[var(--color-accent)] focus:outline-none"
                 />
                 {searchQuery ? (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#64748B] hover:bg-[#DBEAFE] active:scale-90"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#5E6673] hover:bg-[#D5DEEB] active:scale-90"
                   >
                     <X size={16} />
                   </button>
@@ -898,7 +898,7 @@ function AdminProducts() {
                 <select
                   value={filterBrand}
                   onChange={(event) => handleFilterBrandChange(event.target.value)}
-                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-sm"
+                  className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-2 text-sm"
                 >
                   <option value="All">All Brands</option>
                   {brandOptions.map((brand) => (
@@ -909,7 +909,7 @@ function AdminProducts() {
                 <select
                   value={filterCategory}
                   onChange={(event) => setFilterCategory(event.target.value)}
-                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-sm"
+                  className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-2 text-sm"
                   disabled={categoryOptions.length === 0}
                 >
                   <option value="All">All Products</option>
@@ -921,7 +921,7 @@ function AdminProducts() {
                 <select
                   value={filterPackaging}
                   onChange={(event) => setFilterPackaging(event.target.value)}
-                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-sm"
+                  className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-2 text-sm"
                 >
                   <option value="All">All Packaging</option>
                   {PACKAGING_FILTER_OPTIONS.map((option) => (
@@ -933,7 +933,7 @@ function AdminProducts() {
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A]"
+                    className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-2 text-sm font-semibold text-[#1B2430]"
                   >
                     Clear
                   </button>
@@ -942,13 +942,13 @@ function AdminProducts() {
 
               {/* Bulk price update bar — appears once at least one product is selected */}
               {selectedIds.length > 0 ? (
-                <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
-                  <span className="text-sm font-semibold text-[#0F172A]">{selectedIds.length} selected</span>
+                <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3">
+                  <span className="text-sm font-semibold text-[#1B2430]">{selectedIds.length} selected</span>
 
                   <select
                     value={bulkPriceMode}
                     onChange={(event) => setBulkPriceMode(event.target.value)}
-                    className="rounded-2xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm"
+                    className="rounded-2xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm"
                   >
                     <option value="increase_percent">Increase by %</option>
                     <option value="increase_amount">Increase by Rs.</option>
@@ -962,14 +962,14 @@ function AdminProducts() {
                     value={bulkPriceValue}
                     onChange={(event) => setBulkPriceValue(event.target.value)}
                     placeholder={bulkPriceMode === 'increase_percent' ? 'e.g. 10' : 'e.g. 200'}
-                    className="w-32 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm"
+                    className="w-32 rounded-2xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm"
                   />
 
                   <button
                     type="button"
                     onClick={handleBulkPriceUpdate}
                     disabled={bulkPriceUpdating}
-                    className="rounded-2xl bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-70"
+                    className="rounded-2xl bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[#173A72] disabled:opacity-70"
                   >
                     {bulkPriceUpdating ? 'Updating…' : 'Apply to selected'}
                   </button>
@@ -978,7 +978,7 @@ function AdminProducts() {
                     type="button"
                     onClick={handleBulkMarkInStock}
                     disabled={bulkStockUpdating}
-                    className="rounded-2xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2F6B4F] disabled:opacity-70"
+                    className="rounded-2xl bg-[#2F7D4F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2F6B4F] disabled:opacity-70"
                   >
                     {bulkStockUpdating ? 'Updating…' : 'Mark in stock'}
                   </button>
@@ -986,13 +986,13 @@ function AdminProducts() {
                   <button
                     type="button"
                     onClick={openAssignModal}
-                    className="rounded-2xl border border-[var(--color-accent)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-accent)] hover:bg-[#DBEAFE]"
+                    className="rounded-2xl border border-[var(--color-accent)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-accent)] hover:bg-[#D5DEEB]"
                   >
                     Add to Group
                   </button>
 
                   <label
-                    className={`cursor-pointer rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A] ${bulkPhotoForSelectedUploading ? 'pointer-events-none opacity-70' : ''}`}
+                    className={`cursor-pointer rounded-2xl border border-[#DDD6C8] bg-white px-4 py-2 text-sm font-semibold text-[#1B2430] ${bulkPhotoForSelectedUploading ? 'pointer-events-none opacity-70' : ''}`}
                   >
                     {bulkPhotoForSelectedUploading ? 'Uploading…' : 'Upload photo for selected'}
                     <input
@@ -1007,7 +1007,7 @@ function AdminProducts() {
                     type="button"
                     onClick={handleBulkDelete}
                     disabled={bulkDeleting}
-                    className="rounded-2xl bg-[#DC2626] px-4 py-2 text-sm font-semibold text-white hover:bg-[#B23A28] disabled:opacity-70"
+                    className="rounded-2xl bg-[#B3261E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#B23A28] disabled:opacity-70"
                   >
                     {bulkDeleting ? 'Deleting…' : 'Delete selected'}
                   </button>
@@ -1015,7 +1015,7 @@ function AdminProducts() {
                   <button
                     type="button"
                     onClick={clearSelection}
-                    className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A]"
+                    className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-2 text-sm font-semibold text-[#1B2430]"
                   >
                     Clear selection
                   </button>
@@ -1023,12 +1023,12 @@ function AdminProducts() {
               ) : null}
 
               {bulkPriceSummary ? (
-                <div className="mt-4 rounded-2xl bg-[#F8FAFC] p-4 text-sm">
-                  <p className="font-semibold text-[#0F172A]">{bulkPriceSummary.updatedCount} price{bulkPriceSummary.updatedCount === 1 ? '' : 's'} updated.</p>
+                <div className="mt-4 rounded-2xl bg-[#F0EBDF] p-4 text-sm">
+                  <p className="font-semibold text-[#1B2430]">{bulkPriceSummary.updatedCount} price{bulkPriceSummary.updatedCount === 1 ? '' : 's'} updated.</p>
                   {bulkPriceSummary.failed?.length > 0 ? (
                     <div className="mt-3">
                       <p className="font-semibold text-[var(--color-error)]">{bulkPriceSummary.failed.length} failed:</p>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#64748B]">
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#5E6673]">
                         {bulkPriceSummary.failed.map((failure, index) => (
                           <li key={index}>Product #{failure.id}: {failure.reason}</li>
                         ))}
@@ -1039,12 +1039,12 @@ function AdminProducts() {
               ) : null}
 
               {bulkDeleteSummary ? (
-                <div className="mt-4 rounded-2xl bg-[#F8FAFC] p-4 text-sm">
-                  <p className="font-semibold text-[#0F172A]">{bulkDeleteSummary.deletedCount} product{bulkDeleteSummary.deletedCount === 1 ? '' : 's'} deleted.</p>
+                <div className="mt-4 rounded-2xl bg-[#F0EBDF] p-4 text-sm">
+                  <p className="font-semibold text-[#1B2430]">{bulkDeleteSummary.deletedCount} product{bulkDeleteSummary.deletedCount === 1 ? '' : 's'} deleted.</p>
                   {bulkDeleteSummary.failed?.length > 0 ? (
                     <div className="mt-3">
                       <p className="font-semibold text-[var(--color-error)]">{bulkDeleteSummary.failed.length} failed:</p>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#64748B]">
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#5E6673]">
                         {bulkDeleteSummary.failed.map((failure, index) => (
                           <li key={index}>Product #{failure.id}: {failure.reason}</li>
                         ))}
@@ -1055,12 +1055,12 @@ function AdminProducts() {
               ) : null}
 
               {bulkStockSummary ? (
-                <div className="mt-4 rounded-2xl bg-[#F8FAFC] p-4 text-sm">
-                  <p className="font-semibold text-[#0F172A]">{bulkStockSummary.updatedCount} product{bulkStockSummary.updatedCount === 1 ? '' : 's'} marked in stock.</p>
+                <div className="mt-4 rounded-2xl bg-[#F0EBDF] p-4 text-sm">
+                  <p className="font-semibold text-[#1B2430]">{bulkStockSummary.updatedCount} product{bulkStockSummary.updatedCount === 1 ? '' : 's'} marked in stock.</p>
                   {bulkStockSummary.failed?.length > 0 ? (
                     <div className="mt-3">
                       <p className="font-semibold text-[var(--color-error)]">{bulkStockSummary.failed.length} failed:</p>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#64748B]">
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#5E6673]">
                         {bulkStockSummary.failed.map((failure, index) => (
                           <li key={index}>Product #{failure.id}: {failure.reason}</li>
                         ))}
@@ -1071,12 +1071,12 @@ function AdminProducts() {
               ) : null}
 
               {bulkPhotoForSelectedSummary ? (
-                <div className="mt-4 rounded-2xl bg-[#F8FAFC] p-4 text-sm">
-                  <p className="font-semibold text-[#0F172A]">Photo applied to {bulkPhotoForSelectedSummary.updatedCount} product{bulkPhotoForSelectedSummary.updatedCount === 1 ? '' : 's'}.</p>
+                <div className="mt-4 rounded-2xl bg-[#F0EBDF] p-4 text-sm">
+                  <p className="font-semibold text-[#1B2430]">Photo applied to {bulkPhotoForSelectedSummary.updatedCount} product{bulkPhotoForSelectedSummary.updatedCount === 1 ? '' : 's'}.</p>
                   {bulkPhotoForSelectedSummary.failed?.length > 0 ? (
                     <div className="mt-3">
                       <p className="font-semibold text-[var(--color-error)]">{bulkPhotoForSelectedSummary.failed.length} failed:</p>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#64748B]">
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#5E6673]">
                         {bulkPhotoForSelectedSummary.failed.map((failure, index) => (
                           <li key={index}>Product #{failure.id}: {failure.reason}</li>
                         ))}
@@ -1087,17 +1087,17 @@ function AdminProducts() {
               ) : null}
             </div>
             {loadingProducts ? (
-              <div className="p-6 text-sm text-[#64748B]">Loading products…</div>
+              <div className="p-6 text-sm text-[#5E6673]">Loading products…</div>
             ) : products.length === 0 ? (
-              <div className="p-6 text-sm text-[#64748B]">No products yet. Create your first one with the form on the left.</div>
+              <div className="p-6 text-sm text-[#5E6673]">No products yet. Create your first one with the form on the left.</div>
             ) : filteredProducts.length === 0 ? (
-              <div className="p-6 text-sm text-[#64748B]">No products match this filter. Try a different brand or product line, or clear the filter.</div>
+              <div className="p-6 text-sm text-[#5E6673]">No products match this filter. Try a different brand or product line, or clear the filter.</div>
             ) : (
               <>
                 {/* Desktop / tablet: full data table */}
                 <div className="hidden overflow-x-auto md:block">
                   <table className="min-w-full text-left text-sm">
-                    <thead className="bg-[#F8FAFC] text-[#64748B]">
+                    <thead className="bg-[#F0EBDF] text-[#5E6673]">
                       <tr>
                         <th className="px-4 py-3">
                           <input
@@ -1119,7 +1119,7 @@ function AdminProducts() {
                     </thead>
                     <tbody>
                       {filteredProducts.map((product) => (
-                        <tr key={product.id} className="border-t border-[#EFF6FF] align-middle">
+                        <tr key={product.id} className="border-t border-[#E6ECF4] align-middle">
                           <td className="px-4 py-3">
                             <input
                               type="checkbox"
@@ -1128,15 +1128,15 @@ function AdminProducts() {
                             />
                           </td>
                           <td className="px-4 py-3">
-                            <div className="relative inline-block">{product.image_url ? <img src={resolveImageUrl(product.image_url)} alt={product.name} className="h-14 w-20 rounded-xl object-cover" /> : <div className="flex h-14 w-20 items-center justify-center rounded-xl bg-[#F8FAFC] text-xs text-[#64748B]">No img</div>}{!product.in_stock && <OutOfStockMark />}</div>
+                            <div className="relative inline-block">{product.image_url ? <img src={resolveImageUrl(product.image_url)} alt={product.name} className="h-14 w-20 rounded-xl object-cover" /> : <div className="flex h-14 w-20 items-center justify-center rounded-xl bg-[#F0EBDF] text-xs text-[#5E6673]">No img</div>}{!product.in_stock && <OutOfStockMark />}</div>
                           </td>
-                          <td className="px-4 py-3 font-semibold text-[#0F172A]">{product.name}</td>
+                          <td className="px-4 py-3 font-semibold text-[#1B2430]">{product.name}</td>
                           <td className="px-4 py-3">{product.brand || '—'}</td>
                           <td className="px-4 py-3">{Number(product.price).toLocaleString('en-PK', { maximumFractionDigits: 2 })}</td>
                           <td className="px-4 py-3">
                             <button
                               onClick={() => handleToggleStock(product.id, product.in_stock)}
-                              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${product.in_stock ? 'bg-[#F0FDF4] text-[#16A34A] hover:bg-[#FEF2F2] hover:text-[#DC2626]' : 'bg-[#FEF2F2] text-[#DC2626] hover:bg-[#F0FDF4] hover:text-[#16A34A]'}`}
+                              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${product.in_stock ? 'bg-[#E8F1EA] text-[#2F7D4F] hover:bg-[#F6E7E5] hover:text-[#B3261E]' : 'bg-[#F6E7E5] text-[#B3261E] hover:bg-[#E8F1EA] hover:text-[#2F7D4F]'}`}
                               title={product.in_stock ? 'Currently in stock — click to mark out of stock' : 'Currently out of stock — click to mark in stock'}
                             >
                               {/* Label is the ACTION the admin can take, not the current status:
@@ -1164,7 +1164,7 @@ function AdminProducts() {
                                   line_group: product.line_group || ''
                                 });
                                 setMessage({ type: '', text: '' });
-                              }} className="rounded-2xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#0F172A]">Edit</button>
+                              }} className="rounded-2xl border border-[#DDD6C8] bg-white px-3 py-2 text-xs font-semibold text-[#1B2430]">Edit</button>
                               <button type="button" onClick={() => handleDelete(product.id)} className="rounded-2xl bg-[var(--color-accent)] px-3 py-2 text-xs font-semibold text-white">Delete</button>
                             </div>
                           </td>
@@ -1177,8 +1177,8 @@ function AdminProducts() {
                 {/* Mobile: stacked cards — the data table above is unusable on a phone
                     (7 columns won't fit), so under md we swap to one card per product
                     with the same actions, sized for thumbs instead of a mouse. */}
-                <div className="divide-y divide-[#EFF6FF] md:hidden">
-                  <label className="flex items-center gap-3 px-4 py-3 text-sm text-[#64748B]">
+                <div className="divide-y divide-[#E6ECF4] md:hidden">
+                  <label className="flex items-center gap-3 px-4 py-3 text-sm text-[#5E6673]">
                     <input
                       type="checkbox"
                       checked={allVisibleSelected}
@@ -1202,19 +1202,19 @@ function AdminProducts() {
                         {product.image_url ? (
                           <img src={resolveImageUrl(product.image_url)} alt={product.name} className="h-16 w-16 rounded-xl object-cover" />
                         ) : (
-                          <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#F8FAFC] text-[10px] text-[#64748B]">No img</div>
+                          <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#F0EBDF] text-[10px] text-[#5E6673]">No img</div>
                         )}
                         {!product.in_stock && <OutOfStockMark />}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold text-[#0F172A]">{product.name}</p>
-                        <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-[#64748B]">{product.brand || '—'}</p>
-                        <p className="mt-1 text-sm font-semibold text-[#0F172A]">
+                        <p className="truncate font-semibold text-[#1B2430]">{product.name}</p>
+                        <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-[#5E6673]">{product.brand || '—'}</p>
+                        <p className="mt-1 text-sm font-semibold text-[#1B2430]">
                           {Number(product.price).toLocaleString('en-PK', { maximumFractionDigits: 2 })}
                         </p>
                         <button
                           onClick={() => handleToggleStock(product.id, product.in_stock)}
-                          className={`mt-2 rounded-full px-3 py-1 text-xs font-semibold transition-colors active:scale-95 ${product.in_stock ? 'bg-[#F0FDF4] text-[#16A34A]' : 'bg-[#FEF2F2] text-[#DC2626]'}`}
+                          className={`mt-2 rounded-full px-3 py-1 text-xs font-semibold transition-colors active:scale-95 ${product.in_stock ? 'bg-[#E8F1EA] text-[#2F7D4F]' : 'bg-[#F6E7E5] text-[#B3261E]'}`}
                         >
                           {product.in_stock ? 'Out of Stock' : 'Mark In-Stock'}
                         </button>
@@ -1241,7 +1241,7 @@ function AdminProducts() {
                               setMessage({ type: '', text: '' });
                               window.scrollTo({ top: 0, behavior: 'smooth' });
                             }}
-                            className="flex-1 rounded-2xl border border-[#E2E8F0] bg-white px-3 py-2.5 text-xs font-semibold text-[#0F172A] active:scale-[0.97]"
+                            className="flex-1 rounded-2xl border border-[#DDD6C8] bg-white px-3 py-2.5 text-xs font-semibold text-[#1B2430] active:scale-[0.97]"
                           >
                             Edit
                           </button>
@@ -1267,20 +1267,20 @@ function AdminProducts() {
           <div className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-black/40 px-4 py-8">
             <div className="max-h-[90dvh] w-full max-w-lg animate-modal-pop overflow-y-auto rounded-[32px] bg-white p-6 shadow-soft sm:p-8">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xl font-semibold text-[#0F172A]">Add to Group</h2>
-                <button type="button" onClick={closeAssignModal} aria-label="Close" className="rounded-full px-2 py-1 text-lg text-[#64748B] hover:bg-[#F8FAFC]">✕</button>
+                <h2 className="text-xl font-semibold text-[#1B2430]">Add to Group</h2>
+                <button type="button" onClick={closeAssignModal} aria-label="Close" className="rounded-full px-2 py-1 text-lg text-[#5E6673] hover:bg-[#F0EBDF]">✕</button>
               </div>
-              <p className="mt-2 text-sm text-[#64748B]">
+              <p className="mt-2 text-sm text-[#5E6673]">
                 {selectedIds.length} product{selectedIds.length === 1 ? '' : 's'} selected. Choose a group to add {selectedIds.length === 1 ? 'it' : 'them'} to.
               </p>
 
               {/* Sort/filter by Brand so the right group is easy to find */}
               <div className="mt-4">
-                <label className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#64748B]">Sort by Brand</label>
+                <label className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#5E6673]">Sort by Brand</label>
                 <select
                   value={assignBrandFilter}
                   onChange={(event) => setAssignBrandFilter(event.target.value)}
-                  className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-sm"
+                  className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-2 text-sm"
                 >
                   <option value="All">All Brands</option>
                   {assignModalBrandOptions.map((brand) => (
@@ -1291,26 +1291,26 @@ function AdminProducts() {
 
               <div className="mt-4 max-h-72 space-y-2 overflow-y-auto">
                 {loadingGroups ? (
-                  <p className="text-sm text-[#64748B]">Loading groups…</p>
+                  <p className="text-sm text-[#5E6673]">Loading groups…</p>
                 ) : filteredAssignGroups.length === 0 ? (
-                  <p className="text-sm text-[#64748B]">No groups match this brand yet.</p>
+                  <p className="text-sm text-[#5E6673]">No groups match this brand yet.</p>
                 ) : (
                   filteredAssignGroups.map((group) => (
-                    <div key={group.id} className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
+                    <div key={group.id} className="flex items-center gap-3 rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-3 py-2">
                       {group.image_url ? (
                         <img src={resolveImageUrl(group.image_url)} alt={group.name} className="h-10 w-10 rounded-xl object-cover" />
                       ) : (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[10px] text-[#64748B]">No img</div>
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[10px] text-[#5E6673]">No img</div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-[#0F172A]">{group.name}</p>
-                        <p className="text-xs text-[#64748B]">{group.brand || 'General'} · {group.product_count} product{Number(group.product_count) === 1 ? '' : 's'}</p>
+                        <p className="truncate text-sm font-semibold text-[#1B2430]">{group.name}</p>
+                        <p className="text-xs text-[#5E6673]">{group.brand || 'General'} · {group.product_count} product{Number(group.product_count) === 1 ? '' : 's'}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleAssignToGroup(group.id)}
                         disabled={assigningGroupId === group.id}
-                        className="rounded-2xl bg-[var(--color-accent)] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-70"
+                        className="rounded-2xl bg-[var(--color-accent)] px-3 py-2 text-xs font-semibold text-white hover:bg-[#173A72] disabled:opacity-70"
                       >
                         {assigningGroupId === group.id ? 'Adding…' : 'Assign'}
                       </button>
@@ -1323,11 +1323,11 @@ function AdminProducts() {
                 <NavLink
                   to="/admin/tools"
                   onClick={() => setShowAssignModal(false)}
-                  className="flex items-center gap-1 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#0F172A]"
+                  className="flex items-center gap-1 rounded-2xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm font-semibold text-[#1B2430]"
                 >
                   <Plus size={14} /> Create new group in Tools
                 </NavLink>
-                <button type="button" onClick={closeAssignModal} className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#0F172A]">
+                <button type="button" onClick={closeAssignModal} className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm font-semibold text-[#1B2430]">
                   Close
                 </button>
               </div>

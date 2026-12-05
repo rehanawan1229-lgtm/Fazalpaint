@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { MapPin, Phone, MessageSquare, Clock3 } from 'lucide-react';
+import { MapPin, Phone, MessageSquare, Clock3 } from '../components/icons';
 import Reveal from '../components/motion/Reveal';
 import { BRANCHES, SHOP } from '../data/shopInfo';
 
@@ -7,17 +7,17 @@ function Branches() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <Helmet>
-        <title>Our Branches — Fazal Paint Hardware and Trolley House</title>
+        <title>Our Branches | Fazal Paint Hardware and Trolley House</title>
         <meta
           name="description"
           content="Two Fazal Paint Hardware and Trolley House branches on Bannu Road, Dera Ismail Khan: opposite Rehman Terminal and opposite Kotli Imam Hussain."
         />
       </Helmet>
 
-      <Reveal as="section" className="rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+      <Reveal as="section" className="rounded-xl border border-[#DDD6C8] bg-surface p-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-accent">Branches</p>
-        <h1 className="mt-4 text-3xl font-semibold text-[#0F172A]">Visit us on Bannu Road</h1>
-        <p className="mt-4 text-sm leading-7 text-[#64748B]">
+        <h1 className="mt-4 text-3xl font-semibold text-[#1B2430]">Visit us on Bannu Road</h1>
+        <p className="mt-4 text-sm leading-7 text-[#5E6673]">
           Two branches in Dera Ismail Khan, both with the same paints, hardware and trolleys. {SHOP.hours}.
         </p>
       </Reveal>
@@ -25,10 +25,10 @@ function Branches() {
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         {BRANCHES.map((branch, index) => (
           <Reveal key={branch.id} delay={index * 0.1} className="space-y-4">
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+            <div className="rounded-xl border border-[#DDD6C8] bg-surface p-8">
               <p className="text-sm font-semibold uppercase tracking-wider text-accent">{branch.name}</p>
-              <h2 className="mt-2 text-2xl font-semibold text-[#0F172A]">{branch.landmark}</h2>
-              <div className="mt-6 space-y-5 text-sm text-[#64748B]">
+              <h2 className="mt-2 text-2xl font-semibold text-[#1B2430]">{branch.landmark}</h2>
+              <div className="mt-6 space-y-5 text-sm text-[#5E6673]">
                 <div className="flex items-start gap-3">
                   <MapPin size={20} className="mt-1 flex-shrink-0 text-accent" />
                   <p>{branch.address}</p>
@@ -54,13 +54,13 @@ function Branches() {
                 href={branch.mapsHref}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover hover:shadow-lift"
+                className="mt-6 inline-flex rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover"
               >
                 Open in Google Maps
               </a>
             </div>
             {branch.embedSrc && (
-              <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#0F2A5C] shadow-soft">
+              <div className="overflow-hidden rounded-xl border border-[#DDD6C8] bg-[#13264A]">
                 <iframe title={`${branch.landmark} location`} src={branch.embedSrc} className="h-72 w-full border-0" loading="lazy" />
               </div>
             )}

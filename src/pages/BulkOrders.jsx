@@ -1,70 +1,50 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Boxes, ClipboardList, PhoneCall, Truck, MessageSquare, ArrowRight, HardHat, Tractor, Home as HomeIcon } from 'lucide-react';
 import PageIntro from '../components/PageIntro';
-import Reveal from '../components/motion/Reveal';
 import { SHOP } from '../data/shopInfo';
 
 const STEPS = [
-  { icon: ClipboardList, title: 'Send your list', text: 'Tell us the items, brands, colours and quantities you need, and where they should go.' },
-  { icon: PhoneCall, title: 'We confirm', text: 'Our team checks stock, confirms the price and gets back to you by phone or WhatsApp.' },
-  { icon: Truck, title: 'Pick up or delivery', text: 'Collect from a branch, or we deliver. Delivery details are confirmed with your quotation.' }
-];
-
-const WHO = [
-  { icon: HomeIcon, label: 'Home builders and renovators' },
-  { icon: HardHat, label: 'Contractors and painters' },
-  { icon: Tractor, label: 'Farmers and workshops' }
+  ['Send your list', 'Tell us the items, brands, colours and quantities you need, and where they should go.'],
+  ['We confirm', 'Our team checks stock, confirms the price and gets back to you by phone or WhatsApp.'],
+  ['Pick up or delivery', 'Collect from a branch, or we deliver. Delivery details are confirmed with your quotation.']
 ];
 
 function BulkOrders() {
   return (
     <div>
       <Helmet>
-        <title>Bulk Orders and Quotations — Fazal Paint Hardware and Trolley House</title>
+        <title>Bulk Orders and Quotations | Fazal Paint Hardware and Trolley House</title>
         <meta name="description" content="Need a lot of paint, hardware or trolleys? Send us your list and we will confirm stock and price." />
       </Helmet>
-      <PageIntro icon={Boxes} title="Bulk Orders and Quotations" text="Buying in larger quantities for a project, shop or farm? Send us your requirement and we will confirm stock and price." />
+      <PageIntro title="Bulk Orders and Quotations" text="Buying in larger quantities for a project, shop or farm? Send us your requirement and we will confirm stock and price." />
 
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, text }, index) => (
-            <Reveal key={title} delay={index * 0.05} className="rounded-xl border border-border bg-white p-5 shadow-sm">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
-                <Icon size={20} strokeWidth={1.8} />
-              </span>
-              <h2 className="mt-3 text-base font-semibold text-text-primary">{index + 1}. {title}</h2>
-              <p className="mt-1 text-sm leading-6 text-text-secondary">{text}</p>
-            </Reveal>
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+        <ol className="divide-y divide-border border-y border-border">
+          {STEPS.map(([title, text], index) => (
+            <li key={title} className="grid gap-2 py-7 sm:grid-cols-[4.5rem_16rem_1fr] sm:gap-8">
+              <span className="font-heading text-3xl font-semibold text-primary-600">{String(index + 1).padStart(2, '0')}</span>
+              <h2 className="text-xl font-semibold text-text-primary">{title}</h2>
+              <p className="text-base leading-7 text-text-secondary">{text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          {WHO.map(({ icon: Icon, label }) => (
-            <span key={label} className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-light px-4 py-2 text-sm text-text-secondary">
-              <Icon size={16} className="text-primary-600" /> {label}
-            </span>
-          ))}
-        </div>
+        <p className="mt-8 max-w-3xl text-base leading-7 text-text-secondary">
+          Home builders, contractors, painters, farmers and workshops all order this way. Send what you need and our team will tell you what is possible.
+        </p>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-border bg-white p-6 shadow-sm">
-            <h3 className="text-base font-semibold text-text-primary">Request a quotation</h3>
-            <p className="mt-1 text-sm leading-6 text-text-secondary">Log in to your account and fill in the quotation form. You can follow its status there.</p>
-            <Link to="/account" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-700">
-              Request a Quote <ArrowRight size={15} />
-            </Link>
+        <div className="mt-10 grid gap-8 border-t border-border pt-10 sm:grid-cols-2">
+          <div>
+            <h3 className="text-xl font-semibold text-text-primary">Request a quotation</h3>
+            <p className="mt-2 text-base leading-7 text-text-secondary">Log in to your account and fill in the quotation form. You can follow its status there.</p>
+            <Link to="/account" className="mt-4 inline-flex rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">Request a Quote</Link>
           </div>
-          <div className="rounded-xl border border-border bg-white p-6 shadow-sm">
-            <h3 className="text-base font-semibold text-text-primary">Prefer to talk?</h3>
-            <p className="mt-1 text-sm leading-6 text-text-secondary">Send your list on WhatsApp or call a branch.</p>
+          <div>
+            <h3 className="text-xl font-semibold text-text-primary">Prefer to talk?</h3>
+            <p className="mt-2 text-base leading-7 text-text-secondary">Send your list on WhatsApp or call a branch.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-bg-light">
-                <MessageSquare size={16} className="text-primary-600" /> WhatsApp
-              </a>
-              <Link to="/branches" className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-bg-light">
-                <PhoneCall size={16} className="text-primary-600" /> Branch numbers
-              </Link>
+              <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="inline-flex rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-sand">WhatsApp</a>
+              <Link to="/branches" className="inline-flex rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-sand">Branch numbers</Link>
             </div>
           </div>
         </div>

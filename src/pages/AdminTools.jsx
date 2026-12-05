@@ -529,7 +529,7 @@ function AdminTools() {
 
   const handleDownloadTemplate = () => {
     const headers = ['Name', 'Brand', 'Category', 'Sub Category', 'Packaging', 'Color Code', 'Color Name', 'Swatch Hex', 'Price', 'Description', 'In Stock'];
-    const exampleRow = ['Master Wall Putty', 'Master Paint', 'Putty', 'Wall Putty', '20kg Bag', 'WP-01', 'White', '#F8FAFC', '1450', 'Premium interior wall putty', 'TRUE'];
+    const exampleRow = ['Master Wall Putty', 'Master Paint', 'Putty', 'Wall Putty', '20kg Bag', 'WP-01', 'White', '#F0EBDF', '1450', 'Premium interior wall putty', 'TRUE'];
     const worksheet = XLSX.utils.aoa_to_sheet([headers, exampleRow]);
     worksheet['!cols'] = headers.map(() => ({ wch: 18 }));
     const workbook = XLSX.utils.book_new();
@@ -624,8 +624,8 @@ function AdminTools() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4">
-        <div className="rounded-3xl border border-[#E2E8F0] bg-white px-8 py-6 text-sm text-[#64748B] shadow-soft">Checking access…</div>
+      <div className="flex min-h-screen items-center justify-center bg-[#F0EBDF] px-4">
+        <div className="rounded-3xl border border-[#DDD6C8] bg-white px-8 py-6 text-sm text-[#5E6673] shadow-soft">Checking access…</div>
       </div>
     );
   }
@@ -636,16 +636,16 @@ function AdminTools() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] px-4 py-20 text-[#0F172A]">
+      <div className="min-h-screen bg-[#F0EBDF] px-4 py-20 text-[#1B2430]">
         <Helmet><title>Admin Sign In — Fazal Paint Hardware</title></Helmet>
-        <div className="mx-auto max-w-md rounded-[32px] border border-[#E2E8F0] bg-white p-8 shadow-soft">
+        <div className="mx-auto max-w-md rounded-[32px] border border-[#DDD6C8] bg-white p-8 shadow-soft">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">Admin access</p>
           <h1 className="mt-4 text-3xl font-semibold">Sign in to manage content</h1>
-          <p className="mt-3 text-sm leading-7 text-[#64748B]">Use your admin credentials to open the edit tools and product manager.</p>
+          <p className="mt-3 text-sm leading-7 text-[#5E6673]">Use your admin credentials to open the edit tools and product manager.</p>
           <form className="mt-8 space-y-4" onSubmit={handleLogin}>
             <div>
               <label className="block text-sm font-semibold">Email</label>
-              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
             </div>
             <div>
               <label className="block text-sm font-semibold">Password</label>
@@ -654,12 +654,12 @@ function AdminTools() {
                   type={showLoginPassword ? 'text' : 'password'}
                   value={loginForm.password}
                   onChange={(event) => setLoginForm((current) => ({ ...current, password: event.target.value }))}
-                  className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 pr-11 text-sm"
+                  className="w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 pr-11 text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowLoginPassword((current) => !current)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5E6673]"
                   aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                   tabIndex={-1}
                 >
@@ -668,7 +668,7 @@ function AdminTools() {
               </div>
             </div>
             {loginError ? <p className="text-sm text-[var(--color-error)]">{loginError}</p> : null}
-            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#173A72] disabled:cursor-not-allowed disabled:opacity-70">
               {loginPending ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
@@ -678,25 +678,25 @@ function AdminTools() {
   }
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F8FAFC] px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="min-h-screen animate-fade-in bg-[#F0EBDF] px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
       <Helmet><title>Admin Tools — Fazal Paint Hardware</title></Helmet>
       <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-col gap-4 rounded-[32px] border border-[#E2E8F0] bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex flex-col gap-4 rounded-[32px] border border-[#DDD6C8] bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">Admin workspace</p>
-            <h1 className="mt-3 text-2xl font-semibold text-[#0F172A] sm:text-3xl">Tools</h1>
-            <p className="mt-3 text-sm leading-7 text-[#64748B]">Category visibility, order-email parsing, group collections, and bulk product import/export.</p>
+            <h1 className="mt-3 text-2xl font-semibold text-[#1B2430] sm:text-3xl">Tools</h1>
+            <p className="mt-3 text-sm leading-7 text-[#5E6673]">Category visibility, order-email parsing, group collections, and bulk product import/export.</p>
             <div className="mt-4">
               <AdminSectionNav unreadOrdersCount={unreadOrdersCount} unreadSupportCount={unreadSupportCount} unreadBulkOrdersCount={unreadBulkOrdersCount} />
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={logout} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0F172A]">Sign out</button>
+            <button type="button" onClick={logout} className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm font-semibold text-[#1B2430]">Sign out</button>
           </div>
         </div>
 
         {message.text ? (
-          <div className={`rounded-3xl border px-4 py-3 text-sm ${message.type === 'success' ? 'border-[#16A34A]/20 bg-[#F0FDF4] text-[#16A34A]' : 'border-[#DC2626]/20 bg-[#FEF2F2] text-[#DC2626]'}`}>
+          <div className={`rounded-3xl border px-4 py-3 text-sm ${message.type === 'success' ? 'border-[#2F7D4F]/20 bg-[#E8F1EA] text-[#2F7D4F]' : 'border-[#B3261E]/20 bg-[#F6E7E5] text-[#B3261E]'}`}>
             {message.text}
           </div>
         ) : null}
@@ -704,12 +704,12 @@ function AdminTools() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Category Visibility — eye toggle to show/hide a whole
               department from the public catalog without deleting any product */}
-          <div className="rounded-[32px] border border-[#E2E8F0] bg-white p-6 shadow-soft">
-            <h2 className="text-lg font-semibold text-[#0F172A]">Category Visibility</h2>
-            <p className="mt-2 text-sm text-[#64748B]">
+          <div className="rounded-[32px] border border-[#DDD6C8] bg-white p-6 shadow-soft">
+            <h2 className="text-lg font-semibold text-[#1B2430]">Category Visibility</h2>
+            <p className="mt-2 text-sm text-[#5E6673]">
               Hide a department from customers without deleting anything. Every product stays saved and comes right back the moment you unhide it.
             </p>
-            <p className="mt-1 text-xs text-[#64748B]">Use the arrows to change the order departments appear in on the Products page.</p>
+            <p className="mt-1 text-xs text-[#5E6673]">Use the arrows to change the order departments appear in on the Products page.</p>
             <div className="mt-4 space-y-3">
               {categoryOrder.map((category, index) => {
                 const isVisible = categoryVisibility[category] !== false;
@@ -717,7 +717,7 @@ function AdminTools() {
                 const isFirst = index === 0;
                 const isLast = index === categoryOrder.length - 1;
                 return (
-                  <div key={category} className="flex items-center justify-between gap-3 rounded-2xl bg-[#F8FAFC] px-4 py-3">
+                  <div key={category} className="flex items-center justify-between gap-3 rounded-2xl bg-[#F0EBDF] px-4 py-3">
                     <div className="flex min-w-0 items-center gap-2">
                       <div className="flex flex-shrink-0 flex-col">
                         <button
@@ -725,7 +725,7 @@ function AdminTools() {
                           onClick={() => handleMoveCategory(category, 'up')}
                           disabled={isFirst || reorderingCategory !== null}
                           title={`Move ${category} up`}
-                          className="flex h-5 w-5 items-center justify-center rounded text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                          className="flex h-5 w-5 items-center justify-center rounded text-[#5E6673] hover:bg-[#DDD6C8] hover:text-[#1B2430] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
                         >
                           <ChevronUp size={16} />
                         </button>
@@ -734,14 +734,14 @@ function AdminTools() {
                           onClick={() => handleMoveCategory(category, 'down')}
                           disabled={isLast || reorderingCategory !== null}
                           title={`Move ${category} down`}
-                          className="flex h-5 w-5 items-center justify-center rounded text-[#64748B] hover:bg-[#E2E8F0] hover:text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                          className="flex h-5 w-5 items-center justify-center rounded text-[#5E6673] hover:bg-[#DDD6C8] hover:text-[#1B2430] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
                         >
                           <ChevronDown size={16} />
                         </button>
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#0F172A]">{category}</p>
-                        <p className="text-xs text-[#64748B]">
+                        <p className="text-sm font-semibold text-[#1B2430]">{category}</p>
+                        <p className="text-xs text-[#5E6673]">
                           {count} product{count === 1 ? '' : 's'} · {isVisible ? 'Visible to customers' : 'Hidden from customers'}
                         </p>
                       </div>
@@ -753,8 +753,8 @@ function AdminTools() {
                       title={isVisible ? `Hide ${category} from the public catalog` : `Show ${category} on the public catalog`}
                       className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                         isVisible
-                          ? 'bg-[#F0FDF4] text-[#16A34A] hover:bg-[#FEF2F2] hover:text-[#DC2626]'
-                          : 'bg-[#FEF2F2] text-[#DC2626] hover:bg-[#F0FDF4] hover:text-[#16A34A]'
+                          ? 'bg-[#E8F1EA] text-[#2F7D4F] hover:bg-[#F6E7E5] hover:text-[#B3261E]'
+                          : 'bg-[#F6E7E5] text-[#B3261E] hover:bg-[#E8F1EA] hover:text-[#2F7D4F]'
                       }`}
                     >
                       {isVisible ? <Eye size={18} /> : <EyeOff size={18} />}
@@ -766,27 +766,27 @@ function AdminTools() {
           </div>
 
           {/* Email Order Parser */}
-          <div className="rounded-[32px] border border-[#E2E8F0] bg-white p-6 shadow-soft">
-            <h2 className="text-lg font-semibold text-[#0F172A]">Email Order Parser</h2>
-            <p className="mt-2 text-sm text-[#64748B]">Paste raw email content to extract and format ordered items as a numbered list.</p>
+          <div className="rounded-[32px] border border-[#DDD6C8] bg-white p-6 shadow-soft">
+            <h2 className="text-lg font-semibold text-[#1B2430]">Email Order Parser</h2>
+            <p className="mt-2 text-sm text-[#5E6673]">Paste raw email content to extract and format ordered items as a numbered list.</p>
             <textarea
               value={emailContent}
               onChange={(e) => setEmailContent(e.target.value)}
               placeholder="Paste email body here..."
               rows={5}
-              className="mt-4 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-mono"
+              className="mt-4 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm font-mono"
             />
             <button
               onClick={handleParseEmail}
               disabled={parsingEmail}
-              className="mt-4 w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-70"
+              className="mt-4 w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#173A72] disabled:opacity-70"
             >
               {parsingEmail ? 'Parsing...' : 'Parse Email'}
             </button>
             {parsedItems && (
-              <div className="mt-4 rounded-2xl bg-[#F8FAFC] p-4 text-sm">
-                <p className="font-semibold text-[#0F172A]">Formatted Items ({parsedItems.itemCount}):</p>
-                <pre className="mt-2 whitespace-pre-wrap text-xs text-[#64748B]">{parsedItems.formattedList}</pre>
+              <div className="mt-4 rounded-2xl bg-[#F0EBDF] p-4 text-sm">
+                <p className="font-semibold text-[#1B2430]">Formatted Items ({parsedItems.itemCount}):</p>
+                <pre className="mt-2 whitespace-pre-wrap text-xs text-[#5E6673]">{parsedItems.formattedList}</pre>
               </div>
             )}
           </div>
@@ -795,44 +795,44 @@ function AdminTools() {
               filed into a group from the Products page (select rows in the
               table there, then click "Add to Group"); this card is for
               creating/naming/deleting the collections themselves. */}
-          <div className="rounded-[32px] border border-[#E2E8F0] bg-white p-6 shadow-soft">
+          <div className="rounded-[32px] border border-[#DDD6C8] bg-white p-6 shadow-soft">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-[#0F172A]">Group Collections</h2>
+              <h2 className="text-lg font-semibold text-[#1B2430]">Group Collections</h2>
               <button
                 type="button"
                 onClick={openCreateGroupModal}
-                className="flex items-center gap-1 rounded-2xl bg-[var(--color-accent)] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                className="flex items-center gap-1 rounded-2xl bg-[var(--color-accent)] px-3 py-2 text-xs font-semibold text-white hover:bg-[#173A72]"
               >
                 <Plus size={14} /> Add Group
               </button>
             </div>
-            <p className="mt-2 text-sm text-[#64748B]">
+            <p className="mt-2 text-sm text-[#5E6673]">
               Create a named collection (e.g. "Berger Weathercoat Range") with its own photo and brand. To file products into it, go to the Products page, select them in the table, then click "Add to Group".
             </p>
 
             <div className="mt-4 max-h-48 space-y-2 overflow-y-auto">
               {loadingGroups ? (
-                <p className="text-xs text-[#64748B]">Loading groups…</p>
+                <p className="text-xs text-[#5E6673]">Loading groups…</p>
               ) : catalogGroups.length === 0 ? (
-                <p className="text-xs text-[#64748B]">No groups yet — click "Add Group" to create one.</p>
+                <p className="text-xs text-[#5E6673]">No groups yet — click "Add Group" to create one.</p>
               ) : (
                 catalogGroups.map((group) => (
-                  <div key={group.id} className="flex items-center gap-3 rounded-2xl bg-[#F8FAFC] px-3 py-2">
+                  <div key={group.id} className="flex items-center gap-3 rounded-2xl bg-[#F0EBDF] px-3 py-2">
                     {group.image_url ? (
                       <img src={resolveImageUrl(group.image_url)} alt={group.name} className="h-10 w-10 rounded-xl object-cover" />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[10px] text-[#64748B]">No img</div>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[10px] text-[#5E6673]">No img</div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-[#0F172A]">{group.name}</p>
-                      <p className="text-xs text-[#64748B]">{group.brand || 'General'} · {group.product_count} product{Number(group.product_count) === 1 ? '' : 's'}</p>
+                      <p className="truncate text-sm font-semibold text-[#1B2430]">{group.name}</p>
+                      <p className="text-xs text-[#5E6673]">{group.brand || 'General'} · {group.product_count} product{Number(group.product_count) === 1 ? '' : 's'}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleDeleteGroup(group)}
                       disabled={deletingGroupId === group.id}
                       title="Delete this group (products stay in your catalog)"
-                      className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[#DC2626] transition-colors hover:bg-[#FEF2F2] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[#B3261E] transition-colors hover:bg-[#F6E7E5] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -843,10 +843,10 @@ function AdminTools() {
           </div>
 
           {/* Stock Management Info */}
-          <div className="rounded-[32px] border border-[#E2E8F0] bg-white p-6 shadow-soft">
-            <h2 className="text-lg font-semibold text-[#0F172A]">Stock Management</h2>
-            <p className="mt-2 text-sm text-[#64748B]">Toggle product availability from the product table on the Products page. Out-of-stock items will show a label on the frontend and disable the Add to Cart button.</p>
-            <div className="mt-6 space-y-2 rounded-2xl bg-[#F8FAFC] p-4 text-xs text-[#64748B]">
+          <div className="rounded-[32px] border border-[#DDD6C8] bg-white p-6 shadow-soft">
+            <h2 className="text-lg font-semibold text-[#1B2430]">Stock Management</h2>
+            <p className="mt-2 text-sm text-[#5E6673]">Toggle product availability from the product table on the Products page. Out-of-stock items will show a label on the frontend and disable the Add to Cart button.</p>
+            <div className="mt-6 space-y-2 rounded-2xl bg-[#F0EBDF] p-4 text-xs text-[#5E6673]">
               <p>✓ Click stock status to toggle immediately</p>
               <p>✓ Changes appear on frontend instantly</p>
               <p>✓ Shows "Out of Stock" overlay on product cards</p>
@@ -855,20 +855,20 @@ function AdminTools() {
         </div>
 
         {/* Bulk Excel Import */}
-        <div className="rounded-[32px] border border-[#E2E8F0] bg-white p-6 shadow-soft sm:p-8">
+        <div className="rounded-[32px] border border-[#DDD6C8] bg-white p-6 shadow-soft sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-semibold text-[#0F172A]">Bulk Excel Import</h2>
-              <p className="mt-2 text-sm text-[#64748B]">Upload an Excel/CSV file, confirm which column maps to which field, then review the preview before importing.</p>
+              <h2 className="text-xl font-semibold text-[#1B2430]">Bulk Excel Import</h2>
+              <p className="mt-2 text-sm text-[#5E6673]">Upload an Excel/CSV file, confirm which column maps to which field, then review the preview before importing.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={handleExportProducts} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0F172A]">
+              <button type="button" onClick={handleExportProducts} className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm font-semibold text-[#1B2430]">
                 Export All Products
               </button>
-              <button type="button" onClick={handleDownloadTemplate} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0F172A]">
+              <button type="button" onClick={handleDownloadTemplate} className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm font-semibold text-[#1B2430]">
                 Download Excel Template
               </button>
-              <label className="cursor-pointer rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8]">
+              <label className="cursor-pointer rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#173A72]">
                 Choose File
                 <input type="file" accept=".xlsx,.xls,.csv" onChange={handleExcelFileChange} className="hidden" />
               </label>
@@ -876,15 +876,15 @@ function AdminTools() {
           </div>
 
           {excelFileName ? (
-            <p className="mt-4 text-sm text-[#64748B]">Selected file: <span className="font-semibold text-[#0F172A]">{excelFileName}</span></p>
+            <p className="mt-4 text-sm text-[#5E6673]">Selected file: <span className="font-semibold text-[#1B2430]">{excelFileName}</span></p>
           ) : null}
 
           {/* STEP 1 — Column mapping. Shown right after a file is chosen, before
               any rows are generated. The admin must confirm every mapping. */}
           {excelHeaders.length > 0 && !mappingConfirmed ? (
-            <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-6">
-              <p className="text-sm font-semibold text-[#0F172A]">Step 1 — Confirm column mapping</p>
-              <p className="mt-1 text-xs text-[#64748B]">
+            <div className="mt-6 rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] p-4 sm:p-6">
+              <p className="text-sm font-semibold text-[#1B2430]">Step 1 — Confirm column mapping</p>
+              <p className="mt-1 text-xs text-[#5E6673]">
                 We've guessed a match for each field below based on your column headers — but nothing is imported yet.
                 Please check every dropdown and correct any that are wrong before continuing.
               </p>
@@ -892,7 +892,7 @@ function AdminTools() {
               <div className="mt-4 space-y-3">
                 {IMPORT_FIELD_DEFINITIONS.map((field) => (
                   <div key={field.key} className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[220px_1fr]">
-                    <label className="text-sm font-semibold text-[#0F172A]">
+                    <label className="text-sm font-semibold text-[#1B2430]">
                       {field.required ? <span className="mr-1 text-[var(--color-accent)]">★</span> : null}
                       {field.label}
                       {field.required ? <span className="text-[var(--color-error)]"> *</span> : null}
@@ -900,7 +900,7 @@ function AdminTools() {
                     <select
                       value={columnMapping?.[field.key] || ''}
                       onChange={(event) => handleMappingFieldChange(field.key, event.target.value)}
-                      className="w-full rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-sm"
+                      className="w-full rounded-2xl border border-[#DDD6C8] bg-white px-4 py-2 text-sm"
                     >
                       <option value="">— Skip / Use default —</option>
                       {excelHeaders.map((header) => (
@@ -912,14 +912,14 @@ function AdminTools() {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <button type="button" onClick={handleConfirmMapping} className="rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8]">
+                <button type="button" onClick={handleConfirmMapping} className="rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#173A72]">
                   Confirm Mapping &amp; Preview
                 </button>
-                <button type="button" onClick={handleClearExcel} className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-semibold text-[#0F172A]">
+                <button type="button" onClick={handleClearExcel} className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm font-semibold text-[#1B2430]">
                   Cancel
                 </button>
               </div>
-              <p className="mt-3 text-xs text-[#64748B]">* Item Name and Price must be mapped before you can continue.</p>
+              <p className="mt-3 text-xs text-[#5E6673]">* Item Name and Price must be mapped before you can continue.</p>
             </div>
           ) : null}
 
@@ -927,22 +927,22 @@ function AdminTools() {
           {mappingConfirmed && excelRows.length > 0 ? (
             <div className="mt-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-[#0F172A]">Step 2 — Preview — {excelRows.length} row{excelRows.length === 1 ? '' : 's'} found</p>
+                <p className="text-sm font-semibold text-[#1B2430]">Step 2 — Preview — {excelRows.length} row{excelRows.length === 1 ? '' : 's'} found</p>
                 <div className="flex gap-2">
-                  <button type="button" onClick={handleChangeMapping} className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A]">
+                  <button type="button" onClick={handleChangeMapping} className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-2 text-xs font-semibold text-[#1B2430]">
                     Change Mapping
                   </button>
-                  <button type="button" onClick={handleConfirmImport} disabled={excelImporting} className="rounded-2xl bg-[var(--color-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-70">
+                  <button type="button" onClick={handleConfirmImport} disabled={excelImporting} className="rounded-2xl bg-[var(--color-accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[#173A72] disabled:opacity-70">
                     {excelImporting ? 'Importing…' : 'Confirm Import'}
                   </button>
-                  <button type="button" onClick={handleClearExcel} className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A]">
+                  <button type="button" onClick={handleClearExcel} className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-2 text-xs font-semibold text-[#1B2430]">
                     Clear
                   </button>
                 </div>
               </div>
-              <div className="mt-4 max-h-80 overflow-auto rounded-2xl border border-[#EFF6FF]">
+              <div className="mt-4 max-h-80 overflow-auto rounded-2xl border border-[#E6ECF4]">
                 <table className="min-w-full text-left text-xs">
-                  <thead className="sticky top-0 bg-[#F8FAFC] text-[#64748B]">
+                  <thead className="sticky top-0 bg-[#F0EBDF] text-[#5E6673]">
                     <tr>
                       <th className="px-3 py-2">#</th>
                       <th className="px-3 py-2">Status</th>
@@ -959,7 +959,7 @@ function AdminTools() {
                   </thead>
                   <tbody>
                     {excelRows.map((row, index) => (
-                      <tr key={index} className={`border-t border-[#EFF6FF] ${isExcelRowValid(row) ? '' : 'bg-[#FEF2F2]'}`}>
+                      <tr key={index} className={`border-t border-[#E6ECF4] ${isExcelRowValid(row) ? '' : 'bg-[#F6E7E5]'}`}>
                         <td className="px-3 py-2">{index + 1}</td>
                         <td className="px-3 py-2">{isExcelRowValid(row) ? '✓ Ready' : '⚠ Check'}</td>
                         <td className="px-3 py-2">{row.name}</td>
@@ -980,12 +980,12 @@ function AdminTools() {
           ) : null}
 
           {excelImportSummary ? (
-            <div className="mt-6 rounded-2xl bg-[#F8FAFC] p-4 text-sm">
-              <p className="font-semibold text-[#0F172A]">Import finished — {excelImportSummary.insertedCount} product{excelImportSummary.insertedCount === 1 ? '' : 's'} added.</p>
+            <div className="mt-6 rounded-2xl bg-[#F0EBDF] p-4 text-sm">
+              <p className="font-semibold text-[#1B2430]">Import finished — {excelImportSummary.insertedCount} product{excelImportSummary.insertedCount === 1 ? '' : 's'} added.</p>
               {excelImportSummary.skippedRows?.length > 0 ? (
                 <div className="mt-3">
                   <p className="font-semibold text-[var(--color-error)]">{excelImportSummary.skippedRows.length} row{excelImportSummary.skippedRows.length === 1 ? '' : 's'} skipped:</p>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#64748B]">
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#5E6673]">
                     {excelImportSummary.skippedRows.map((skip, index) => (
                       <li key={index}>Row {skip.row - 1} (matches # in the preview table above): {skip.reason}</li>
                     ))}
@@ -1001,38 +1001,38 @@ function AdminTools() {
           <div className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-black/40 px-4 py-8">
             <div className="max-h-[90dvh] w-full max-w-lg animate-modal-pop overflow-y-auto rounded-[32px] bg-white p-6 shadow-soft sm:p-8">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xl font-semibold text-[#0F172A]">Add Group</h2>
-                <button type="button" onClick={closeCreateGroupModal} aria-label="Close" className="rounded-full px-2 py-1 text-lg text-[#64748B] hover:bg-[#F8FAFC]">✕</button>
+                <h2 className="text-xl font-semibold text-[#1B2430]">Add Group</h2>
+                <button type="button" onClick={closeCreateGroupModal} aria-label="Close" className="rounded-full px-2 py-1 text-lg text-[#5E6673] hover:bg-[#F0EBDF]">✕</button>
               </div>
 
               <form onSubmit={handleCreateGroup} className="mt-6 space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Group Name</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Group Name</label>
                   <input
                     value={groupForm.name}
                     onChange={(event) => setGroupForm((current) => ({ ...current, name: event.target.value }))}
                     placeholder="e.g. Berger Weathercoat Range"
-                    className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Group Description</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Group Description</label>
                   <textarea
                     value={groupForm.description}
                     onChange={(event) => setGroupForm((current) => ({ ...current, description: event.target.value }))}
                     rows="3"
                     placeholder="Short description shown on the group's catalog page"
-                    className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Brand</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Brand</label>
                   <select
                     value={groupFormBrandMode === 'custom' ? '__custom__' : groupForm.brand}
                     onChange={(event) => handleGroupBrandSelect(event.target.value)}
-                    className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm"
                   >
                     {GROUP_BRAND_OPTIONS.map((brand) => (
                       <option key={brand} value={brand}>{brand}</option>
@@ -1044,14 +1044,14 @@ function AdminTools() {
                       value={groupForm.customBrand}
                       onChange={(event) => setGroupForm((current) => ({ ...current, customBrand: event.target.value }))}
                       placeholder="Enter brand name"
-                      className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm"
+                      className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm"
                     />
                   ) : null}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Group Photos</label>
-                  <input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={handleGroupImageUpload} className="mt-2 block w-full text-sm text-[#64748B]" />
+                  <label className="block text-sm font-semibold text-[#1B2430]">Group Photos</label>
+                  <input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={handleGroupImageUpload} className="mt-2 block w-full text-sm text-[#5E6673]" />
                   {groupImageUploading ? <p className="mt-2 text-sm text-[var(--color-accent)]">Uploading image…</p> : null}
                   {groupForm.image_urls.length > 0 ? (
                     <div className="mt-3 grid grid-cols-4 gap-2">
@@ -1074,10 +1074,10 @@ function AdminTools() {
                 {groupFormError ? <p className="text-sm text-[var(--color-error)]">{groupFormError}</p> : null}
 
                 <div className="flex flex-wrap gap-3 pt-2">
-                  <button type="submit" disabled={creatingGroup} className="rounded-2xl bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-70">
+                  <button type="submit" disabled={creatingGroup} className="rounded-2xl bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[#173A72] disabled:opacity-70">
                     {creatingGroup ? 'Creating…' : 'Create Group'}
                   </button>
-                  <button type="button" onClick={closeCreateGroupModal} className="rounded-2xl border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A]">
+                  <button type="button" onClick={closeCreateGroupModal} className="rounded-2xl border border-[#DDD6C8] bg-white px-5 py-3 text-sm font-semibold text-[#1B2430]">
                     Cancel
                   </button>
                 </div>

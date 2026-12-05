@@ -45,30 +45,30 @@ function Brands() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <Helmet>
-        <title>Brands — Fazal Paint Hardware and Trolley House</title>
+        <title>Brands | Fazal Paint Hardware and Trolley House</title>
         <meta
           name="description"
           content="Shop Master Paints, Berger Paints and Choice Paints, plus hardware and trolleys, at Fazal Paint Hardware and Trolley House in Dera Ismail Khan."
         />
       </Helmet>
 
-      <Reveal as="section" className="rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+      <Reveal as="section" className="rounded-xl border border-[#DDD6C8] bg-surface p-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-accent">Brands</p>
-        <h1 className="mt-4 text-3xl font-semibold text-[#0F172A]">Brands we carry</h1>
-        <p className="mt-4 text-sm leading-7 text-[#64748B]">Pick a brand to see what we have online. Not listed yet? Ask us, the shop may have it in stock.</p>
+        <h1 className="mt-4 text-3xl font-semibold text-[#1B2430]">Brands we carry</h1>
+        <p className="mt-4 text-sm leading-7 text-[#5E6673]">Pick a brand to see what we have online. Not listed yet? Ask us, the shop may have it in stock.</p>
       </Reveal>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card, index) => (
-          <Reveal key={card.key} delay={index * 0.07} className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-soft transition-all duration-300 hover:shadow-lift">
-            <h2 className="text-xl font-semibold text-[#0F172A]">{card.title}</h2>
-            <p className="mt-3 flex-1 text-sm leading-7 text-[#64748B]">{card.text}</p>
+          <Reveal key={card.key} delay={index * 0.07} className="flex flex-col rounded-xl border border-[#DDD6C8] bg-surface p-6 transition-all duration-300">
+            <h2 className="text-xl font-semibold text-[#1B2430]">{card.title}</h2>
+            <p className="mt-3 flex-1 text-sm leading-7 text-[#5E6673]">{card.text}</p>
             {card.count > 0 ? (
               <Link to={card.to} className="mt-6 inline-flex w-fit rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-accent-hover">
                 Browse {card.count} products
               </Link>
             ) : (
-              <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-fit rounded-lg border border-[#E2E8F0] px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-all hover:shadow-soft">
+              <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="mt-6 inline-flex w-fit rounded-lg border border-[#DDD6C8] px-4 py-2.5 text-sm font-semibold text-[#1B2430] transition-all">
                 Ask about availability
               </a>
             )}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Palette, BedDouble, Sofa, Baby, CookingPot, Bath, Home as HomeIcon, Plus, Check, ShoppingCart, Wand2, ArrowRight } from 'lucide-react';
+import { Plus, Check, ShoppingCart } from '../components/icons';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/motion/Reveal';
 import { apiCached } from '../lib/adminApi';
@@ -9,10 +9,8 @@ import { useCart } from '../components/Cart/useCart';
 import { buildLines } from '../lib/shades';
 import { THEMES, buildPalette, companionsFor } from '../lib/colorTheory';
 
-const THEME_ICONS = { bedroom: BedDouble, living: Sofa, kids: Baby, kitchen: CookingPot, bathroom: Bath, outside: HomeIcon };
-
 const chipClass = (active) =>
-  `flex-shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${active ? 'border-primary-600 bg-primary-600 text-white' : 'border-border bg-white text-text-secondary hover:bg-bg-light'}`;
+  `flex-shrink-0 rounded border px-4 py-2 text-sm font-medium transition-colors ${active ? 'border-primary-600 bg-primary-600 text-white' : 'border-border bg-surface text-text-secondary hover:bg-bg-light'}`;
 
 function ColourIdeas() {
   const { addItem, openCart } = useCart();
@@ -122,7 +120,7 @@ function ColourIdeas() {
     <button
       type="button"
       onClick={() => addShade(shade)}
-      className={`mt-2 flex h-8 w-full items-center justify-center gap-1 rounded-md border text-xs font-medium transition-colors ${added[shade.key] ? 'border-green-600 bg-green-50 text-green-700' : 'border-border bg-white text-text-primary hover:bg-primary-50 hover:text-primary-700'}`}
+      className={`mt-2 flex h-8 w-full items-center justify-center gap-1 rounded-md border text-xs font-medium transition-colors ${added[shade.key] ? 'border-green-600 bg-green-50 text-green-700' : 'border-border bg-surface text-text-primary hover:bg-primary-50 hover:text-primary-700'}`}
       aria-label={`Add ${shade.name} to cart`}
     >
       {added[shade.key] ? <Check size={14} /> : <Plus size={14} />}
@@ -143,25 +141,41 @@ function ColourIdeas() {
   return (
     <div>
       <Helmet>
-        <title>Colour Ideas — Fazal Paint Hardware and Trolley House</title>
+        <title>Colour Ideas | Fazal Paint Hardware and Trolley House</title>
         <meta name="description" content="Colour combinations for every room, picked from the shades we have in stock. Add them straight to your cart." />
       </Helmet>
-      <PageIntro icon={Palette} title="Colour Ideas" text="Colour combinations for each room, picked from the shades we have in stock right now. Add any shade to your cart with one tap." />
+      <PageIntro title="Colour Ideas" text="Colour combinations for each room, picked from the shades we have in stock right now. Add any shade to your cart with one tap." />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
         {loading ? (
-          <p className="py-10 text-center text-sm text-text-secondary">Finding colours in stock…</p>
+          <div className="grid gap-4 lg:grid-cols-2" aria-busy="true" aria-label="Finding colours in stock">
+            {[0, 1].map((card) => (
+              <div key={card} className="border border-border bg-surface p-5">
+                <div className="skeleton h-7 w-40" />
+                <div className="skeleton mt-2 h-4 w-64 max-w-full" />
+                <div className="mt-5 grid grid-cols-4 gap-3">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i}>
+                      <div className="skeleton aspect-square" />
+                      <div className="skeleton mt-2 h-3 w-full" />
+                      <div className="skeleton mt-1.5 h-8 w-full" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         ) : !activeInfo || shades.length < 3 ? (
-          <div className="rounded-xl border border-border bg-white p-6 text-center">
+          <div className="rounded-xl border border-border bg-surface p-6 text-center">
             <p className="text-sm text-text-secondary">There are not enough shades in stock to suggest combinations right now.</p>
             <Link to="/products" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-700">
-              Browse products <ArrowRight size={15} />
+              Browse products
             </Link>
           </div>
         ) : (
           <>
             {/* Product line and pack size: the ideas use only shades in stock in this line and size */}
-            <div className="mb-6 rounded-xl border border-border bg-white p-4 shadow-sm">
+            <div className="mb-6 rounded-xl border border-border bg-surface p-4">
               {lineInfo.length > 1 && (
                 <div className="mb-3">
                   <p className="mb-2 text-xs font-medium text-text-secondary">Product</p>
@@ -198,21 +212,15 @@ function ColourIdeas() {
             {/* Room palettes */}
             <div className="grid gap-4 lg:grid-cols-2">
               {palettes.map((palette, index) => {
-                const Icon = THEME_ICONS[palette.theme.id] || Palette;
                 const key = `palette-${palette.theme.id}`;
                 return (
-                  <Reveal key={palette.theme.id} delay={Math.min(index, 3) * 0.04} className="rounded-xl border border-border bg-white p-5 shadow-sm">
+                  <Reveal key={palette.theme.id} delay={Math.min(index, 3) * 0.04} className="border border-border bg-surface p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
-                          <Icon size={20} strokeWidth={1.8} />
-                        </span>
-                        <div>
-                          <h2 className="text-base font-semibold text-text-primary">{palette.theme.name}</h2>
-                          <p className="text-xs text-text-secondary">{palette.harmony.text}</p>
-                        </div>
+                      <div>
+                        <h2 className="text-2xl font-semibold text-text-primary">{palette.theme.name}</h2>
+                        <p className="text-sm text-text-secondary">{palette.harmony.text}</p>
                       </div>
-                      <span className="flex-shrink-0 rounded-md bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-700">{palette.harmony.label}</span>
+                      <span className="flex-shrink-0 rounded-sm bg-sand px-2 py-1 text-xs font-semibold text-text-secondary">{palette.harmony.label}</span>
                     </div>
 
                     <div className={`mt-4 grid ${palette.items.length === 4 ? 'grid-cols-4' : 'grid-cols-3'} gap-2 sm:gap-3`}>
@@ -236,15 +244,10 @@ function ColourIdeas() {
             </div>
 
             {/* Start from a colour */}
-            <section className="mt-10 rounded-xl border border-border bg-white p-5 shadow-sm sm:p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-                  <Wand2 size={20} strokeWidth={1.8} />
-                </span>
-                <div>
-                  <h2 className="text-base font-semibold text-text-primary">Start from a colour you like</h2>
-                  <p className="text-xs text-text-secondary">Tap a shade and we will suggest what goes with it.</p>
-                </div>
+            <section className="mt-10 border border-border bg-surface p-5 sm:p-6">
+              <div>
+                <h2 className="text-2xl font-semibold text-text-primary">Start from a colour you like</h2>
+                <p className="text-sm text-text-secondary">Tap a shade and we will suggest what goes with it.</p>
               </div>
               <div className="mt-4 grid max-h-56 grid-cols-8 gap-2 overflow-y-auto p-1 sm:grid-cols-12">
                 {shades.map((shade) => (

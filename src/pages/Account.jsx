@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import {
-  Package, MapPin, Heart, LifeBuoy, FileText, User, Plus, Trash2, Star, RotateCcw, Loader2
-} from 'lucide-react';
+import { Package, MapPin, Heart, MessageSquare, Mail, User, Plus, Trash2, Star, Loader2 } from '../components/icons';
 import { useAdminAuth } from '../contexts/AdminAuthContext';
 import { useCart } from '../components/Cart/useCart';
 import { formatCurrency } from '../lib/formatCurrency';
@@ -22,8 +20,8 @@ const TABS = [
   { id: 'orders', label: 'Orders', icon: Package },
   { id: 'addresses', label: 'Addresses', icon: MapPin },
   { id: 'wishlist', label: 'Wishlist', icon: Heart },
-  { id: 'support', label: 'Support', icon: LifeBuoy },
-  { id: 'quotation', label: 'Bulk Orders', icon: FileText },
+  { id: 'support', label: 'Support', icon: MessageSquare },
+  { id: 'quotation', label: 'Bulk Orders', icon: Mail },
   { id: 'profile', label: 'Profile', icon: User }
 ];
 
@@ -32,9 +30,9 @@ const paymentMethods = ['Cash on Delivery', 'Bank Transfer', 'Pay at Store'];
 function StatusBadge({ status }) {
   const normalized = String(status || 'Pending').toLowerCase();
   const styles = {
-    pending: 'bg-[#EFF6FF] text-[#64748B]',
+    pending: 'bg-[#E6ECF4] text-[#5E6673]',
     confirmed: 'bg-success-light text-success',
-    open: 'bg-[#EFF6FF] text-[#64748B]',
+    open: 'bg-[#E6ECF4] text-[#5E6673]',
     shipped: 'bg-[#EAF2FB] text-[#3B6FA8]',
     delivered: 'bg-success-light text-success',
     cancelled: 'bg-error-light text-error',
@@ -42,14 +40,14 @@ function StatusBadge({ status }) {
     resolved: 'bg-success-light text-success'
   };
   return (
-    <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${styles[normalized] || 'bg-surface-alt text-text-secondary'}`}>
+    <span className={`rounded px-3 py-1 text-xs font-semibold capitalize ${styles[normalized] || 'bg-surface-alt text-text-secondary'}`}>
       {status || 'Pending'}
     </span>
   );
 }
 
 function formatDate(value) {
-  if (!value) return '—';
+  if (!value) return '-';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -106,13 +104,13 @@ function OrdersTab() {
                 disabled={reorderingId === order.id}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg-light px-3 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-alt"
               >
-                <RotateCcw size={14} /> Reorder
+                Reorder
               </button>
               <Link
                 to={`/account/invoice/${order.id}`}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
               >
-                <FileText size={14} /> View Invoice
+                View Invoice
               </Link>
             </div>
           </div>
@@ -175,7 +173,7 @@ function AddressesTab() {
             <div>
               <div className="flex items-center gap-2">
                 <p className="text-sm font-semibold text-text-primary">{addr.label || 'Address'}</p>
-                {addr.is_default ? <span className="rounded-full bg-success-light px-2 py-0.5 text-[10px] font-semibold text-success">Default</span> : null}
+                {addr.is_default ? <span className="rounded bg-success-light px-2 py-0.5 text-[10px] font-semibold text-success">Default</span> : null}
               </div>
               <p className="mt-1 text-sm text-text-secondary">{addr.full_name} {addr.phone ? `· ${addr.phone}` : ''}</p>
               <p className="text-sm text-text-secondary">{addr.address}, {[addr.city, addr.state, addr.postal_code].filter(Boolean).join(', ')}</p>
@@ -186,7 +184,7 @@ function AddressesTab() {
                   <Star size={12} /> Set default
                 </button>
               ) : null}
-              <button type="button" onClick={() => handleDelete(addr.id)} className="inline-flex items-center gap-1 rounded-lg border border-error/30 bg-error-light px-2 py-1.5 text-xs font-semibold text-error hover:bg-[#FECACA]">
+              <button type="button" onClick={() => handleDelete(addr.id)} className="inline-flex items-center gap-1 rounded-lg border border-error/30 bg-error-light px-2 py-1.5 text-xs font-semibold text-error hover:bg-[#E9C5C1]">
                 <Trash2 size={12} /> Delete
               </button>
             </div>
@@ -248,7 +246,7 @@ function WishlistTab() {
 
   if (error) return <p className="text-sm text-error">{error}</p>;
   if (!products) return <p className="flex items-center gap-2 text-sm text-text-secondary"><Loader2 size={16} className="animate-spin" /> Loading your wishlist…</p>;
-  if (products.length === 0) return <p className="text-sm text-text-secondary">Wishlist khali hai — product cards par dil ke icon se items save karein.</p>;
+  if (products.length === 0) return <p className="text-sm text-text-secondary">Wishlist khali hai. Product cards par dil ke icon se items save karein.</p>;
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -364,7 +362,7 @@ function SupportTab() {
             <div key={ticket.id} className="rounded-xl border border-border bg-surface p-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <span className="mb-1 inline-block rounded-full bg-surface-alt px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-text-secondary">
+                  <span className="mb-1 inline-block rounded bg-surface-alt px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-text-secondary">
                     {ticket.type === 'suggestion' ? 'Suggestion' : 'Complaint'}
                   </span>
                   <p className="text-sm font-semibold text-text-primary">{ticket.subject}</p>
@@ -420,7 +418,7 @@ function QuotationTab() {
         <textarea
           value={form.details}
           onChange={(e) => setForm((prev) => ({ ...prev, details: e.target.value }))}
-          placeholder="Kya chahiye — masalan poore ghar ki painting, kitne kamre, konsa brand…"
+          placeholder="Kya chahiye, masalan poore ghar ki painting, kitne kamre, konsa brand…"
           required
           rows={3}
           className="w-full rounded-xl border border-border bg-bg-light px-3 py-2.5 text-sm"
@@ -563,7 +561,7 @@ function Account() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Helmet>
-        <title>My Account — Fazal Paint Hardware</title>
+        <title>My Account | Fazal Paint Hardware</title>
       </Helmet>
       <h1 className="text-2xl font-semibold text-text-primary">My Account</h1>
       <p className="mt-1 text-sm text-text-secondary">{user.email}</p>

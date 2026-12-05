@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, Children } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from './icons';
 
 // A horizontal, swipe-to-scroll carousel — native touch scrolling on
 // mobile (with snap-to-card), plus optional arrow buttons on larger
@@ -52,7 +52,7 @@ function Carousel({ children, className = '', itemClassName = 'w-[72%] xs:w-[60%
             type="button"
             onClick={() => scrollByAmount(-1)}
             disabled={!canScrollLeft}
-            className="absolute -left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-text-primary shadow-soft transition-opacity disabled:opacity-0 sm:flex"
+            className="absolute -left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-text-primary transition-opacity disabled:opacity-0 sm:flex"
             aria-label="Scroll left"
           >
             <ChevronLeft size={18} />
@@ -61,7 +61,7 @@ function Carousel({ children, className = '', itemClassName = 'w-[72%] xs:w-[60%
             type="button"
             onClick={() => scrollByAmount(1)}
             disabled={!canScrollRight}
-            className="absolute -right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-text-primary shadow-soft transition-opacity disabled:opacity-0 sm:flex"
+            className="absolute -right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-text-primary transition-opacity disabled:opacity-0 sm:flex"
             aria-label="Scroll right"
           >
             <ChevronRight size={18} />

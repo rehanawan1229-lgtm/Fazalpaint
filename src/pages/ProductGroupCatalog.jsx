@@ -1,4 +1,4 @@
-import { Ban } from 'lucide-react';
+import { Ban } from '../components/icons';
 // ProductGroupCatalog.jsx
 //
 // NEW FILE — no customer-facing catalog/storefront component was among the
@@ -21,8 +21,8 @@ function ProductCard({ product }) {
   const isOutOfStock = product.is_out_of_stock === 1 || product.is_out_of_stock === true || !product.in_stock;
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-soft">
-      <div className="relative h-40 w-full bg-[#F8FAFC]">
+    <div className="relative overflow-hidden rounded-xl border border-[#DDD6C8] bg-surface">
+      <div className="relative h-40 w-full bg-[#F0EBDF]">
         {product.image_url ? (
           <img
             src={resolveImageUrl(product.image_url)}
@@ -32,14 +32,14 @@ function ProductCard({ product }) {
             className={`h-full w-full object-cover ${isOutOfStock ? 'opacity-50 grayscale' : ''}`}
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs text-[#64748B]">No image</div>
+          <div className="flex h-full items-center justify-center text-xs text-[#5E6673]">No image</div>
         )}
 
         {/* out-of-stock overlay — appears automatically whenever the product is out of stock */}
         {isOutOfStock ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/35">
             <Ban size={36} aria-hidden="true" />
-            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#0F172A]">
+            <span className="rounded bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#1B2430]">
               Out of Stock
             </span>
           </div>
@@ -47,10 +47,10 @@ function ProductCard({ product }) {
       </div>
 
       <div className="p-4">
-        <p className="truncate text-sm font-semibold text-[#0F172A]">{product.name}</p>
-        <p className="text-xs text-[#64748B]">{product.brand}</p>
+        <p className="truncate text-sm font-semibold text-[#1B2430]">{product.name}</p>
+        <p className="text-xs text-[#5E6673]">{product.brand}</p>
         <div className="mt-2 flex items-center justify-between">
-          <span className="text-sm font-semibold text-[#0F172A]">
+          <span className="text-sm font-semibold text-[#1B2430]">
             {Number(product.price).toLocaleString('en-PK', { maximumFractionDigits: 2 })}
           </span>
           <button
@@ -58,8 +58,8 @@ function ProductCard({ product }) {
             disabled={isOutOfStock}
             className={`rounded-lg px-3 py-2 text-xs font-semibold ${
               isOutOfStock
-                ? 'cursor-not-allowed bg-[#EFF6FF] text-[#64748B]'
-                : 'bg-[var(--color-accent)] text-white hover:bg-[#1D4ED8]'
+                ? 'cursor-not-allowed bg-[#E6ECF4] text-[#5E6673]'
+                : 'bg-[var(--color-accent)] text-white hover:bg-[#173A72]'
             }`}
           >
             {isOutOfStock ? 'Unavailable' : 'Add to Cart'}
@@ -73,7 +73,7 @@ function ProductCard({ product }) {
 function GroupSection({ group }) {
   return (
     <section className="mb-12">
-      <div className="flex flex-col gap-4 rounded-[32px] border border-[#E2E8F0] bg-white p-6 shadow-soft sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-4 rounded-[32px] border border-[#DDD6C8] bg-surface p-6 sm:flex-row sm:items-center">
         {group.image_url ? (
           <img
             src={resolveImageUrl(group.image_url)}
@@ -82,11 +82,11 @@ function GroupSection({ group }) {
           />
         ) : null}
         <div>
-          <span className="rounded-full bg-[#F8FAFC] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">
+          <span className="rounded bg-[#F0EBDF] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">
             {group.brand || 'General'}
           </span>
-          <h2 className="mt-2 text-2xl font-semibold text-[#0F172A]">{group.name}</h2>
-          {group.description ? <p className="mt-1 text-sm text-[#64748B]">{group.description}</p> : null}
+          <h2 className="mt-2 text-2xl font-semibold text-[#1B2430]">{group.name}</h2>
+          {group.description ? <p className="mt-1 text-sm text-[#5E6673]">{group.description}</p> : null}
         </div>
       </div>
 
@@ -127,7 +127,7 @@ function ProductGroupCatalog() {
   }, []);
 
   if (loading) {
-    return <div className="px-6 py-16 text-center text-sm text-[#64748B]">Loading catalog…</div>;
+    return <div className="px-6 py-16 text-center text-sm text-[#5E6673]">Loading catalog…</div>;
   }
 
   if (error) {
@@ -135,7 +135,7 @@ function ProductGroupCatalog() {
   }
 
   if (groups.length === 0) {
-    return <div className="px-6 py-16 text-center text-sm text-[#64748B]">No product groups have been published yet.</div>;
+    return <div className="px-6 py-16 text-center text-sm text-[#5E6673]">No product groups have been published yet.</div>;
   }
 
   return (

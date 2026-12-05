@@ -34,9 +34,16 @@ const sections = [
     ]
   },
   {
+    heading: 'Chat assistant',
+    paragraphs: [
+      'The "Ask Fazal" chat assistant answers questions about products, prices, delivery and paint advice. Messages you type in the chat are sent to our server to prepare a reply. Questions the assistant could not answer may be recorded in our server logs so we can improve it. Please do not type passwords, payment details or other private information into the chat.',
+      'If the shop has switched on an external AI service for the assistant, your chat messages may also be processed by that service to write the reply.'
+    ]
+  },
+  {
     heading: 'Cookies and local storage',
     paragraphs: [
-      'The website stores a small amount of data in your browser, such as your login session, your cart, and recently loaded product data so pages open faster. Clearing your browser data removes it.'
+      'The website stores a small amount of data in your browser, such as your login session (which expires after about eight hours), your cart, and recently loaded product data so pages open faster. We do not use this data for advertising. Clearing your browser data removes it.'
     ]
   },
   {

@@ -12,7 +12,7 @@ function saveUserCache(user) {
     if (user) localStorage.setItem(USER_CACHE_KEY, JSON.stringify(user));
     else localStorage.removeItem(USER_CACHE_KEY);
   } catch {
-    // storage blocked — ignore
+    // storage blocked - ignore
   }
 }
 

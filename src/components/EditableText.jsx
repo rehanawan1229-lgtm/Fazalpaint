@@ -88,7 +88,7 @@ function EditableText({ id, as = 'span', className = '', children }) {
   return (
     <Tag
       ref={ref}
-      className={`${className} cursor-text rounded outline-dashed outline-2 outline-offset-2 outline-[#F59E0B] transition ${editing ? 'bg-[#EFF6FF]' : 'hover:bg-[#EFF6FF]/60'} ${saving ? 'opacity-60' : ''}`}
+      className={`${className} cursor-text rounded outline-dashed outline-2 outline-offset-2 outline-[#B7791F] transition ${editing ? 'bg-[#E6ECF4]' : 'hover:bg-[#E6ECF4]/60'} ${saving ? 'opacity-60' : ''}`}
       contentEditable={editing}
       suppressContentEditableWarning
       onClick={startEditing}

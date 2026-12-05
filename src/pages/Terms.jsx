@@ -68,7 +68,7 @@ function Terms() {
       updated="November 2026"
       sections={sections}
     >
-      <p className="mt-8 text-sm text-[#64748B]">
+      <p className="mt-8 text-sm text-[#5E6673]">
         See also our <Link to="/privacy" className="text-accent hover:text-accent-hover">Privacy Policy</Link>,{' '}
         <Link to="/delivery" className="text-accent hover:text-accent-hover">Delivery & Payment</Link> and{' '}
         <Link to="/returns" className="text-accent hover:text-accent-hover">Returns</Link>.

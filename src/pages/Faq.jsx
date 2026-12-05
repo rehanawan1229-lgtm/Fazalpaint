@@ -8,17 +8,17 @@ function Faq() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <Helmet>
-        <title>FAQ — Fazal Paint Hardware and Trolley House</title>
+        <title>FAQ | Fazal Paint Hardware and Trolley House</title>
         <meta
           name="description"
           content="Answers to common questions about ordering, delivery, payment, returns and stock at Fazal Paint Hardware and Trolley House, Dera Ismail Khan."
         />
       </Helmet>
 
-      <Reveal as="section" className="rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+      <Reveal as="section" className="rounded-xl border border-[#DDD6C8] bg-surface p-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-accent">FAQ</p>
-        <h1 className="mt-4 text-3xl font-semibold text-[#0F172A]">Frequently asked questions</h1>
-        <p className="mt-4 text-sm leading-7 text-[#64748B]">Quick answers to what customers ask us most. Cannot find yours? Message us on WhatsApp.</p>
+        <h1 className="mt-4 text-3xl font-semibold text-[#1B2430]">Frequently asked questions</h1>
+        <p className="mt-4 text-sm leading-7 text-[#5E6673]">Quick answers to what customers ask us most. Cannot find yours? Message us on WhatsApp.</p>
       </Reveal>
 
       <Reveal delay={0.08} className="mt-8">
@@ -57,7 +57,7 @@ function Faq() {
       </Reveal>
 
       <div className="mt-8">
-        <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover hover:shadow-lift">
+        <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover">
           Still have a question? WhatsApp us
         </a>
       </div>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from '../components/icons';
 import emailjs from '@emailjs/browser';
 import { useCart } from '../components/Cart/useCart';
 import { useAdminAuth } from '../contexts/AdminAuthContext';
@@ -147,35 +147,35 @@ function Checkout() {
         orderDate: new Date().toLocaleString('en-PK')
       };
 
-      console.log('📦 Sending order payload:', orderPayload);
+      console.log('Sending order payload:', orderPayload);
 
       if (canSendViaEmailJS) {
-        console.log('📧 Using EmailJS to send order');
+        console.log('Using EmailJS to send order');
         await emailjs.send(emailServiceId, emailTemplateId, formatEmailPayload(orderPayload), emailPublicKey);
-        console.log('✅ EmailJS sent successfully');
+        console.log('EmailJS sent successfully');
       } else {
         // fallback to local server (Vite exposes env via import.meta.env)
         const serverUrl = resolveOrderServerUrl();
-        console.log('🔄 Using local server at:', serverUrl);
+        console.log('Using local server at:', serverUrl);
         const resp = await fetch(serverUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(orderPayload)
         });
         
-        console.log('📝 Server response status:', resp.status);
+        console.log('Server response status:', resp.status);
         
         if (!resp.ok) {
           const body = await resp.json().catch(() => ({}));
-          console.error('❌ Server error:', body);
+          console.error('Server error:', body);
           throw new Error(body.error || `Server responded with ${resp.status}`);
         }
         
         const responseData = await resp.json();
-        console.log('✅ Server response:', responseData);
+        console.log('Server response:', responseData);
       }
 
-      console.log('🎉 Order sent successfully!');
+      console.log('Order sent successfully!');
 
       // NEW: also record the order in the database so it gets an invoice
       // number and triggers the automated IVR confirmation call / WhatsApp
@@ -198,7 +198,7 @@ function Checkout() {
         });
         if (orderResp.ok) {
           const orderData = await orderResp.json();
-          console.log('📋 Order recorded, invoice:', orderData.invoiceNumber);
+          console.log('Order recorded, invoice:', orderData.invoiceNumber);
           setInvoiceNumber(orderData.invoiceNumber);
         } else {
           console.warn('Order email sent, but recording the order for invoice/IVR/WhatsApp failed.');
@@ -210,7 +210,7 @@ function Checkout() {
       setSuccess(true);
       clearCart();
     } catch (error) {
-      console.error('🚨 Order submission error:', error);
+      console.error('Order submission error:', error);
       setErrors({ submission: `Unable to send order. ${error?.message ?? 'Please check the server or EmailJS configuration.'}` });
     } finally {
       setSending(false);
@@ -221,33 +221,33 @@ function Checkout() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
         <Helmet>
-          <title>Order Confirmed — Fazal Paint Hardware</title>
+          <title>Order Confirmed | Fazal Paint Hardware</title>
         </Helmet>
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-xl border border-[#E2E8F0] bg-white p-6 text-center shadow-soft sm:p-10"
+          className="rounded-xl border border-[#DDD6C8] bg-surface p-6 text-center sm:p-10"
         >
-          <div className="mx-auto flex h-16 w-16 animate-pop-in items-center justify-center rounded-full bg-[#F0FDF4]">
-            <CheckCircle2 size={36} className="text-[#16A34A]" />
+          <div className="mx-auto flex h-16 w-16 animate-pop-in items-center justify-center rounded-full bg-[#E8F1EA]">
+            <CheckCircle2 size={36} className="text-[#2F7D4F]" />
           </div>
-          <h1 className="mt-6 text-3xl font-semibold text-[#0F172A]">Thank you, {customer.fullName}!</h1>
+          <h1 className="mt-6 text-3xl font-semibold text-[#1B2430]">Thank you, {customer.fullName}!</h1>
           {invoiceNumber ? (
             <p className="mt-2 text-sm font-semibold text-accent">Invoice #{invoiceNumber}</p>
           ) : null}
-          <p className="mt-4 text-sm leading-7 text-[#64748B]">
+          <p className="mt-4 text-sm leading-7 text-[#5E6673]">
             Your order has been sent to the shop. We will contact you soon at +92 342 9085556 to confirm details and {customer.paymentMethod === 'Cash on Delivery' ? 'prepare your pickup or delivery' : 'confirm the payment method'}.
           </p>
           {customer.paymentMethod === 'Cash on Delivery' ? (
-            <p className="mt-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs leading-6 text-[#64748B]">
+            <p className="mt-3 rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-xs leading-6 text-[#5E6673]">
               You'll receive an automated confirmation call shortly.
             </p>
           ) : null}
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="mt-8 inline-flex rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover hover:shadow-lift"
+            className="mt-8 inline-flex rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-hover"
           >
             Back to home
           </button>
@@ -259,181 +259,181 @@ function Checkout() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 pb-28 sm:px-6 sm:py-16 lg:pb-16">
       <Helmet>
-        <title>Checkout — Fazal Paint Hardware</title>
+        <title>Checkout | Fazal Paint Hardware</title>
       </Helmet>
       <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
-        <div className="order-2 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-soft sm:p-8 lg:order-1">
-          <h1 className="text-2xl font-semibold text-[#0F172A] sm:text-3xl">Confirm your order</h1>
-          <p className="mt-3 text-sm leading-7 text-[#64748B]">Fill in your contact and delivery details so the shop can confirm your order without opening external mail apps.</p>
+        <div className="order-2 rounded-xl border border-[#DDD6C8] bg-surface p-5 sm:p-8 lg:order-1">
+          <h1 className="text-2xl font-semibold text-[#1B2430] sm:text-3xl">Confirm your order</h1>
+          <p className="mt-3 text-sm leading-7 text-[#5E6673]">Fill in your contact and delivery details so the shop can confirm your order without opening external mail apps.</p>
 
           <section className="mt-10 space-y-8">
             <div>
-              <h2 className="text-xl font-semibold text-[#0F172A]">Contact information</h2>
+              <h2 className="text-xl font-semibold text-[#1B2430]">Contact information</h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Full Name</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Full Name</label>
                   <input
                     type="text"
                     value={customer.fullName}
                     onChange={handleChange('fullName')}
-                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                    className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                   />
-                  {errors.fullName && <p className="mt-2 text-sm text-[#DC2626]">{errors.fullName}</p>}
+                  {errors.fullName && <p className="mt-2 text-sm text-[#B3261E]">{errors.fullName}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Email address</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Email address</label>
                   <input
                     type="email"
                     value={customer.email}
                     onChange={handleChange('email')}
-                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                    className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                   />
-                  {errors.email && <p className="mt-2 text-sm text-[#DC2626]">{errors.email}</p>}
+                  {errors.email && <p className="mt-2 text-sm text-[#B3261E]">{errors.email}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-sm font-semibold text-[#0F172A]">Phone number</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Phone number</label>
                   <input
                     type="tel"
                     inputMode="tel"
                     value={customer.phone}
                     onChange={handleChange('phone')}
                     placeholder="03001234567"
-                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                    className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                   />
-                  {errors.phone && <p className="mt-2 text-sm text-[#DC2626]">{errors.phone}</p>}
+                  {errors.phone && <p className="mt-2 text-sm text-[#B3261E]">{errors.phone}</p>}
                 </div>
               </div>
             </div>
 
             <div>
-              <h2 className="text-xl font-semibold text-[#0F172A]">Shipping address</h2>
+              <h2 className="text-xl font-semibold text-[#1B2430]">Shipping address</h2>
               <div className="mt-5 space-y-5">
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Street address</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Street address</label>
                   <input
                     type="text"
                     value={customer.shippingAddress}
                     onChange={handleChange('shippingAddress')}
-                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                    className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                   />
-                  {errors.shippingAddress && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingAddress}</p>}
+                  {errors.shippingAddress && <p className="mt-2 text-sm text-[#B3261E]">{errors.shippingAddress}</p>}
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">City</label>
+                    <label className="block text-sm font-semibold text-[#1B2430]">City</label>
                     <select
                       value={customer.shippingCity}
                       onChange={handleChange('shippingCity')}
-                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                      className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                     >
                       <option value="" disabled>Select city</option>
                       {shippingCityOptions.map((city) => (
                         <option key={city} value={city}>{city}</option>
                       ))}
                     </select>
-                    {errors.shippingCity && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingCity}</p>}
+                    {errors.shippingCity && <p className="mt-2 text-sm text-[#B3261E]">{errors.shippingCity}</p>}
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">State / Province</label>
+                    <label className="block text-sm font-semibold text-[#1B2430]">State / Province</label>
                     <select
                       value={customer.shippingState}
                       onChange={handleChange('shippingState')}
-                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                      className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                     >
                       <option value="" disabled>Select province</option>
                       {Object.keys(provinceCities).map((province) => (
                         <option key={province} value={province}>{province}</option>
                       ))}
                     </select>
-                    {errors.shippingState && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingState}</p>}
+                    {errors.shippingState && <p className="mt-2 text-sm text-[#B3261E]">{errors.shippingState}</p>}
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-[#0F172A]">Postal / ZIP code</label>
+                  <label className="block text-sm font-semibold text-[#1B2430]">Postal / ZIP code</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={customer.shippingPostal}
                     onChange={handleChange('shippingPostal')}
-                    className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                    className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                   />
-                  {errors.shippingPostal && <p className="mt-2 text-sm text-[#DC2626]">{errors.shippingPostal}</p>}
+                  {errors.shippingPostal && <p className="mt-2 text-sm text-[#B3261E]">{errors.shippingPostal}</p>}
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
-              <label className="inline-flex items-center gap-3 text-sm font-semibold text-[#0F172A]">
-                <input type="checkbox" checked={customer.billingSameAsShipping} onChange={handleChange('billingSameAsShipping')} className="h-5 w-5 rounded border-[#E2E8F0] bg-white" />
+            <div className="rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] p-5">
+              <label className="inline-flex items-center gap-3 text-sm font-semibold text-[#1B2430]">
+                <input type="checkbox" checked={customer.billingSameAsShipping} onChange={handleChange('billingSameAsShipping')} className="h-5 w-5 rounded border-[#DDD6C8] bg-surface" />
                 Billing address same as shipping address
               </label>
             </div>
 
             {!customer.billingSameAsShipping && (
               <div>
-                <h2 className="text-xl font-semibold text-[#0F172A]">Billing address</h2>
+                <h2 className="text-xl font-semibold text-[#1B2430]">Billing address</h2>
                 <div className="mt-5 space-y-5">
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">Street address</label>
+                    <label className="block text-sm font-semibold text-[#1B2430]">Street address</label>
                     <input
                       type="text"
                       value={customer.billingAddress}
                       onChange={handleChange('billingAddress')}
-                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                      className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                     />
-                    {errors.billingAddress && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingAddress}</p>}
+                    {errors.billingAddress && <p className="mt-2 text-sm text-[#B3261E]">{errors.billingAddress}</p>}
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="block text-sm font-semibold text-[#0F172A]">City</label>
+                      <label className="block text-sm font-semibold text-[#1B2430]">City</label>
                       <select
                         value={customer.billingCity}
                         onChange={handleChange('billingCity')}
-                        className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                        className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                       >
                         <option value="" disabled>Select city</option>
                         {billingCityOptions.map((city) => (
                           <option key={city} value={city}>{city}</option>
                         ))}
                       </select>
-                      {errors.billingCity && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingCity}</p>}
+                      {errors.billingCity && <p className="mt-2 text-sm text-[#B3261E]">{errors.billingCity}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-[#0F172A]">State / Province</label>
+                      <label className="block text-sm font-semibold text-[#1B2430]">State / Province</label>
                       <select
                         value={customer.billingState}
                         onChange={handleChange('billingState')}
-                        className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                        className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                       >
                         <option value="" disabled>Select province</option>
                         {Object.keys(provinceCities).map((province) => (
                           <option key={province} value={province}>{province}</option>
                         ))}
                       </select>
-                      {errors.billingState && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingState}</p>}
+                      {errors.billingState && <p className="mt-2 text-sm text-[#B3261E]">{errors.billingState}</p>}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-[#0F172A]">Postal / ZIP code</label>
+                    <label className="block text-sm font-semibold text-[#1B2430]">Postal / ZIP code</label>
                     <input
                       type="text"
                       inputMode="numeric"
                       value={customer.billingPostal}
                       onChange={handleChange('billingPostal')}
-                      className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                      className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                     />
-                    {errors.billingPostal && <p className="mt-2 text-sm text-[#DC2626]">{errors.billingPostal}</p>}
+                    {errors.billingPostal && <p className="mt-2 text-sm text-[#B3261E]">{errors.billingPostal}</p>}
                   </div>
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-semibold text-[#0F172A]">Payment method</label>
+              <label className="block text-sm font-semibold text-[#1B2430]">Payment method</label>
               <select
                 value={customer.paymentMethod}
                 onChange={handleChange('paymentMethod')}
-                className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
               >
                 {paymentMethods.map((method) => (
                   <option key={method} value={method}>{method}</option>
@@ -442,30 +442,30 @@ function Checkout() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-[#0F172A]">Order notes</label>
+              <label className="block text-sm font-semibold text-[#1B2430]">Order notes</label>
               <textarea
                 value={customer.orderNotes}
                 onChange={handleChange('orderNotes')}
                 rows={4}
-                className="mt-3 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A]"
+                className="mt-3 w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm text-[#1B2430]"
                 placeholder="Add any special instructions or delivery notes"
               />
             </div>
 
-            {errors.submission && <p className="text-sm text-[#DC2626]">{errors.submission}</p>}
+            {errors.submission && <p className="text-sm text-[#B3261E]">{errors.submission}</p>}
             <button
               type="button"
               onClick={sendOrder}
               disabled={sending}
-              className={`mt-6 hidden w-full items-center justify-center rounded-lg bg-accent px-6 py-4 text-sm font-semibold text-white shadow-soft transition-all active:scale-[0.98] hover:bg-accent-hover hover:shadow-lift disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-[#E2E8F0] disabled:shadow-none lg:inline-flex ${sending ? 'animate-pulse-soft' : ''}`}
+              className={`mt-6 hidden w-full items-center justify-center rounded-lg bg-accent px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-accent-hover disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-[#DDD6C8] disabled:shadow-none lg:inline-flex ${sending ? 'animate-pulse-soft' : ''}`}
             >
               {sending ? 'Sending order…' : 'Confirm Order'}
             </button>
           </section>
         </div>
 
-        <aside className="order-1 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-soft sm:p-8 lg:order-2 lg:self-start">
-          <h2 className="text-xl font-semibold text-[#0F172A]">Order summary</h2>
+        <aside className="order-1 rounded-xl border border-[#DDD6C8] bg-surface p-5 sm:p-8 lg:order-2 lg:self-start">
+          <h2 className="text-xl font-semibold text-[#1B2430]">Order summary</h2>
 
           {/* Mobile: items list collapses behind a toggle so the total +
               "Confirm Order" button are reachable without scrolling past
@@ -477,13 +477,13 @@ function Checkout() {
             </summary>
             <div className="mt-3 space-y-3">
               {items.map((item) => (
-                <div key={item.id} className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] p-4">
+                <div key={item.id} className="rounded-xl border border-[#D5DEEB] bg-[#E6ECF4] p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-[#0F172A]">{item.name}</p>
-                      <p className="text-sm text-[#64748B]">{item.quantity} × {formatCurrency(item.price)}</p>
+                      <p className="font-semibold text-[#1B2430]">{item.name}</p>
+                      <p className="text-sm text-[#5E6673]">{item.quantity} × {formatCurrency(item.price)}</p>
                     </div>
-                    <p className="font-semibold text-[#0F172A]">{formatCurrency(item.price * item.quantity)}</p>
+                    <p className="font-semibold text-[#1B2430]">{formatCurrency(item.price * item.quantity)}</p>
                   </div>
                 </div>
               ))}
@@ -492,27 +492,27 @@ function Checkout() {
 
           <div className="mt-6 hidden space-y-4 sm:block">
             {items.map((item) => (
-              <div key={item.id} className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] p-4">
+              <div key={item.id} className="rounded-xl border border-[#D5DEEB] bg-[#E6ECF4] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-[#0F172A]">{item.name}</p>
-                    <p className="text-sm text-[#64748B]">{item.quantity} × {formatCurrency(item.price)}</p>
+                    <p className="font-semibold text-[#1B2430]">{item.name}</p>
+                    <p className="text-sm text-[#5E6673]">{item.quantity} × {formatCurrency(item.price)}</p>
                   </div>
-                  <p className="font-semibold text-[#0F172A]">{formatCurrency(item.price * item.quantity)}</p>
+                  <p className="font-semibold text-[#1B2430]">{formatCurrency(item.price * item.quantity)}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-8 rounded-xl bg-[#F8FAFC] p-5 text-sm text-[#64748B]">
+          <div className="mt-8 rounded-xl bg-[#F0EBDF] p-5 text-sm text-[#5E6673]">
             <div className="flex items-center justify-between">
               <span>Subtotal</span>
-              <span className="font-semibold text-[#0F172A]">{formatCurrency(subtotal)}</span>
+              <span className="font-semibold text-[#1B2430]">{formatCurrency(subtotal)}</span>
             </div>
             <div className="mt-3 flex items-center justify-between">
               <span>Shipping</span>
-              <span className="font-semibold text-[#0F172A]">Calculated later</span>
+              <span className="font-semibold text-[#1B2430]">Calculated later</span>
             </div>
-            <div className="mt-3 flex items-center justify-between text-base font-semibold text-[#0F172A]">
+            <div className="mt-3 flex items-center justify-between text-base font-semibold text-[#1B2430]">
               <span>Total</span>
               <span>{formatCurrency(total)}</span>
             </div>
@@ -524,17 +524,17 @@ function Checkout() {
           reachable with one thumb, without scrolling back down through
           the whole form. Hidden on desktop where the inline button is
           already always visible in the two-column layout. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E2E8F0] bg-white/95 px-4 py-3 shadow-lift  lg:hidden" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}>
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#DDD6C8] bg-white/95 px-4 py-3  lg:hidden" style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs text-[#64748B]">Total</p>
-            <p className="truncate text-lg font-semibold text-[#0F172A]">{formatCurrency(total)}</p>
+            <p className="text-xs text-[#5E6673]">Total</p>
+            <p className="truncate text-lg font-semibold text-[#1B2430]">{formatCurrency(total)}</p>
           </div>
           <button
             type="button"
             onClick={sendOrder}
             disabled={sending}
-            className={`flex min-h-[48px] flex-shrink-0 items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-white shadow-soft transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] ${sending ? 'animate-pulse-soft' : ''}`}
+            className={`flex min-h-[48px] flex-shrink-0 items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:bg-[#DDD6C8] ${sending ? 'animate-pulse-soft' : ''}`}
           >
             {sending ? 'Sending…' : 'Confirm Order'}
           </button>

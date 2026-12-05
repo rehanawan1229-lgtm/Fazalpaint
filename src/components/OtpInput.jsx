@@ -62,7 +62,7 @@ function OtpInput({ length = 4, onComplete, resetKey }) {
           value={digits[index]}
           onChange={(event) => handleChange(index, event.target.value)}
           onKeyDown={(event) => handleKeyDown(index, event)}
-          className="h-14 w-14 rounded-xl border-2 border-[#E2E8F0] bg-[#F8FAFC] text-center text-2xl font-semibold text-[#0F172A] outline-none transition-colors focus:border-accent"
+          className="h-14 w-14 rounded-xl border-2 border-[#DDD6C8] bg-[#F0EBDF] text-center text-2xl font-semibold text-[#1B2430] outline-none transition-colors focus:border-accent"
           aria-label={`Digit ${index + 1}`}
         />
       ))}

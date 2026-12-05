@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown } from './icons';
 
 // A single collapsible row. Used for product-detail info (delivery,
 // returns, etc.) so a phone screen shows a compact list of section

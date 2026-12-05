@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ShoppingCart, Heart } from 'lucide-react';
+import { Check, ShoppingCart, Heart } from './icons';
 import { useCart } from './Cart/useCart';
 import { formatCurrency } from '../lib/formatCurrency';
 import { resolveImageUrl } from '../lib/adminApi';
@@ -60,14 +60,14 @@ function ProductCard({ product }) {
     // Now the outer wrapper never moves (it owns the hover area) and only the
     // inner card lifts, and only on devices that really have a mouse.
     <div className="group h-full">
-    <article className="h-full overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-shadow duration-200 [@media(hover:hover)]:group-hover:shadow-md">
+    <article className="h-full overflow-hidden rounded-xl border border-border bg-surface transition-shadow duration-200 [@media(hover:hover)]:group-hover:shadow-md">
       <Link to={`/products/${product.id}`} className="block">
         <div className="relative aspect-[4/3] overflow-hidden bg-bg-light p-2.5 sm:p-4">
           <button
             type="button"
             onClick={onToggleWishlist}
             aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute right-2 top-2 sm:right-3 sm:top-3 z-10 inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-white text-primary shadow-sm transition-colors hover:bg-bg-light"
+            className="absolute right-2 top-2 sm:right-3 sm:top-3 z-10 inline-flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-border bg-surface text-primary transition-colors hover:bg-bg-light"
           >
             <Heart size={15} fill={wishlisted ? 'currentColor' : 'none'} className={wishlisted ? 'text-accent' : 'text-text-secondary'} />
           </button>

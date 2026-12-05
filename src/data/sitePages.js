@@ -1,54 +1,52 @@
-import { Home, Package, Palette, BadgeCheck, Truck, Boxes, Calculator, Scale, Sparkles, BookOpen, AlertTriangle, Wrench, LifeBuoy, ListOrdered, PackageSearch, HelpCircle, RotateCcw, MapPin, Phone, Info, ShieldCheck, FileText, Map } from 'lucide-react';
-
 // One list of every public page. The footer and the Sitemap page both read it, so a new page only needs to be added here.
 export const PAGE_GROUPS = [
   {
     title: 'Shop',
     items: [
-      { to: '/', label: 'Home', icon: Home },
-      { to: '/products', label: 'Products', icon: Package },
-      { to: '/colours', label: 'Colour shade card', icon: Palette },
-      { to: '/brands', label: 'Brands', icon: BadgeCheck },
-      { to: '/trolleys', label: 'Trolleys', icon: Truck },
-      { to: '/bulk-orders', label: 'Bulk orders', icon: Boxes }
+      { to: '/', label: 'Home' },
+      { to: '/products', label: 'Products' },
+      { to: '/colours', label: 'Colour shade card' },
+      { to: '/brands', label: 'Brands' },
+      { to: '/trolleys', label: 'Trolleys' },
+      { to: '/bulk-orders', label: 'Bulk orders' }
     ]
   },
   {
     title: 'Tools',
     items: [
-      { to: '/paint-calculator', label: 'Paint calculator', icon: Calculator },
-      { to: '/unit-converter', label: 'Unit converter', icon: Scale },
-      { to: '/colour-ideas', label: 'Colour ideas', icon: Sparkles }
+      { to: '/paint-calculator', label: 'Paint calculator' },
+      { to: '/unit-converter', label: 'Unit converter' },
+      { to: '/colour-ideas', label: 'Colour ideas' }
     ]
   },
   {
     title: 'Guides',
     items: [
-      { to: '/paint-guide', label: 'Paint guide', icon: BookOpen },
-      { to: '/paint-problems', label: 'Paint problems', icon: AlertTriangle },
-      { to: '/hardware-guide', label: 'Hardware guide', icon: Wrench }
+      { to: '/paint-guide', label: 'Paint guide' },
+      { to: '/paint-problems', label: 'Paint problems' },
+      { to: '/hardware-guide', label: 'Hardware guide' }
     ]
   },
   {
     title: 'Help',
     items: [
-      { to: '/help', label: 'Help centre', icon: LifeBuoy },
-      { to: '/how-to-order', label: 'How to order', icon: ListOrdered },
-      { to: '/track-order', label: 'Track order', icon: PackageSearch },
-      { to: '/faq', label: 'FAQ', icon: HelpCircle },
-      { to: '/delivery', label: 'Delivery & payment', icon: Truck },
-      { to: '/returns', label: 'Returns', icon: RotateCcw },
-      { to: '/branches', label: 'Branches', icon: MapPin },
-      { to: '/contact', label: 'Contact', icon: Phone }
+      { to: '/help', label: 'Help centre' },
+      { to: '/how-to-order', label: 'How to order' },
+      { to: '/track-order', label: 'Track order' },
+      { to: '/faq', label: 'FAQ' },
+      { to: '/delivery', label: 'Delivery & payment' },
+      { to: '/returns', label: 'Returns' },
+      { to: '/branches', label: 'Branches' },
+      { to: '/contact', label: 'Contact' }
     ]
   },
   {
     title: 'Company',
     items: [
-      { to: '/about', label: 'About us', icon: Info },
-      { to: '/privacy', label: 'Privacy policy', icon: ShieldCheck },
-      { to: '/terms', label: 'Terms & conditions', icon: FileText },
-      { to: '/sitemap', label: 'Sitemap', icon: Map }
+      { to: '/about', label: 'About us' },
+      { to: '/privacy', label: 'Privacy policy' },
+      { to: '/terms', label: 'Terms & conditions' },
+      { to: '/sitemap', label: 'Sitemap' }
     ]
   }
 ];

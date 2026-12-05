@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ChevronUp, ChevronDown, Check, AlertCircle, Ban } from 'lucide-react';
+import { ChevronUp, ChevronDown, Check, AlertCircle, Ban } from '../components/icons';
 import { apiCached, resolveImageUrl } from '../lib/adminApi';
 import { useCart } from '../components/Cart/useCart';
 import { formatCurrency } from '../lib/formatCurrency';
@@ -169,8 +169,27 @@ function ProductDetail() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <p className="text-center text-[#64748B]">Loading product...</p>
+      <div className="mx-auto max-w-6xl px-4 pb-28 pt-3 sm:px-6 sm:pt-12 lg:pb-16" aria-busy="true" aria-label="Loading product">
+        <div className="grid gap-5 lg:grid-cols-2 lg:gap-14">
+          <div className="skeleton h-56 w-full sm:h-[26rem]" />
+          <div className="space-y-4">
+            <div className="skeleton h-4 w-24" />
+            <div className="skeleton h-9 w-3/4" />
+            <div className="skeleton h-4 w-full" />
+            <div className="skeleton h-4 w-5/6" />
+            <div className="skeleton mt-6 h-9 w-32" />
+            <div className="flex gap-3 pt-3">
+              <div className="skeleton h-12 w-28" />
+              <div className="skeleton h-12 w-28" />
+            </div>
+            <div className="grid grid-cols-8 gap-2.5 pt-3">
+              {Array.from({ length: 16 }).map((_, i) => (
+                <div key={i} className="skeleton aspect-square" />
+              ))}
+            </div>
+            <div className="skeleton mt-4 h-14 w-full" />
+          </div>
+        </div>
       </div>
     );
   }
@@ -187,7 +206,7 @@ function ProductDetail() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-28 pt-3 sm:px-6 sm:pt-12 lg:pb-16">
       <Helmet>
-        <title>{product.name} — Fazal Paint Hardware</title>
+        <title>{product.name} | Fazal Paint Hardware</title>
         <meta name="description" content={product.description || product.name} />
       </Helmet>
 
@@ -195,7 +214,7 @@ function ProductDetail() {
         {/* Image: its background takes the selected colour (white parts of the photo blend into it) */}
         <div
           className="flex items-center justify-center overflow-hidden rounded-none border border-border transition-colors duration-300 sm:rounded-xl lg:self-start"
-          style={{ backgroundColor: selectedColor?.hex || '#F1F5F9' }}
+          style={{ backgroundColor: selectedColor?.hex || '#EEE8DB' }}
         >
           {imageSrc ? (
             <img
@@ -205,14 +224,14 @@ function ProductDetail() {
               className="h-56 w-full object-contain p-3 mix-blend-multiply sm:h-[26rem] sm:p-8"
             />
           ) : (
-            <div className="flex h-56 w-full items-center justify-center text-sm text-[#64748B] sm:h-[26rem]">No image</div>
+            <div className="flex h-56 w-full items-center justify-center text-sm text-[#5E6673] sm:h-[26rem]">No image</div>
           )}
         </div>
 
         <div>
-          {product.brand && <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">{product.brand}</p>}
+          {product.brand && <p className="text-xs font-semibold uppercase tracking-wider text-[#5E6673]">{product.brand}</p>}
           <h1 className="mt-1 text-[28px] font-semibold leading-tight text-text-primary sm:text-4xl">{product.name}</h1>
-          {product.description && <p className="mt-3 text-[15px] leading-7 text-[#64748B]">{product.description}</p>}
+          {product.description && <p className="mt-3 text-[15px] leading-7 text-[#5E6673]">{product.description}</p>}
 
           <p className="mt-5 text-[32px] font-normal leading-none text-[#222] sm:text-4xl">
             {unitPrice == null ? 'Call for price' : formatCurrency(unitPrice)}
@@ -235,7 +254,7 @@ function ProductDetail() {
                     }}
                     aria-pressed={selectedSize === size}
                     className={`rounded-lg border-2 px-4 py-3 text-sm font-semibold uppercase text-text-primary transition-colors ${
-                      selectedSize === size ? 'border-primary-600' : 'border-[#CBD5E1] hover:border-[#94A3B8]'
+                      selectedSize === size ? 'border-primary-600' : 'border-[#CFC7B6] hover:border-[#6F6A5F]'
                     }`}
                   >
                     {size}
@@ -250,7 +269,7 @@ function ProductDetail() {
             <div className="mt-6">
               <p className="text-sm uppercase text-text-primary">
                 <span className="font-semibold">Color:</span> {colorLabel}
-                {selectedColor && !selectedColor.inStock && <span className="ml-2 font-semibold normal-case text-[#B91C1C]">Out of stock</span>}
+                {selectedColor && !selectedColor.inStock && <span className="ml-2 font-semibold normal-case text-[#951F18]">Out of stock</span>}
               </p>
 
               {showColorGrid && colors.length >= 40 && (
@@ -260,7 +279,7 @@ function ProductDetail() {
                   onChange={(e) => setColorQuery(e.target.value)}
                   placeholder="Search color name or code"
                   aria-label="Search color name or code"
-                  className="mt-3 w-full border-b-2 border-[#CBD5E1] bg-transparent py-2 text-base text-text-primary placeholder:text-[#9A9A9A] focus:border-primary-600 focus:outline-none"
+                  className="mt-3 w-full border-b-2 border-[#CFC7B6] bg-transparent py-2 text-base text-text-primary placeholder:text-[#9A9A9A] focus:border-primary-600 focus:outline-none"
                 />
               )}
 
@@ -280,11 +299,11 @@ function ProductDetail() {
                         className={`relative aspect-square rounded-md border border-black/10 transition-transform ${
                           active ? 'ring-2 ring-primary-600 ring-offset-2' : 'hover:scale-105'
                         } ${color.inStock ? '' : 'opacity-70'}`}
-                        style={{ backgroundColor: color.hex || '#E2E8F0' }}
+                        style={{ backgroundColor: color.hex || '#DDD6C8' }}
                       >
                         {!color.inStock && (
                           <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white shadow-sm">
+                            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface">
                               <Ban size={17} strokeWidth={2.6} className="text-red-600" />
                             </span>
                           </span>
@@ -292,7 +311,7 @@ function ProductDetail() {
                       </button>
                     );
                   })}
-                  {visibleColors.length === 0 && <p className="col-span-full py-2 text-sm text-[#64748B]">No color matches "{colorQuery}"</p>}
+                  {visibleColors.length === 0 && <p className="col-span-full py-2 text-sm text-[#5E6673]">No color matches "{colorQuery}"</p>}
                 </div>
               )}
             </div>
@@ -301,7 +320,7 @@ function ProductDetail() {
           {/* QUANTITY */}
           <div className="mt-7 flex items-center gap-6">
             <p className="text-sm font-semibold uppercase text-text-primary">Quantity:</p>
-            <div className="flex h-14 w-28 items-stretch rounded-lg border-2 border-[#CBD5E1]">
+            <div className="flex h-14 w-28 items-stretch rounded-lg border-2 border-[#CFC7B6]">
               <input
                 type="number"
                 inputMode="numeric"
@@ -325,7 +344,7 @@ function ProductDetail() {
           {message && (
             <div
               className={`mt-4 flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold ${
-                messageType === 'error' ? 'bg-[#FEF2F2] text-[#B91C1C]' : 'bg-success-light text-success'
+                messageType === 'error' ? 'bg-[#F6E7E5] text-[#951F18]' : 'bg-success-light text-success'
               }`}
             >
               {messageType === 'error' ? <AlertCircle size={16} /> : <Check size={16} />}
@@ -339,7 +358,7 @@ function ProductDetail() {
             onClick={handleAddToCart}
             disabled={outOfStock}
             className={`mt-5 w-full rounded-lg py-4 text-sm font-semibold uppercase tracking-wide transition-colors ${
-              outOfStock ? 'cursor-not-allowed bg-[#CBD5E1] text-[#64748B]' : 'bg-primary-600 text-white hover:bg-primary-700'
+              outOfStock ? 'cursor-not-allowed bg-[#CFC7B6] text-[#5E6673]' : 'bg-primary-600 text-white hover:bg-primary-700'
             }`}
           >
             {outOfStock ? 'Out of stock' : 'Add to cart'}
@@ -352,7 +371,7 @@ function ProductDetail() {
               </Accordion.Item>
               <Accordion.Item title="Returns & exchanges">
                 <div className="space-y-2">
-                  <p>All sales are final — we do not accept standard returns or exchanges. However, if your item is defective or damaged, please contact us for support:</p>
+                  <p>All sales are final. We do not accept standard returns or exchanges. However, if your item is defective or damaged, please contact us for support:</p>
                   <p>WhatsApp: +92 342 9085556</p>
                   <p>Email: fazalpainthardware@gmail.com</p>
                 </div>

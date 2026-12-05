@@ -16,7 +16,7 @@ function formatOrderEmail(order) {
     : order.customer.billingAddress;
 
   const itemsText = order.items
-  .map((item, index) => `${index + 1}. ${item.quantity} x ${item.name} (${item.brand}) — ${item.packaging} — ${item.colorName || 'Standard'}`)
+  .map((item, index) => `${index + 1}. ${item.quantity} x ${item.name} (${item.brand}) - ${item.packaging} - ${item.colorName || 'Standard'}`)
   .join('\n');
   
   return `New order received\n\nOrder date: ${order.orderDate}\n\nCustomer details:\nName: ${order.customer.fullName}\nEmail: ${order.customer.email}\nPhone: ${order.customer.phone}\n\nShipping address:\n${order.customer.shippingAddress}\n${order.customer.shippingCity}, ${order.customer.shippingState} ${order.customer.shippingPostal}\n\nBilling address:\n${billingAddress}\n\nPayment method: ${order.customer.paymentMethod}\n\nOrder notes:\n${order.customer.orderNotes || 'None'}\n\nItems:\n${itemsText}\n\nSubtotal: ${order.total}\n`;  

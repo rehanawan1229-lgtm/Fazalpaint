@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Send, X, Sparkles } from 'lucide-react';
+import { Bot, Send, X } from '../icons';
 import { api } from '../../lib/adminApi';
 
 const WELCOME_MESSAGE = {
   role: 'assistant',
-  content: "Assalam-o-Alaikum! 👋 Main \"Ask Fazal\" hoon, Fazal Paint Hardware ka assistant. Aap mujhse pooch sakte hain:\n• Product ka stock aur price (jaise \"Master enamel red\")\n• Kitna paint lagega (jaise \"12x14 room\")\n• Delivery, payment, return aur order tracking\n• Shop ka waqt, branches aur phone numbers\n• Paint ka mashwara: primer, putty, seelan, lohe/lakri par paint"
+  content: "Assalam-o-Alaikum! Main \"Ask Fazal\" hoon, Fazal Paint Hardware ka assistant. Aap mujhse pooch sakte hain:\n• Product ka stock aur price (jaise \"Master enamel red\")\n• Kitna paint lagega (jaise \"12x14 room\")\n• Delivery, payment, return aur order tracking\n• Shop ka waqt, branches aur phone numbers\n• Paint ka mashwara: primer, putty, seelan, lohe/lakri par paint"
 };
 
 const SUGGESTIONS = [
@@ -46,7 +46,7 @@ function TypingDots() {
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]"
+          className="h-1.5 w-1.5 rounded-full bg-[#CFC7B6]"
           animate={{ opacity: [0.3, 1, 0.3] }}
           transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15, ease: 'easeInOut' }}
         />
@@ -140,7 +140,7 @@ function ChatWidget() {
       console.error('Assistant request failed:', err);
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: 'Maazrat, is waqt assistant available nahi hai. Aap +92 342 9085556 par seedha rabta kar sakte hain. 🙏' }
+        { role: 'assistant', content: 'Maazrat, is waqt assistant available nahi hai. Aap +92 342 9085556 par seedha rabta kar sakte hain. ' }
       ]);
     } finally {
       setSending(false);
@@ -158,7 +158,7 @@ function ChatWidget() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4, duration: 0.25, ease: 'easeOut' }}
         whileTap={{ scale: 0.92 }}
-        className={`fixed right-4 z-[45] items-center justify-center rounded-full bg-accent text-white shadow-lift transition-colors hover:bg-accent-hover sm:h-16 sm:w-16 h-14 w-14 ${
+        className={`fixed right-4 z-[45] items-center justify-center rounded-full bg-accent text-white transition-colors hover:bg-accent-hover sm:h-16 sm:w-16 h-14 w-14 ${
           open ? 'hidden sm:flex' : 'flex'
         } ${
           isCheckoutPage
@@ -178,15 +178,7 @@ function ChatWidget() {
             </motion.span>
           )}
         </AnimatePresence>
-        {hasNudge && !open && (
-          <motion.span
-            className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F59E0B] text-[10px] font-semibold text-[#0F172A]"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1.6, repeat: Infinity }}
-          >
-            <Sparkles size={10} />
-          </motion.span>
-        )}
+        {hasNudge && !open && <span className="absolute -top-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-paper bg-[#B7791F]" aria-hidden="true" />}
       </motion.button>
 
       <AnimatePresence>
@@ -206,7 +198,7 @@ function ChatWidget() {
               exit={{ opacity: 0, y: 24, scale: 0.97 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               style={viewport ? { top: viewport.top, height: viewport.height, bottom: 'auto' } : undefined}
-              className="fixed inset-x-0 bottom-0 z-[66] flex h-[100dvh] flex-col overflow-hidden rounded-none border-0 border-border bg-bg-light shadow-lift sm:inset-x-auto sm:bottom-[calc(6.5rem+env(safe-area-inset-bottom))] sm:right-4 sm:rounded-xl sm:border sm:h-[min(560px,calc(100dvh_-_8rem))] sm:max-h-[calc(100vh_-_8rem)] sm:w-[380px] sm:rounded-xl"
+              className="fixed inset-x-0 bottom-0 z-[66] flex h-[100dvh] flex-col overflow-hidden rounded-none border-0 border-border bg-bg-light sm:inset-x-auto sm:bottom-[calc(6.5rem+env(safe-area-inset-bottom))] sm:right-4 sm:rounded-xl sm:border sm:h-[min(560px,calc(100dvh_-_8rem))] sm:max-h-[calc(100vh_-_8rem)] sm:w-[380px] sm:rounded-xl"
             >
               {/* Header */}
               <div className="flex items-center gap-3 bg-primary px-5 py-4 text-white">
@@ -215,8 +207,8 @@ function ChatWidget() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">Ask Fazal</p>
-                  <p className="flex items-center gap-1.5 text-xs text-[#E2E8F0]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+                  <p className="flex items-center gap-1.5 text-xs text-[#DDD6C8]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2F7D4F]" />
                     Shop assistant: stock, price aur mashwara
                   </p>
                 </div>
@@ -236,10 +228,10 @@ function ChatWidget() {
                     className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] whitespace-pre-line rounded-xl px-4 py-2.5 text-sm leading-6 shadow-soft ${
+                      className={`max-w-[85%] whitespace-pre-line rounded-xl px-4 py-2.5 text-sm leading-6 ${
                         message.role === 'user'
                           ? 'rounded-br-sm bg-accent text-white'
-                          : 'rounded-bl-sm border border-border bg-white text-text-primary'
+                          : 'rounded-bl-sm border border-border bg-surface text-text-primary'
                       }`}
                     >
                       {message.role === 'assistant' ? renderMessageText(stripEmoji(message.content)) : message.content}
@@ -248,7 +240,7 @@ function ChatWidget() {
                 ))}
                 {sending && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
-                    <div className="rounded-xl rounded-bl-sm border border-border bg-white px-4 py-1.5 shadow-soft">
+                    <div className="rounded-xl rounded-bl-sm border border-border bg-surface px-4 py-1.5">
                       <TypingDots />
                     </div>
                   </motion.div>
@@ -260,7 +252,7 @@ function ChatWidget() {
                         key={suggestion}
                         type="button"
                         onClick={() => sendMessage(suggestion)}
-                        className="rounded-full border border-border bg-white px-3 py-2 text-xs font-medium text-text-secondary transition-colors hover:border-accent hover:text-accent"
+                        className="rounded border border-border bg-surface px-3 py-2 text-xs font-medium text-text-secondary transition-colors hover:border-accent hover:text-accent"
                       >
                         {suggestion}
                       </button>
@@ -275,7 +267,7 @@ function ChatWidget() {
                   event.preventDefault();
                   sendMessage();
                 }}
-                className="flex items-center gap-2 border-t border-border bg-white px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+                className="flex items-center gap-2 border-t border-border bg-surface px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
               >
                 <input
                   ref={inputRef}
@@ -292,7 +284,7 @@ function ChatWidget() {
                   type="submit"
                   disabled={sending || !input.trim()}
                   whileTap={{ scale: 0.9 }}
-                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-[#E2E8F0]"
+                  className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-[#DDD6C8]"
                   aria-label="Send message"
                 >
                   <Send size={18} />

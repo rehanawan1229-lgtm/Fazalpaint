@@ -87,16 +87,16 @@ function isUnread(order) {
 }
 
 const STATUS_STYLES = {
-  pending: 'bg-[#DBEAFE] text-[var(--color-accent)]',
-  confirmed: 'bg-[#F0FDF4] text-[#16A34A]',
-  processing: 'bg-[#F0FDF4] text-[#16A34A]',
-  shipped: 'bg-[#E7F0FB] text-[#2E67B0]',
-  delivered: 'bg-[#F0FDF4] text-[#16A34A]',
-  cancelled: 'bg-[#FEF2F2] text-[#DC2626]',
+  pending: 'bg-[#D5DEEB] text-[var(--color-accent)]',
+  confirmed: 'bg-[#E8F1EA] text-[#2F7D4F]',
+  processing: 'bg-[#E8F1EA] text-[#2F7D4F]',
+  shipped: 'bg-[#E7F0FB] text-[#1F4B8F]',
+  delivered: 'bg-[#E8F1EA] text-[#2F7D4F]',
+  cancelled: 'bg-[#F6E7E5] text-[#B3261E]',
 };
 
 function statusBadgeClass(status) {
-  return STATUS_STYLES[String(status || '').toLowerCase()] || 'bg-[#F8FAFC] text-[#64748B]';
+  return STATUS_STYLES[String(status || '').toLowerCase()] || 'bg-[#F0EBDF] text-[#5E6673]';
 }
 
 // Small pill-style nav so the admin can switch between Products and Orders
@@ -296,8 +296,8 @@ function AdminOrders() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4">
-        <div className="rounded-3xl border border-[#E2E8F0] bg-white px-8 py-6 text-sm text-[#64748B] shadow-soft">Checking access…</div>
+      <div className="flex min-h-screen items-center justify-center bg-[#F0EBDF] px-4">
+        <div className="rounded-3xl border border-[#DDD6C8] bg-white px-8 py-6 text-sm text-[#5E6673] shadow-soft">Checking access…</div>
       </div>
     );
   }
@@ -308,16 +308,16 @@ function AdminOrders() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] px-4 py-20 text-[#0F172A]">
+      <div className="min-h-screen bg-[#F0EBDF] px-4 py-20 text-[#1B2430]">
         <Helmet><title>Admin Sign In — Fazal Paint Hardware</title></Helmet>
-        <div className="mx-auto max-w-md rounded-[32px] border border-[#E2E8F0] bg-white p-8 shadow-soft">
+        <div className="mx-auto max-w-md rounded-[32px] border border-[#DDD6C8] bg-white p-8 shadow-soft">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">Admin access</p>
           <h1 className="mt-4 text-3xl font-semibold">Sign in to manage content</h1>
-          <p className="mt-3 text-sm leading-7 text-[#64748B]">Use your admin credentials to open the edit tools and order manager.</p>
+          <p className="mt-3 text-sm leading-7 text-[#5E6673]">Use your admin credentials to open the edit tools and order manager.</p>
           <form className="mt-8 space-y-4" onSubmit={handleLogin}>
             <div>
               <label className="block text-sm font-semibold">Email</label>
-              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm" />
+              <input value={loginForm.email} onChange={(event) => setLoginForm((current) => ({ ...current, email: event.target.value }))} className="mt-2 w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm" />
             </div>
             <div>
               <label className="block text-sm font-semibold">Password</label>
@@ -326,12 +326,12 @@ function AdminOrders() {
                   type={showLoginPassword ? 'text' : 'password'}
                   value={loginForm.password}
                   onChange={(event) => setLoginForm((current) => ({ ...current, password: event.target.value }))}
-                  className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 pr-11 text-sm"
+                  className="w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 pr-11 text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowLoginPassword((current) => !current)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5E6673]"
                   aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                   tabIndex={-1}
                 >
@@ -340,7 +340,7 @@ function AdminOrders() {
               </div>
             </div>
             {loginError ? <p className="text-sm text-[var(--color-error)]">{loginError}</p> : null}
-            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" disabled={loginPending} className="w-full rounded-2xl bg-[var(--color-accent)] px-4 py-3 text-sm font-semibold text-white hover:bg-[#173A72] disabled:cursor-not-allowed disabled:opacity-70">
               {loginPending ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
@@ -355,14 +355,14 @@ function AdminOrders() {
   const mailLink = toMailLink(detailEmail);
 
   return (
-    <div className="min-h-screen animate-fade-in bg-[#F8FAFC] px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="min-h-screen animate-fade-in bg-[#F0EBDF] px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
       <Helmet><title>Admin Orders — Fazal Paint Hardware</title></Helmet>
       <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-col gap-4 rounded-[32px] border border-[#E2E8F0] bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="flex flex-col gap-4 rounded-[32px] border border-[#DDD6C8] bg-white p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">Admin workspace</p>
             <div className="mt-3 flex items-center gap-3">
-              <h1 className="text-2xl font-semibold text-[#0F172A] sm:text-3xl">Orders</h1>
+              <h1 className="text-2xl font-semibold text-[#1B2430] sm:text-3xl">Orders</h1>
               {unreadCount > 0 ? (
                 <span className="flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-xs font-semibold text-white">
                   <span className="h-2 w-2 rounded-full bg-white" />
@@ -370,47 +370,47 @@ function AdminOrders() {
                 </span>
               ) : null}
             </div>
-            <p className="mt-3 text-sm leading-7 text-[#64748B]">Every order placed on the site shows up here. Unread orders have a blue dot — open one to see full details and mark it read.</p>
+            <p className="mt-3 text-sm leading-7 text-[#5E6673]">Every order placed on the site shows up here. Unread orders have a blue dot — open one to see full details and mark it read.</p>
             <div className="mt-4">
               <AdminSectionNav unreadOrdersCount={unreadCount} unreadSupportCount={unreadSupportCount} unreadBulkOrdersCount={unreadBulkOrdersCount} />
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={logout} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-semibold text-[#0F172A]">Sign out</button>
+            <button type="button" onClick={logout} className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-3 text-sm font-semibold text-[#1B2430]">Sign out</button>
           </div>
         </div>
 
         {message.text ? (
-          <div className={`rounded-3xl border px-4 py-3 text-sm ${message.type === 'success' ? 'border-[#16A34A]/20 bg-[#F0FDF4] text-[#16A34A]' : 'border-[#DC2626]/20 bg-[#FEF2F2] text-[#DC2626]'}`}>
+          <div className={`rounded-3xl border px-4 py-3 text-sm ${message.type === 'success' ? 'border-[#2F7D4F]/20 bg-[#E8F1EA] text-[#2F7D4F]' : 'border-[#B3261E]/20 bg-[#F6E7E5] text-[#B3261E]'}`}>
             {message.text}
           </div>
         ) : null}
 
-        <div className="overflow-hidden rounded-[32px] border border-[#E2E8F0] bg-white shadow-soft">
-          <div className="border-b border-[#EFF6FF] p-6">
+        <div className="overflow-hidden rounded-[32px] border border-[#DDD6C8] bg-white shadow-soft">
+          <div className="border-b border-[#E6ECF4] p-6">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-semibold text-[#0F172A]">All orders</h2>
-              <span className="rounded-full bg-[#F8FAFC] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
+              <h2 className="text-xl font-semibold text-[#1B2430]">All orders</h2>
+              <span className="rounded-full bg-[#F0EBDF] px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
                 {filteredOrders.length} of {orders.length}
               </span>
             </div>
 
             <div className="relative mt-4">
-              <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]" />
+              <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#5E6673]" />
               <input
                 type="text"
                 inputMode="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search by customer name, phone, email, or order #"
-                className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] py-3 pl-11 pr-11 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[var(--color-accent)] focus:outline-none"
+                className="w-full rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] py-3 pl-11 pr-11 text-sm text-[#1B2430] placeholder:text-[#5E6673] focus:border-[var(--color-accent)] focus:outline-none"
               />
               {searchQuery ? (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#64748B] hover:bg-[#DBEAFE] active:scale-90"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-[#5E6673] hover:bg-[#D5DEEB] active:scale-90"
                 >
                   <X size={16} />
                 </button>
@@ -421,7 +421,7 @@ function AdminOrders() {
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-sm"
+                className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] px-4 py-2 text-sm"
               >
                 <option value="All">All Statuses</option>
                 {statusOptions.map((status) => (
@@ -433,7 +433,7 @@ function AdminOrders() {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A]"
+                  className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-2 text-sm font-semibold text-[#1B2430]"
                 >
                   Clear
                 </button>
@@ -442,17 +442,17 @@ function AdminOrders() {
           </div>
 
           {loadingOrders ? (
-            <div className="p-6 text-sm text-[#64748B]">Loading orders…</div>
+            <div className="p-6 text-sm text-[#5E6673]">Loading orders…</div>
           ) : orders.length === 0 ? (
-            <div className="p-6 text-sm text-[#64748B]">No orders yet.</div>
+            <div className="p-6 text-sm text-[#5E6673]">No orders yet.</div>
           ) : filteredOrders.length === 0 ? (
-            <div className="p-6 text-sm text-[#64748B]">No orders match this filter. Try a different search or status, or clear the filter.</div>
+            <div className="p-6 text-sm text-[#5E6673]">No orders match this filter. Try a different search or status, or clear the filter.</div>
           ) : (
             <>
               {/* Desktop / tablet: table */}
               <div className="hidden overflow-x-auto md:block">
                 <table className="min-w-full text-left text-sm">
-                  <thead className="bg-[#F8FAFC] text-[#64748B]">
+                  <thead className="bg-[#F0EBDF] text-[#5E6673]">
                     <tr>
                       <th className="px-4 py-3"></th>
                       <th className="px-4 py-3">Order #</th>
@@ -468,19 +468,19 @@ function AdminOrders() {
                       <tr
                         key={order.id}
                         onClick={() => openOrder(order)}
-                        className="cursor-pointer border-t border-[#EFF6FF] align-middle hover:bg-[#F8FAFC]"
+                        className="cursor-pointer border-t border-[#E6ECF4] align-middle hover:bg-[#F0EBDF]"
                       >
                         <td className="px-4 py-3">
                           {isUnread(order) ? (
-                            <span className="block h-2.5 w-2.5 animate-pulse rounded-full bg-[#2E67B0]" title="Unread" />
+                            <span className="block h-2.5 w-2.5 animate-pulse rounded-full bg-[#1F4B8F]" title="Unread" />
                           ) : null}
                         </td>
-                        <td className="px-4 py-3 font-mono text-xs text-[#64748B]">#{order.id}</td>
-                        <td className={`px-4 py-3 ${isUnread(order) ? 'font-bold text-[#0F172A]' : 'font-medium text-[#0F172A]'}`}>
+                        <td className="px-4 py-3 font-mono text-xs text-[#5E6673]">#{order.id}</td>
+                        <td className={`px-4 py-3 ${isUnread(order) ? 'font-bold text-[#1B2430]' : 'font-medium text-[#1B2430]'}`}>
                           {getCustomerName(order)}
                         </td>
-                        <td className="px-4 py-3 text-[#64748B]">{formatDateTime(order.created_at)}</td>
-                        <td className="px-4 py-3 font-semibold text-[#0F172A]">Rs. {formatMoney(getTotal(order))}</td>
+                        <td className="px-4 py-3 text-[#5E6673]">{formatDateTime(order.created_at)}</td>
+                        <td className="px-4 py-3 font-semibold text-[#1B2430]">Rs. {formatMoney(getTotal(order))}</td>
                         <td className="px-4 py-3">
                           <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${statusBadgeClass(getStatus(order))}`}>
                             {getStatus(order)}
@@ -492,7 +492,7 @@ function AdminOrders() {
                             onClick={(event) => handleDeleteOrder(order.id, event)}
                             disabled={deletingId === order.id}
                             aria-label="Delete order"
-                            className="rounded-full p-2 text-[#64748B] transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-50"
+                            className="rounded-full p-2 text-[#5E6673] transition-colors hover:bg-[#F6E7E5] hover:text-[#B3261E] disabled:opacity-50"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -504,31 +504,31 @@ function AdminOrders() {
               </div>
 
               {/* Mobile: stacked cards */}
-              <div className="divide-y divide-[#EFF6FF] md:hidden">
+              <div className="divide-y divide-[#E6ECF4] md:hidden">
                 {filteredOrders.map((order) => (
                   <div
                     key={order.id}
                     onClick={() => openOrder(order)}
-                    className="relative flex w-full cursor-pointer items-start gap-3 p-4 text-left active:bg-[#F8FAFC]"
+                    className="relative flex w-full cursor-pointer items-start gap-3 p-4 text-left active:bg-[#F0EBDF]"
                   >
                     {isUnread(order) ? (
-                      <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 animate-pulse rounded-full bg-[#2E67B0]" title="Unread" />
+                      <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 animate-pulse rounded-full bg-[#1F4B8F]" title="Unread" />
                     ) : (
                       <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0" />
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className={`truncate ${isUnread(order) ? 'font-bold text-[#0F172A]' : 'font-semibold text-[#0F172A]'}`}>
+                        <p className={`truncate ${isUnread(order) ? 'font-bold text-[#1B2430]' : 'font-semibold text-[#1B2430]'}`}>
                           {getCustomerName(order)}
                         </p>
-                        <span className="flex-shrink-0 font-mono text-[10px] text-[#64748B]">#{order.id}</span>
+                        <span className="flex-shrink-0 font-mono text-[10px] text-[#5E6673]">#{order.id}</span>
                       </div>
-                      <p className="mt-0.5 text-xs text-[#64748B]">{formatDateTime(order.created_at)}</p>
+                      <p className="mt-0.5 text-xs text-[#5E6673]">{formatDateTime(order.created_at)}</p>
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${statusBadgeClass(getStatus(order))}`}>
                           {getStatus(order)}
                         </span>
-                        <span className="font-semibold text-[#0F172A]">Rs. {formatMoney(getTotal(order))}</span>
+                        <span className="font-semibold text-[#1B2430]">Rs. {formatMoney(getTotal(order))}</span>
                       </div>
                     </div>
                     <button
@@ -536,7 +536,7 @@ function AdminOrders() {
                       onClick={(event) => handleDeleteOrder(order.id, event)}
                       disabled={deletingId === order.id}
                       aria-label="Delete order"
-                      className="flex-shrink-0 self-start rounded-full p-2 text-[#64748B] transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626] disabled:opacity-50"
+                      className="flex-shrink-0 self-start rounded-full p-2 text-[#5E6673] transition-colors hover:bg-[#F6E7E5] hover:text-[#B3261E] disabled:opacity-50"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -557,46 +557,46 @@ function AdminOrders() {
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-accent)]">
                   Order #{selectedOrder?.id}{(orderDetail || selectedOrder)?.invoice_number ? ` · ${(orderDetail || selectedOrder).invoice_number}` : ''}
                 </p>
-                <h2 className="mt-1 text-xl font-semibold text-[#0F172A]">{getCustomerName(orderDetail || selectedOrder || {})}</h2>
+                <h2 className="mt-1 text-xl font-semibold text-[#1B2430]">{getCustomerName(orderDetail || selectedOrder || {})}</h2>
               </div>
-              <button type="button" onClick={closeOrderModal} aria-label="Close" className="rounded-full px-2 py-1 text-lg text-[#64748B] hover:bg-[#F8FAFC]">✕</button>
+              <button type="button" onClick={closeOrderModal} aria-label="Close" className="rounded-full px-2 py-1 text-lg text-[#5E6673] hover:bg-[#F0EBDF]">✕</button>
             </div>
 
             {detailLoading ? (
-              <div className="mt-8 text-sm text-[#64748B]">Loading order details…</div>
+              <div className="mt-8 text-sm text-[#5E6673]">Loading order details…</div>
             ) : (
               <div className="mt-6 space-y-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${statusBadgeClass(getStatus(orderDetail || selectedOrder || {}))}`}>
                     {getStatus(orderDetail || selectedOrder || {})}
                   </span>
-                  <span className="text-xs text-[#64748B]">{formatDateTime((orderDetail || selectedOrder)?.created_at)}</span>
+                  <span className="text-xs text-[#5E6673]">{formatDateTime((orderDetail || selectedOrder)?.created_at)}</span>
                 </div>
 
                 {/* Contact info — phone opens WhatsApp, email opens Gmail/mail client */}
-                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#64748B]">Customer</p>
-                  <div className="mt-3 space-y-2 text-sm text-[#0F172A]">
+                <div className="rounded-2xl border border-[#DDD6C8] bg-[#F0EBDF] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5E6673]">Customer</p>
+                  <div className="mt-3 space-y-2 text-sm text-[#1B2430]">
                     {whatsappLink ? (
                       <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--color-accent)]">
-                        <Phone size={16} className="text-[#64748B]" /> {detailPhone}
+                        <Phone size={16} className="text-[#5E6673]" /> {detailPhone}
                       </a>
                     ) : (
-                      <p className="flex items-center gap-2 text-[#64748B]"><Phone size={16} /> Not provided</p>
+                      <p className="flex items-center gap-2 text-[#5E6673]"><Phone size={16} /> Not provided</p>
                     )}
                     {mailLink ? (
                       <a href={mailLink} className="flex items-center gap-2 hover:text-[var(--color-accent)]">
-                        <Mail size={16} className="text-[#64748B]" /> {detailEmail}
+                        <Mail size={16} className="text-[#5E6673]" /> {detailEmail}
                       </a>
                     ) : (
-                      <p className="flex items-center gap-2 text-[#64748B]"><Mail size={16} /> Not provided</p>
+                      <p className="flex items-center gap-2 text-[#5E6673]"><Mail size={16} /> Not provided</p>
                     )}
                     <p className="flex items-start gap-2">
-                      <MapPin size={16} className="mt-0.5 flex-shrink-0 text-[#64748B]" />
+                      <MapPin size={16} className="mt-0.5 flex-shrink-0 text-[#5E6673]" />
                       <span>{getAddress(orderDetail || selectedOrder || {}) || 'Not provided'}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <CreditCard size={16} className="text-[#64748B]" />
+                      <CreditCard size={16} className="text-[#5E6673]" />
                       {getPaymentMethod(orderDetail || selectedOrder || {})}
                     </p>
                   </div>
@@ -604,12 +604,12 @@ function AdminOrders() {
 
                 {/* Items */}
                 <div>
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#64748B]">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#5E6673]">
                     <Package size={14} /> Items
                   </p>
                   <div className="mt-3 space-y-2">
                     {getItems(orderDetail || selectedOrder || {}).length === 0 ? (
-                      <p className="text-sm text-[#64748B]">No item details available.</p>
+                      <p className="text-sm text-[#5E6673]">No item details available.</p>
                     ) : (
                       getItems(orderDetail || selectedOrder || {}).map((item, index) => {
                         const specs = getItemSpecs(item);
@@ -623,11 +623,11 @@ function AdminOrders() {
                           ['Product ID', item.id]
                         ].filter(([, value]) => value !== undefined && value !== null && value !== '');
                         return (
-                          <div key={item.id ?? index} className="rounded-2xl border border-[#EFF6FF] bg-white px-4 py-3">
+                          <div key={item.id ?? index} className="rounded-2xl border border-[#E6ECF4] bg-white px-4 py-3">
                             <div className="flex items-start gap-3">
                               {specs.swatch ? (
                                 <span
-                                  className="h-10 w-10 flex-shrink-0 rounded-full border border-[#E2E8F0]"
+                                  className="h-10 w-10 flex-shrink-0 rounded-full border border-[#DDD6C8]"
                                   style={{ backgroundColor: specs.swatch }}
                                   title={specs.colorName || ''}
                                 />
@@ -635,23 +635,23 @@ function AdminOrders() {
                                 <img src={resolveImageUrl(item.image_url)} alt={item.name} className="h-10 w-10 flex-shrink-0 rounded-xl object-cover" />
                               ) : null}
                               <div className="min-w-0 flex-1">
-                                <p className="text-sm font-semibold text-[#0F172A]">{item.name || item.product_name || 'Item'}</p>
+                                <p className="text-sm font-semibold text-[#1B2430]">{item.name || item.product_name || 'Item'}</p>
                                 <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
                                   {details.map(([label, value]) => (
                                     <div key={label}>
-                                      <dt className="text-[#64748B]">{label}</dt>
-                                      <dd className="font-semibold text-[#0F172A]">{String(value)}</dd>
+                                      <dt className="text-[#5E6673]">{label}</dt>
+                                      <dd className="font-semibold text-[#1B2430]">{String(value)}</dd>
                                     </div>
                                   ))}
                                   {!specs.colorName && !specs.colorCode && (
-                                    <div className="col-span-2 text-[#64748B]">Colour: not recorded for this item</div>
+                                    <div className="col-span-2 text-[#5E6673]">Colour: not recorded for this item</div>
                                   )}
                                 </dl>
                               </div>
                             </div>
-                            <div className="mt-3 flex items-center justify-between border-t border-[#EFF6FF] pt-2 text-sm">
-                              <span className="text-[#64748B]">Rs. {formatMoney(unitPrice)} × {quantity}</span>
-                              <span className="font-semibold text-[#0F172A]">Rs. {formatMoney(unitPrice * quantity)}</span>
+                            <div className="mt-3 flex items-center justify-between border-t border-[#E6ECF4] pt-2 text-sm">
+                              <span className="text-[#5E6673]">Rs. {formatMoney(unitPrice)} × {quantity}</span>
+                              <span className="font-semibold text-[#1B2430]">Rs. {formatMoney(unitPrice * quantity)}</span>
                             </div>
                           </div>
                         );
@@ -660,20 +660,20 @@ function AdminOrders() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl bg-[#F8FAFC] px-4 py-3">
-                  <span className="text-sm font-semibold text-[#0F172A]">Total</span>
-                  <span className="text-lg font-semibold text-[#0F172A]">Rs. {formatMoney(getTotal(orderDetail || selectedOrder || {}))}</span>
+                <div className="flex items-center justify-between rounded-2xl bg-[#F0EBDF] px-4 py-3">
+                  <span className="text-sm font-semibold text-[#1B2430]">Total</span>
+                  <span className="text-lg font-semibold text-[#1B2430]">Rs. {formatMoney(getTotal(orderDetail || selectedOrder || {}))}</span>
                 </div>
 
-                <div className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3">
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#64748B]">
+                <div className="rounded-2xl border border-[#DDD6C8] bg-white px-4 py-3">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#5E6673]">
                     Update status (customer ko email + WhatsApp se batayein)
                   </label>
                   <select
                     value={getStatus(orderDetail || selectedOrder || {}) || 'Pending'}
                     onChange={(event) => handleUpdateStatus(selectedOrder.id, event.target.value)}
                     disabled={statusUpdatingId === selectedOrder?.id}
-                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-sm font-semibold text-[#0F172A]"
+                    className="w-full rounded-xl border border-[#DDD6C8] bg-[#F0EBDF] px-3 py-2 text-sm font-semibold text-[#1B2430]"
                   >
                     {['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'].map((status) => (
                       <option key={status} value={status}>{status}</option>
@@ -685,7 +685,7 @@ function AdminOrders() {
                   type="button"
                   onClick={(event) => handleDeleteOrder(selectedOrder.id, event)}
                   disabled={deletingId === selectedOrder?.id}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-sm font-semibold text-[#DC2626] transition-colors hover:bg-[#FECACA] disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#B3261E]/30 bg-[#F6E7E5] px-4 py-3 text-sm font-semibold text-[#B3261E] transition-colors hover:bg-[#E9C5C1] disabled:opacity-50"
                 >
                   <Trash2 size={16} />
                   {deletingId === selectedOrder?.id ? 'Deleting…' : 'Delete order'}

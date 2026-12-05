@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, Trash2 } from 'lucide-react';
+import { X, Minus, Plus, Trash2 } from '../icons';
 import { useCart } from './useCart';
 import { formatCurrency } from '../../lib/formatCurrency';
 
@@ -27,7 +27,7 @@ function CartDrawer() {
         >
           <motion.div
             onClick={(event) => event.stopPropagation()}
-            className="thin-scroll absolute right-0 top-0 h-full w-full max-w-xl bg-bg-light shadow-soft sm:w-[420px]"
+            className="thin-scroll absolute right-0 top-0 h-full w-full max-w-xl bg-bg-light sm:w-[420px]"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -38,7 +38,7 @@ function CartDrawer() {
                 <p className="text-sm font-semibold uppercase tracking-wider text-accent">Your cart</p>
                 <p className="text-sm text-text-secondary">{items.length} item(s)</p>
               </div>
-              <button type="button" onClick={closeCart} className="rounded-full p-2.5 text-text-primary transition hover:bg-surface-alt active:scale-90">
+              <button type="button" onClick={closeCart} className="rounded-full p-2.5 text-text-primary transition hover:bg-surface-alt">
                 <X size={20} />
               </button>
             </div>
@@ -67,7 +67,7 @@ function CartDrawer() {
                             <p className="mt-1 text-xs uppercase tracking-wider text-text-secondary">{item.brand}</p>
                             <p className="mt-2 text-sm text-text-secondary">{item.packaging} • {item.colorName || 'Standard'}</p>
                           </div>
-                          <button type="button" onClick={() => removeItem(item.id)} className="rounded-full p-1.5 text-error transition hover:bg-error-light active:scale-90">
+                          <button type="button" onClick={() => removeItem(item.id)} className="rounded-full p-1.5 text-error transition hover:bg-error-light">
                             <Trash2 size={18} />
                           </button>
                         </div>
@@ -103,7 +103,7 @@ function CartDrawer() {
                   navigate('/checkout');
                 }}
                 disabled={items.length === 0}
-                className="mt-5 w-full rounded-lg bg-accent px-4 py-4 text-sm font-semibold text-white transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-[#E2E8F0] disabled:active:scale-100 hover:bg-accent-hover"
+                className="mt-5 w-full rounded-lg bg-accent px-4 py-4 text-sm font-semibold text-white transition-all disabled:cursor-not-allowed disabled:bg-[#DDD6C8] hover:bg-accent-hover"
               >
                 Proceed to checkout
               </button>

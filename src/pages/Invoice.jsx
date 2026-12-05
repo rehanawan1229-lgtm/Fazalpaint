@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Printer, ArrowLeft } from 'lucide-react';
+import { Printer, ArrowLeft } from '../components/icons';
 import { fetchMyOrder } from '../lib/accountApi';
 import { formatCurrency } from '../lib/formatCurrency';
 import { describeItemSpecs } from '../lib/itemSpecs';
 
 function formatDate(value) {
-  if (!value) return '—';
+  if (!value) return '-';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleString('en-PK', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -40,7 +40,7 @@ function Invoice() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <Helmet>
-        <title>Invoice {order.invoice_number} — Fazal Paint Hardware</title>
+        <title>Invoice {order.invoice_number} | Fazal Paint Hardware</title>
       </Helmet>
 
       <div className="mb-4 flex items-center justify-between print:hidden">

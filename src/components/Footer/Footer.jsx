@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PAGE_GROUPS } from '../../data/sitePages';
-import { MapPin, Phone, Clock3, MessageSquare, Edit2, Check, X, Instagram, Facebook, Youtube, Music2, Eye, EyeOff } from 'lucide-react';
+import { Edit2, Check, X, Instagram, Facebook, Youtube, Music2, Eye, EyeOff } from '../icons';
 import { api, apiCached, markDataChanged } from '../../lib/adminApi';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
 import { BRANCHES, SHOP } from '../../data/shopInfo';
@@ -147,7 +147,7 @@ function Footer() {
   const socialEditing = isAdmin && editMode;
 
   return (
-    <footer className="bg-primary-900 text-white">
+    <footer className="bg-secondary text-white">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-12 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_2.75fr] lg:gap-16">
           {/* Shop details */}
@@ -156,8 +156,7 @@ function Footer() {
             <p className="mt-1 text-sm text-primary-200">and Trolley House · Since 1982</p>
             <ul className="mt-6 space-y-4 text-sm text-primary-200">
               {BRANCHES.map((branch) => (
-                <li key={branch.id} className="flex gap-3">
-                  <MapPin size={16} className="mt-0.5 flex-shrink-0" />
+                <li key={branch.id}>
                   <span>
                     <span className="block font-medium text-white">{branch.name}</span>
                     <span className="block">{branch.landmark}</span>
@@ -169,12 +168,10 @@ function Footer() {
                   </span>
                 </li>
               ))}
-              <li className="flex items-center gap-3">
-                <Clock3 size={16} className="flex-shrink-0" />
+              <li>
                 <span>{SHOP.hours}</span>
               </li>
-              <li className="flex items-center gap-3">
-                <MessageSquare size={16} className="flex-shrink-0" />
+              <li>
                 <a href={SHOP.whatsappLink} target="_blank" rel="noreferrer" className="hover:text-white">WhatsApp {SHOP.whatsappDisplay}</a>
               </li>
             </ul>
@@ -197,13 +194,13 @@ function Footer() {
                               value={editUrl}
                               onChange={(e) => setEditUrl(e.target.value)}
                               placeholder="Enter URL"
-                              className="flex-1 rounded border border-[#F59E0B] bg-[#0B1F45] px-2 py-1 text-xs text-white"
+                              className="flex-1 rounded border border-[#B7791F] bg-[#0E1C38] px-2 py-1 text-xs text-white"
                             />
-                            <button onClick={() => handleSaveSocial(platform)} disabled={loading} className="rounded p-1 transition-colors hover:bg-[#1E3A8A]">
-                              <Check size={16} className="text-[#16A34A]" />
+                            <button onClick={() => handleSaveSocial(platform)} disabled={loading} className="rounded p-1 transition-colors hover:bg-[#1B3A6B]">
+                              <Check size={16} className="text-[#2F7D4F]" />
                             </button>
-                            <button onClick={handleCancelEdit} className="rounded p-1 transition-colors hover:bg-[#1E3A8A]">
-                              <X size={16} className="text-[#DC2626]" />
+                            <button onClick={handleCancelEdit} className="rounded p-1 transition-colors hover:bg-[#1B3A6B]">
+                              <X size={16} className="text-[#B3261E]" />
                             </button>
                           </div>
                         ) : (
@@ -225,11 +222,11 @@ function Footer() {
                                   onClick={() => handleToggleVisibility(platform, !visible)}
                                   disabled={togglingPlatform === platform}
                                   title={visible ? 'Hide from public footer' : 'Show on public footer'}
-                                  className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#1E3A8A] active:scale-90"
+                                  className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#1B3A6B]"
                                 >
                                   {visible ? <Eye size={16} className="text-primary-200" /> : <EyeOff size={16} className="text-amber-400" />}
                                 </button>
-                                <button type="button" onClick={() => handleEditSocial(platform, url)} className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#1E3A8A] active:scale-90">
+                                <button type="button" onClick={() => handleEditSocial(platform, url)} className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#1B3A6B]">
                                   <Edit2 size={16} className="text-primary-200" />
                                 </button>
                               </div>

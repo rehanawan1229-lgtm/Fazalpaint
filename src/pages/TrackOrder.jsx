@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check } from '../components/icons';
 import Reveal from '../components/motion/Reveal';
 import { api } from '../lib/adminApi';
 import { formatCurrency } from '../lib/formatCurrency';
@@ -55,20 +55,20 @@ function TrackOrder() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <Helmet>
-        <title>Track Your Order — Fazal Paint Hardware and Trolley House</title>
+        <title>Track Your Order | Fazal Paint Hardware and Trolley House</title>
         <meta name="description" content="Track your Fazal Paint Hardware order with your invoice number and phone number." />
       </Helmet>
 
-      <Reveal as="section" className="rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+      <Reveal as="section" className="rounded-xl border border-[#DDD6C8] bg-surface p-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-accent">Track order</p>
-        <h1 className="mt-4 text-3xl font-semibold text-[#0F172A]">Where is my order?</h1>
-        <p className="mt-4 text-sm leading-7 text-[#64748B]">
+        <h1 className="mt-4 text-3xl font-semibold text-[#1B2430]">Where is my order?</h1>
+        <p className="mt-4 text-sm leading-7 text-[#5E6673]">
           Enter the invoice number from your order and the phone number you used when ordering.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="track-invoice" className="block text-sm font-semibold text-[#0F172A]">Invoice number</label>
+            <label htmlFor="track-invoice" className="block text-sm font-semibold text-[#1B2430]">Invoice number</label>
             <input
               id="track-invoice"
               value={invoiceNumber}
@@ -76,11 +76,11 @@ function TrackOrder() {
               placeholder="FPH-20260723-0001"
               required
               autoCapitalize="characters"
-              className="mt-2 w-full rounded-lg border border-[#E2E8F0] px-4 py-3 text-sm text-[#0F172A] outline-none focus:border-accent"
+              className="mt-2 w-full rounded-lg border border-[#DDD6C8] px-4 py-3 text-sm text-[#1B2430] outline-none focus:border-accent"
             />
           </div>
           <div>
-            <label htmlFor="track-phone" className="block text-sm font-semibold text-[#0F172A]">Phone number</label>
+            <label htmlFor="track-phone" className="block text-sm font-semibold text-[#1B2430]">Phone number</label>
             <input
               id="track-phone"
               type="tel"
@@ -88,7 +88,7 @@ function TrackOrder() {
               onChange={(event) => setPhone(event.target.value)}
               placeholder="0342 9085556"
               required
-              className="mt-2 w-full rounded-lg border border-[#E2E8F0] px-4 py-3 text-sm text-[#0F172A] outline-none focus:border-accent"
+              className="mt-2 w-full rounded-lg border border-[#DDD6C8] px-4 py-3 text-sm text-[#1B2430] outline-none focus:border-accent"
             />
           </div>
           <button
@@ -106,13 +106,13 @@ function TrackOrder() {
       </Reveal>
 
       {order && (
-        <Reveal className="mt-8 rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-soft">
+        <Reveal className="mt-8 rounded-xl border border-[#DDD6C8] bg-surface p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[#0F172A]">Invoice #{order.invoiceNumber}</p>
-              <p className="text-xs text-[#64748B]">Placed on {formatDate(order.createdAt)}</p>
+              <p className="text-sm font-semibold text-[#1B2430]">Invoice #{order.invoiceNumber}</p>
+              <p className="text-xs text-[#5E6673]">Placed on {formatDate(order.createdAt)}</p>
             </div>
-            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${cancelled ? 'bg-error-light text-error' : 'bg-success-light text-success'}`}>
+            <span className={`rounded px-3 py-1 text-xs font-semibold ${cancelled ? 'bg-error-light text-error' : 'bg-success-light text-success'}`}>
               {status}
             </span>
           </div>
@@ -128,27 +128,27 @@ function TrackOrder() {
                   const done = index <= stepIndex;
                   return (
                     <li key={step} className="text-center">
-                      <div className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold ${done ? 'bg-success text-white' : 'bg-surface-alt text-[#64748B]'}`}>
+                      <div className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold ${done ? 'bg-success text-white' : 'bg-surface-alt text-[#5E6673]'}`}>
                         {done ? <Check size={16} /> : index + 1}
                       </div>
-                      <p className={`mt-2 text-xs font-semibold ${done ? 'text-[#0F172A]' : 'text-[#64748B]'}`}>{step}</p>
+                      <p className={`mt-2 text-xs font-semibold ${done ? 'text-[#1B2430]' : 'text-[#5E6673]'}`}>{step}</p>
                     </li>
                   );
                 })}
               </ol>
-              <p className="mt-5 text-sm leading-7 text-[#64748B]">{STEP_TEXT[status] || STEP_TEXT.Pending}</p>
+              <p className="mt-5 text-sm leading-7 text-[#5E6673]">{STEP_TEXT[status] || STEP_TEXT.Pending}</p>
             </>
           )}
 
-          <div className="mt-6 space-y-1 border-t border-[#E2E8F0] pt-5">
+          <div className="mt-6 space-y-1 border-t border-[#DDD6C8] pt-5">
             {(order.items || []).map((item, index) => (
-              <p key={index} className="text-sm text-[#64748B]">
+              <p key={index} className="text-sm text-[#5E6673]">
                 {item.name}
                 {describeItemSpecs(item) ? ` (${describeItemSpecs(item)})` : ''} × {item.quantity}
               </p>
             ))}
-            <p className="pt-3 text-base font-semibold text-[#0F172A]">Total: {formatCurrency(order.total)}</p>
-            {order.paymentMethod && <p className="text-xs text-[#64748B]">Payment: {order.paymentMethod}</p>}
+            <p className="pt-3 text-base font-semibold text-[#1B2430]">Total: {formatCurrency(order.total)}</p>
+            {order.paymentMethod && <p className="text-xs text-[#5E6673]">Payment: {order.paymentMethod}</p>}
           </div>
         </Reveal>
       )}

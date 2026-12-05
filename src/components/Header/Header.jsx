@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ShoppingCart, MessageSquare, UserCircle2, Home as HomeIcon, Package, Palette, Calculator, PackageSearch, Phone, BadgeCheck, Boxes, BookOpen, Info, HelpCircle, Truck, LifeBuoy, MapPin, LogOut, ShieldCheck } from 'lucide-react';
+import { Menu, X, ShoppingCart, MessageSquare, UserCircle2, Home as HomeIcon, Package, Palette, Calculator, PackageSearch, Phone, LogOut, ShieldCheck } from '../icons';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../Cart/useCart';
 import { useAdminAuth } from '../../contexts/AdminAuthContext';
@@ -17,14 +17,14 @@ const navItems = [
 ];
 
 const moreItems = [
-  { label: 'Brands', to: '/brands', icon: BadgeCheck },
-  { label: 'Bulk Orders', to: '/bulk-orders', icon: Boxes },
-  { label: 'Paint Guide', to: '/paint-guide', icon: BookOpen },
-  { label: 'Branches', to: '/branches', icon: MapPin },
-  { label: 'Delivery', to: '/delivery', icon: Truck },
-  { label: 'Help Centre', to: '/help', icon: LifeBuoy },
-  { label: 'FAQ', to: '/faq', icon: HelpCircle },
-  { label: 'About Us', to: '/about', icon: Info }
+  { label: 'Brands', to: '/brands' },
+  { label: 'Bulk Orders', to: '/bulk-orders' },
+  { label: 'Paint Guide', to: '/paint-guide' },
+  { label: 'Branches', to: '/branches' },
+  { label: 'Delivery', to: '/delivery' },
+  { label: 'Help Centre', to: '/help' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'About Us', to: '/about' }
 ];
 
 function Header() {
@@ -67,10 +67,10 @@ function Header() {
     // a smaller logo). Because it sits in the page flow, that moved everything below it
     // up and down, which made the page shake near the top. It now keeps ONE fixed height
     // (72px) and only its background/shadow change, so nothing can jump.
-    <header className={`sticky top-0 z-40 border-b border-border bg-white transition-shadow duration-200 ${isScrolled ? 'shadow-soft' : ''}`}>
+    <header className={`sticky top-0 z-40 border-b border-border bg-surface transition-shadow duration-200 ${isScrolled ? 'shadow-soft' : ''}`}>
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex min-w-0 items-center gap-3 text-sm font-semibold text-text-primary">
-          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface">
             {logoLoaded ? (
               <img
                 src="/logo.webp"
@@ -131,7 +131,7 @@ function Header() {
             <button
               type="button"
               onClick={logout}
-              className="hidden items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-light lg:flex"
+              className="hidden items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-light lg:flex"
             >
               <UserCircle2 size={18} />
               Logout
@@ -141,7 +141,7 @@ function Header() {
               <button
                 type="button"
                 onClick={openLogin}
-                className="hidden rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-light lg:block"
+                className="hidden rounded-lg border border-border bg-surface px-3 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-bg-light lg:block"
               >
                 Login
               </button>
@@ -157,7 +157,7 @@ function Header() {
           <button
             type="button"
             onClick={() => window.open('https://wa.me/923429085556', '_blank')}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-text-primary transition-colors hover:bg-bg-light focus:outline-none"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-text-primary transition-colors hover:bg-bg-light focus:outline-none"
             aria-label="WhatsApp contact"
           >
             <MessageSquare size={20} />
@@ -165,12 +165,12 @@ function Header() {
           <button
             type="button"
             onClick={openCart}
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-text-primary transition-colors hover:bg-bg-light"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-text-primary transition-colors hover:bg-bg-light"
             aria-label="Open cart"
           >
             <ShoppingCart size={20} />
             {itemCount > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-white">
+              <span className="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-[20px] items-center justify-center rounded bg-accent px-1 text-[10px] font-semibold text-white">
                 {itemCount}
               </span>
             )}
@@ -178,7 +178,7 @@ function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-white text-text-primary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-text-primary lg:hidden"
             aria-label="Open navigation menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -187,7 +187,7 @@ function Header() {
       </div>
 
       {/* Phones: the main pages are always visible (icon + short label), no need to open the menu */}
-      <nav aria-label="Main pages" className="no-scrollbar flex overflow-x-auto border-t border-border bg-white px-1.5 py-1 lg:hidden">
+      <nav aria-label="Main pages" className="no-scrollbar flex overflow-x-auto border-t border-border bg-surface px-1.5 py-1 lg:hidden">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -213,16 +213,14 @@ function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="max-h-[calc(100dvh-130px)] overflow-y-auto overscroll-contain border-t border-border bg-white lg:hidden"
+            className="max-h-[calc(100dvh-130px)] overflow-y-auto overscroll-contain border-t border-border bg-surface lg:hidden"
           >
             <div className="px-4 py-4">
               <p className="px-1 text-xs font-medium text-text-muted">More pages</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {moreItems.map((item) => {
-                  const Icon = item.icon;
                   return (
                     <NavLink key={item.to} to={item.to} onClick={() => setMobileOpen(false)} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${isActive ? 'bg-primary-50 text-primary-700' : 'bg-bg-light text-text-primary hover:bg-primary-50'}`}>
-                      <Icon size={18} strokeWidth={1.8} className="flex-shrink-0 text-primary-600" />
                       {item.label}
                     </NavLink>
                   );
@@ -247,7 +245,7 @@ function Header() {
                     <button
                       type="button"
                       onClick={() => { logout(); setMobileOpen(false); }}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-medium text-text-secondary hover:bg-bg-light"
+                      className="flex w-full items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-secondary hover:bg-bg-light"
                     >
                       <LogOut size={16} strokeWidth={1.8} /> Logout
                     </button>
@@ -257,7 +255,7 @@ function Header() {
                     <button
                       type="button"
                       onClick={() => { openLogin(); setMobileOpen(false); }}
-                      className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-bg-light"
+                      className="rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-bg-light"
                     >
                       Login
                     </button>

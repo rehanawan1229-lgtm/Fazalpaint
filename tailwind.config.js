@@ -1,96 +1,107 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 
-// Blue theme. Legacy token names (accent, bg-light, border, text-primary ...) are kept so every page
-// re-themes automatically; their VALUES are now the blue / slate palette.
+// Design system: warm paper neutrals + one muted ink-blue brand colour.
+//  - No shadows (depth comes from borders and background tone).
+//  - Corner radius is a deliberate scale: 2px / 4px / 6px (no pills, no bubbly shapes).
+//  - Fonts: Barlow Semi Condensed (headings, signage-like) and Source Sans 3 (reading text).
+// Legacy token names (accent, bg-light, border, text-primary ...) are kept so every page re-themes automatically.
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
+    borderRadius: {
+      none: '0',
+      sm: '2px',
+      DEFAULT: '3px',
+      md: '3px',
+      lg: '4px',
+      xl: '6px',
+      '2xl': '6px',
+      '3xl': '8px',
+      full: '9999px'
+    },
+    boxShadow: {
+      none: 'none',
+      sm: 'none',
+      DEFAULT: 'none',
+      md: 'none',
+      lg: 'none',
+      xl: 'none',
+      '2xl': 'none',
+      inner: 'none'
+    },
     extend: {
       colors: {
-        // Primary blue scale (50-900). `primary` itself = the dark navy used for footer / dark surfaces.
+        // Brand blue scale. `primary` = the deep navy used for the footer and dark panels.
         primary: {
-          DEFAULT: '#0F2A5C',
-          light: '#1E3A8A',
-          50: '#EFF6FF',
-          100: '#DBEAFE',
-          200: '#BFDBFE',
-          500: '#3B82F6',
-          600: '#2563EB',
-          700: '#1D4ED8',
-          900: '#0F2A5C'
+          DEFAULT: '#13264A',
+          light: '#1B3A6B',
+          50: '#EAEFF6',
+          100: '#D5DEEB',
+          200: '#B5C4DB',
+          500: '#3F6BB0',
+          600: '#1F4B8F',
+          700: '#173A72',
+          900: '#13264A'
         },
-        'bg-dark': '#0F2A5C',
-        secondary: '#0B1F45',
-        // Neutrals
-        'bg-light': '#F8FAFC',
-        surface: '#FFFFFF',
-        'surface-alt': '#EFF6FF',
-        border: '#E2E8F0',
-        // Accent = the main blue (buttons, links, active states)
-        accent: '#2563EB',
-        'accent-soft': '#3B82F6',
-        'accent-strong': '#2563EB',
-        'accent-hover': '#1D4ED8',
-        // Amber: tiny use only (badges / sale tag)
-        gold: '#F59E0B',
-        'gold-dark': '#D97706',
+        'bg-dark': '#13264A',
+        secondary: '#0E1C38',
+        // Paper neutrals (the site is never pure white)
+        paper: '#F7F4EE',
+        sand: '#EEE8DB',
+        'bg-light': '#F0EBDF',
+        surface: '#FCFAF6',
+        'surface-alt': '#E6ECF4',
+        border: '#DDD6C8',
+        // Accent = the brand blue
+        accent: '#1F4B8F',
+        'accent-soft': '#3F6BB0',
+        'accent-strong': '#1F4B8F',
+        'accent-hover': '#173A72',
+        // Ochre: used rarely, for small highlights only
+        gold: '#8A5A14',
+        'gold-dark': '#734A10',
         // Text
-        'text-primary': '#0F172A',
-        'text-secondary': '#475569',
-        'text-muted': '#64748B',
+        'text-primary': '#1B2430',
+        'text-secondary': '#434C59',
+        'text-muted': '#5E6673',
         // Status
-        success: '#16A34A',
-        'success-light': '#F0FDF4',
-        error: '#DC2626',
-        'error-light': '#FEF2F2'
+        success: '#2F7D4F',
+        'success-light': '#E8F1EA',
+        error: '#B3261E',
+        'error-light': '#F6E7E5',
+        // Warm greys replace Tailwind's cool slate everywhere
+        slate: {
+          50: '#F7F4EE', 100: '#EEE8DB', 200: '#DDD6C8', 300: '#CFC7B6', 400: '#6F6A5F',
+          500: '#5E6673', 600: '#434C59', 700: '#2F3743', 800: '#222A35', 900: '#1B2430'
+        },
+        amber: {
+          50: '#F3EEE2', 100: '#EAE2CF', 200: '#DCCFB0', 400: '#B7791F', 500: '#A86F1E',
+          600: '#8A5A14', 700: '#734A10', 800: '#5C3C0E'
+        },
+        green: { 50: '#E8F1EA', 100: '#D6E7DB', 600: '#2F7D4F', 700: '#256642', 800: '#1D5035' },
+        red: { 50: '#F6E7E5', 100: '#EBCFCB', 600: '#B3261E', 700: '#951F18' }
       },
-      // One font family across the whole site.
       fontFamily: {
-        heading: ['Inter', ...defaultTheme.fontFamily.sans],
-        body: ['Inter', ...defaultTheme.fontFamily.sans]
-      },
-      boxShadow: {
-        soft: '0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.08)',
-        lift: '0 4px 14px rgba(15, 23, 42, 0.10)',
-        glow: '0 0 0 3px rgba(59, 130, 246, 0.25)'
+        sans: ['"Source Sans 3"', ...defaultTheme.fontFamily.sans],
+        heading: ['"Barlow Semi Condensed"', '"Source Sans 3"', ...defaultTheme.fontFamily.sans],
+        body: ['"Source Sans 3"', ...defaultTheme.fontFamily.sans]
       },
       keyframes: {
-        pulseSoft: {
-          '0%, 100%': { opacity: 1 },
-          '50%': { opacity: 0.7 }
-        },
-        popIn: {
-          '0%': { transform: 'scale(0.9)', opacity: 0 },
-          '100%': { transform: 'scale(1)', opacity: 1 }
-        },
-        slideInRight: {
-          '0%': { transform: 'translateX(100%)' },
-          '100%': { transform: 'translateX(0)' }
-        },
-        fadeIn: {
-          '0%': { opacity: 0 },
-          '100%': { opacity: 1 }
-        },
-        modalPop: {
-          '0%': { transform: 'scale(0.98)', opacity: 0 },
-          '100%': { transform: 'scale(1)', opacity: 1 }
-        },
-        fadeUp: {
-          '0%': { opacity: 0, transform: 'translateY(10px)' },
-          '100%': { opacity: 1, transform: 'translateY(0)' }
-        },
-        accordionDown: {
-          '0%': { height: '0', opacity: 0 },
-          '100%': { height: 'var(--radix-accordion-content-height, auto)', opacity: 1 }
-        }
+        skeletonPulse: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.55 } },
+        popIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+        slideInRight: { '0%': { transform: 'translateX(100%)' }, '100%': { transform: 'translateX(0)' } },
+        fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+        modalPop: { '0%': { opacity: 0, transform: 'translateY(6px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+        fadeUp: { '0%': { opacity: 0, transform: 'translateY(8px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+        accordionDown: { '0%': { height: '0', opacity: 0 }, '100%': { height: 'var(--radix-accordion-content-height, auto)', opacity: 1 } }
       },
       animation: {
-        'pulse-soft': 'pulseSoft 1.6s ease-in-out infinite',
-        'pop-in': 'popIn 0.2s ease-out forwards',
-        'slide-in-right': 'slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'pulse-soft': 'skeletonPulse 1.6s ease-in-out infinite',
+        'pop-in': 'popIn 0.18s ease-out forwards',
+        'slide-in-right': 'slideInRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         'fade-in': 'fadeIn 0.18s ease-out forwards',
         'modal-pop': 'modalPop 0.2s ease-out forwards',
-        'fade-up': 'fadeUp 0.4s ease-out forwards'
+        'fade-up': 'fadeUp 0.35s ease-out forwards'
       }
     }
   },
